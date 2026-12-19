@@ -9,6 +9,7 @@ import Skills from './sections/Skills.jsx';
 import Mehr from './sections/Mehr.jsx';
 import Kontakt from './sections/Kontakt.jsx';
 import Navigation from './sections/Navigation.jsx';
+import RoterFaden from './sections/RoterFaden.jsx';
 
 const BAUSTEINE = { profil: Profil, erfahrung: Erfahrung, projekte: Projekte, ausbildung: Ausbildung, stimmen: Stimmen, skills: Skills, mehr: Mehr, kontakt: Kontakt };
 
@@ -18,6 +19,7 @@ export default function App() {
     <>
       <Navigation inhalt={inhalt} bausteine={liste} />
       <main id="top">
+        <RoterFaden />
         <Hero inhalt={inhalt} profil={profil} erstesZiel={liste[0]} />
         {liste.map((id, i) => {
           const Baustein = BAUSTEINE[id];

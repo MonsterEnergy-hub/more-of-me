@@ -3,7 +3,7 @@ import { Abschnitt, Einblenden } from './Abschnitt.jsx';
 export default function Ausbildung({ nummer, inhalt, betont }) {
   const a = inhalt.ausbildung;
   return (
-    <Abschnitt id="ausbildung" nummer={nummer} titel={a.nummerTitel} betont={betont}>
+    <Abschnitt id="ausbildung" nummer={nummer} kopf={a.kopf} betont={betont}>
       <div className="raster raster--2">
         <ol className="liste-ausbildung">
           {a.stationen.map(s => (

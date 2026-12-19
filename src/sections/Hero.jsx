@@ -65,7 +65,8 @@ function Text({ inhalt, erstesZiel }) {
       </p>
       {erstesZiel && (
         <a className="hero__weiter" href={`#${erstesZiel}`}>
-          Mehr von mir <span aria-hidden="true">↓</span>
+          {h.weiter} <span aria-hidden="true">↓</span>
+          <span className="knoten knoten--start" data-faden aria-hidden="true" />
         </a>
       )}
     </>

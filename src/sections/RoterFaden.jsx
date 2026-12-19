@@ -1,0 +1,99 @@
+import { useEffect, useRef } from 'react';
+
+// Der rote Faden: eine Linie in der Akzentfarbe, die sich beim Scrollen durch die Seite zeichnet,
+// knapp vor dem Blick der Leserin. Sie läuft durch jeden Knoten ([data-faden]): Abschnitte,
+// Stationen, den Sweet Spot im Ikigai und die Projektnummern.
+// Dazu das Wollknäuel rechts als Scrollbalken. Idee aus Janas Vorlage «Ravel».
+export default function RoterFaden() {
+  const svgRef = useRef(null);
+  const railRef = useRef(null);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    const path = svg.firstElementChild;
+    const main = svg.parentElement;
+    const rail = railRef.current;
+    const ball = rail.firstElementChild;
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+    let len = 0, proben = [], top = 0, raf = 0;
+
+    const layout = () => {
+      const mb = main.getBoundingClientRect();
+      top = mb.top + scrollY;
+      const w = main.clientWidth, h = main.scrollHeight;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.style.height = `${h}px`;
+      // Position über offsetTop/offsetLeft: ignoriert die Einblend-Animationen (transform)
+      const lage = e => {
+        let x = e.offsetWidth / 2, y = e.offsetHeight / 2, n = e;
+        while (n && n !== main) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+        return n === main ? [x, y] : null;
+      };
+      const punkte = [...main.querySelectorAll('[data-faden]')]
+        .filter(e => e.offsetParent !== null)
+        .map(lage)
+        .filter(Boolean)
+        .filter((p, i, a) => i === 0 || p[1] > a[i - 1][1]);
+      if (punkte.length < 2) { path.setAttribute('d', ''); return; }
+      let [x0, y0] = punkte[0];
+      let d = `M${x0} ${y0}`, wechsel = 1;
+      for (const [x, y] of punkte.slice(1)) {
+        const m = (y - y0) * 0.55;
+        // gleiche Spalte: leicht schwingen, damit es wie ein Faden wirkt und nicht wie ein Lineal
+        const schwung = Math.abs(x - x0) < 4 ? Math.min(28, x0 * 0.6, (y - y0) * 0.06) * (wechsel *= -1) : 0;
+        d += ` C${x0 + schwung} ${y0 + m} ${x + schwung} ${y - m} ${x} ${y}`;
+        x0 = x; y0 = y;
+      }
+      path.setAttribute('d', d);
+      path.setAttribute('stroke-width', Math.max(2.5, Math.min(5, w * 0.0032)));
+      len = path.getTotalLength();
+      path.style.strokeDasharray = `${len}`;
+      proben = [];
+      for (let l = 0; l <= len; l += 16) proben.push([l, path.getPointAtLength(l).y]);
+      proben.push([len, path.getPointAtLength(len).y]);
+      zeichnen();
+    };
+
+    // Länge des Fadens bis zur Höhe y (Proben sind von oben nach unten sortiert)
+    const laengeBis = y => {
+      let lo = 0, hi = proben.length - 1;
+      if (!proben.length) return 0;
+      if (y <= proben[0][1]) return 0;
+      if (y >= proben[hi][1]) return len;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (proben[mid][1] < y) lo = mid; else hi = mid; }
+      return proben[hi][0];
+    };
+
+    const zeichnen = () => {
+      raf = 0;
+      const ziel = scrollY + innerHeight * 0.72 - top;
+      path.style.strokeDashoffset = ruhig.matches ? 0 : len - laengeBis(ziel);
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      ball.style.transform = `translateY(${p * rail.clientHeight}px) rotate(${p * 900}deg)`;
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(zeichnen); };
+
+    const ro = new ResizeObserver(() => layout());
+    ro.observe(main);
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('load', layout);
+    document.fonts?.ready.then(layout);
+    layout();
+    return () => { ro.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('load', layout); cancelAnimationFrame(raf); };
+  }, []);
+
+  return (
+    <>
+      <svg ref={svgRef} className="faden" aria-hidden="true" preserveAspectRatio="none">
+        <path />
+      </svg>
+      <div ref={railRef} className="faden-rail" aria-hidden="true">
+        <svg viewBox="0 0 22 22">
+          <circle cx="11" cy="11" r="11" fill="var(--akzent)" />
+          <path d="M2 8c6-4 12-4 18 0M1 12c7-4 13-4 20 0M3 17c5-3 11-3 16 0M7 1c-2 6-2 14 1 20M14 1c3 6 3 13 1 20" fill="none" stroke="rgb(0 0 0 / 0.35)" strokeWidth="1" />
+        </svg>
+      </div>
+    </>
+  );
+}

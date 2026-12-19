@@ -4,23 +4,47 @@ import { Abschnitt, Einblenden } from './Abschnitt.jsx';
 export default function Profil({ nummer, inhalt, betont }) {
   const p = inhalt.profil;
   return (
-    <Abschnitt id="profil" nummer={nummer} titel={p.nummerTitel} betont={betont}>
+    <Abschnitt id="profil" nummer={nummer} kopf={p.kopf} betont={betont}>
       <ScrollReveal baseOpacity={0.12} enableBlur blurStrength={4} baseRotation={0} containerClassName="kernsatz" textClassName="kernsatz__text">
         {p.kernsatz}
       </ScrollReveal>
-      <div className="raster raster--2">
+      <div className="raster raster--2 kompass">
         <Einblenden>
-          <blockquote className="leitbild">{p.leitbild}</blockquote>
+          <span className="wegpunkt" style={{ top: '6%' }} data-faden aria-hidden="true" />
+          <Ikigai felder={p.ikigai} mitte={p.sweetSpot} />
         </Einblenden>
         <Einblenden delay={0.1}>
-          {p.text.map(t => (
-            <p key={t}>{t}</p>
-          ))}
-          <p className="fokus">
-            <span className="label">Fokus</span> {p.fokus}
-          </p>
+          <blockquote className="leitbild">{p.nordstern}</blockquote>
+          <p className="staerke">{p.staerke}</p>
+          {p.text.map(t => <p key={t}>{t}</p>)}
+          <ol className="weg" aria-label="Mein Weg">
+            {p.weg.map((w, i) => <li key={w}>{i === 0 ? w : <span>{w}</span>}</li>)}
+          </ol>
         </Einblenden>
       </div>
     </Abschnitt>
+  );
+}
+
+// Ikigai als vier überlappende Kreise; in der Mitte läuft der rote Faden durch den Sweet Spot
+function Ikigai({ felder, mitte }) {
+  const pos = ['oben', 'rechts', 'unten', 'links'];
+  return (
+    <figure className="ikigai" aria-label={`Ikigai. Sweet Spot: ${mitte}`}>
+      <div className="ikigai__kreise" aria-hidden="true">
+        {pos.map(p => <span key={p} className={`ikigai__kreis ikigai__kreis--${p}`} />)}
+        <span className="ikigai__mitte" data-faden />
+        <span className="wegpunkt wegpunkt--aus" data-faden aria-hidden="true" />
+      </div>
+      <p className="ikigai__sweet"><span className="label">Sweet Spot</span>{mitte}</p>
+      <dl className="ikigai__felder">
+        {felder.map((f, i) => (
+          <div key={f.feld} className={`ikigai__feld ikigai__feld--${pos[i]}`}>
+            <dt>{f.feld}</dt>
+            <dd>{f.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </figure>
   );
 }

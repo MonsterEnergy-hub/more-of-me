@@ -5,7 +5,7 @@ import { Abschnitt, Einblenden } from './Abschnitt.jsx';
 export default function Kontakt({ nummer, inhalt, betont }) {
   const k = inhalt.kontakt;
   return (
-    <Abschnitt id="kontakt" nummer={nummer} titel={k.nummerTitel} betont={betont} className="kontakt">
+    <Abschnitt id="kontakt" nummer={nummer} kopf={k.kopf} betont={betont} className="kontakt">
       {k.fragen?.length > 0 && (
         <Einblenden>
           <p className="label">{k.fragenTitel}</p>

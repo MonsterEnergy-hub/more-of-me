@@ -3,7 +3,7 @@ import { Abschnitt, Einblenden } from './Abschnitt.jsx';
 export default function Mehr({ nummer, inhalt, betont }) {
   const m = inhalt.mehr;
   return (
-    <Abschnitt id="mehr" nummer={nummer} titel={m.nummerTitel} betont={betont}>
+    <Abschnitt id="mehr" nummer={nummer} kopf={m.kopf} betont={betont}>
       <Einblenden>
         <blockquote className="mehr__zitat">«{m.zitat}»</blockquote>
       </Einblenden>

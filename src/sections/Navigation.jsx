@@ -1,16 +1,13 @@
 import { useEffect, useState } from 'react';
 
-// Ruhige Leiste, erscheint erst nach dem Hero: Name, Sprungmarken, Lesefortschritt
+// Ruhige Leiste, erscheint erst nach dem Hero: Name und Sprungmarken. Den Fortschritt zeigt das Wollknäuel.
 export default function Navigation({ inhalt, bausteine }) {
   const [sichtbar, setSichtbar] = useState(false);
-  const [fortschritt, setFortschritt] = useState(0);
   useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const max = document.documentElement.scrollHeight - innerHeight;
       setSichtbar(scrollY > innerHeight * 0.7);
-      setFortschritt(max > 0 ? Math.min(1, scrollY / max) : 0);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
@@ -23,10 +20,9 @@ export default function Navigation({ inhalt, bausteine }) {
       <a className="nav__name" href="#top">{inhalt.person.name}</a>
       <ul className="nav__links">
         {bausteine.map(id => (
-          <li key={id}><a href={`#${id}`}>{inhalt[id].nummerTitel[0]}</a></li>
+          <li key={id}><a href={`#${id}`}>{inhalt[id].kopf.nav}</a></li>
         ))}
       </ul>
-      <span className="nav__fortschritt" style={{ transform: `scaleX(${fortschritt})` }} aria-hidden="true" />
     </nav>
   );
 }
