@@ -1482,3 +1482,50 @@ h2.abschnitt__titel em {
   .station::before { inset: 0.75rem -0.6rem; }
   .projekt::before { left: -0.6rem; right: -0.6rem; }
 }
+
+/* ===== Runde 4 ===== */
+/* Leuchten bleibt, bis der Faden den nächsten Knoten erreicht; das Wackeln bleibt kurz */
+.station::before,
+.projekt::before {
+  transition: opacity 0.5s ease, box-shadow 0.5s ease;
+}
+.angekommen::before {
+  animation: faden-leuchten-an 1.2s ease-out forwards;
+}
+@keyframes faden-leuchten-an {
+  0% { opacity: 0; box-shadow: 0 0 0 0 transparent; }
+  25% { opacity: 1; box-shadow: 0 0 38px color-mix(in srgb, var(--akzent) 50%, transparent), inset 0 0 20px color-mix(in srgb, var(--akzent) 14%, transparent); }
+  100% { opacity: 1; box-shadow: 0 0 22px color-mix(in srgb, var(--akzent) 22%, transparent), inset 0 0 10px color-mix(in srgb, var(--akzent) 6%, transparent); }
+}
+
+/* Überschriften: Unterstreichung läuft von links nach rechts ein und wieder hinaus (ca. 2 s) */
+.abschnitt__titel {
+  position: relative;
+  width: fit-content;
+}
+.abschnitt__titel::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.08em;
+  height: max(3px, 0.06em);
+  border-radius: 3px;
+  background: var(--akzent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+.unterstreichen .abschnitt__titel::after {
+  animation: titel-strich 2.1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+}
+@keyframes titel-strich {
+  0% { transform: scaleX(0); transform-origin: left center; }
+  42% { transform: scaleX(1); transform-origin: left center; }
+  58% { transform: scaleX(1); transform-origin: right center; }
+  100% { transform: scaleX(0); transform-origin: right center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .angekommen::before { animation: none; opacity: 1; }
+  .unterstreichen .abschnitt__titel::after { animation: none; }
+}

@@ -52,9 +52,10 @@ export default function RoterFaden() {
       for (let l = 0; l <= len; l += 16) proben.push([l, path.getPointAtLength(l).y]);
       proben.push([len, path.getPointAtLength(len).y]);
       // Haltestellen: Stationen und Projekte, deren Knoten der Faden erreichen kann
-      halte = [...main.querySelectorAll('.station > .knoten, .projekt > .knoten')]
-        .map(k => ({ el: k.parentElement, y: lage(k)?.[1] }))
-        .filter(h => h.y != null);
+      halte = [...main.querySelectorAll('.knoten')]
+        .map(k => ({ el: k.parentElement, kopf: k.parentElement.matches('.abschnitt__kopf'), y: lage(k)?.[1] }))
+        .filter(h => h.y != null)
+        .sort((a, b) => a.y - b.y);
       zeichnen();
     };
 
@@ -72,10 +73,17 @@ export default function RoterFaden() {
       raf = 0;
       const ziel = scrollY + innerHeight * 0.72 - top;
       path.style.strokeDashoffset = ruhig.matches ? 0 : len - laengeBis(ziel);
-      // Kommt der Faden an einem Knoten an, leuchtet die Station kurz auf. Zurückscrollen setzt sie zurück.
-      if (!ruhig.matches) for (const h of halte) {
-        if (ziel >= h.y) h.el.classList.add('angekommen');
-        else if (ziel < h.y - 60) h.el.classList.remove('angekommen');
+      // Der zuletzt erreichte Knoten ist aktiv: seine Station leuchtet, bis der Faden den nächsten Knoten erreicht.
+      // Bei Abschnittsköpfen läuft beim Ankommen die Unterstreichung des Titels.
+      let aktiv = null;
+      for (const h of halte) if (ziel >= h.y) aktiv = h;
+      for (const h of halte) {
+        if (h.kopf) {
+          // Unterstreichung einmal komplett abspielen; erst wer weit zurückscrollt, sieht sie wieder
+          if (ziel >= h.y && !ruhig.matches) h.el.classList.add('unterstreichen');
+          else if (ziel < h.y - 120) h.el.classList.remove('unterstreichen');
+        } else if (h === aktiv && !ruhig.matches) h.el.classList.add('angekommen');
+        else h.el.classList.remove('angekommen');
       }
       const max = document.documentElement.scrollHeight - innerHeight;
       const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;

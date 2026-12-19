@@ -245,6 +245,7 @@ const andrew = {
       },
       {
         id: 'rhythm',
+        bilder: [{ src: 'media/projekte/rhythm-alltag.webp', alt: 'Drei Screens der App Rhythm: Heute, Kalender und Treffen-Vorschlag', text: 'Rhythm im Alltag: die Startseite, der Kalender und ein Vorschlag für ein Treffen.' }],
         art: 'Eigenes Projekt · seit Nov 2026',
         titel: 'Rhythm',
         untertitel: '«Deine Ziele und deine Menschen, in deinem Rhythmus.»',
