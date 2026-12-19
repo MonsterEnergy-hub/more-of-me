@@ -26,7 +26,7 @@ export default {
   betonen: ['projekte'],
 
   hero: {
-    foto: '', // z. B. 'media/andrew-hero.jpg' (in public/media ablegen); leer = Platzhalter
+    foto: 'media/andrew-hero.webp', // z. B. 'media/andrew-hero.jpg' (in public/media ablegen); leer = Platzhalter
     video: '', // nur Theme 'bold': z. B. 'media/andrew.mp4'
     fotoZeigen: true, // false für Firmen, die Bewerbungen ohne Foto verlangen (z. B. LVMH)
   },
