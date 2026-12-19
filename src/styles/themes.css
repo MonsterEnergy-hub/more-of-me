@@ -1,0 +1,46 @@
+/* Themes: ein Satz CSS-Variablen pro Richtung. Die Akzentfarbe kommt aus dem Firmenprofil
+   (--akzent, --akzent-text werden im <html>-Tag gesetzt). */
+
+:root,
+[data-theme='quiet'] {
+  --grund: #f6f1e7; /* Elfenbein */
+  --grund-2: #efe8da;
+  --text: #1a1816; /* fast Schwarz */
+  --text-leise: #5f5a52;
+  --linie: rgb(26 24 22 / 0.14);
+  --karte: #fbf8f2;
+  --font-titel: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-text: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --titel-gewicht: 400;
+  --titel-transform: none;
+  --titel-sperrung: -0.01em;
+  --kursiv: italic;
+  color-scheme: light;
+}
+
+[data-theme='bold'] {
+  --grund: #0b0b0c;
+  --grund-2: #151517;
+  --text: #f4f2ee;
+  --text-leise: #a19d96;
+  --linie: rgb(255 255 255 / 0.14);
+  --karte: #17171a;
+  --font-titel: 'Roboto Flex Variable', 'Roboto Flex', system-ui, sans-serif;
+  --font-text: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --titel-gewicht: 800;
+  --titel-transform: uppercase;
+  --titel-sperrung: -0.02em;
+  --kursiv: normal;
+  color-scheme: dark;
+}
+
+[data-theme='bold'] .abschnitt__titel em,
+[data-theme='bold'] .hero__rolle {
+  color: var(--akzent);
+}
+[data-theme='bold'] h3 {
+  font-stretch: 112%;
+}
+[data-theme='bold'] .projekt {
+  border-left: 6px solid var(--akzent);
+}
