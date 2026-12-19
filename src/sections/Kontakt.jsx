@@ -19,10 +19,27 @@ export default function Kontakt({ nummer, inhalt, betont }) {
           </dl>
         </Einblenden>
       )}
-      <Einblenden>
-        <p className="kontakt__frage">{k.frage}</p>
-        <p>{k.text}</p>
-      </Einblenden>
+      {/* Peak-End: Der Faden endet in einem letzten Knoten. Dort wird er «gebunden», die Höhepunkte leuchten auf
+          und die Seite endet mit einer offenen Frage an die Leserin oder den Leser, nicht mit Formalitäten. */}
+      <div className="schluss">
+        <span className="knoten knoten--ziel" data-faden aria-hidden="true" />
+        <Einblenden>
+          {k.schluss && <p className="label schluss__label">{k.schluss.label}</p>}
+          {k.schluss && <p className="schluss__satz">{k.schluss.satz}</p>}
+          {k.schluss?.hoehepunkte && (
+            <ul className="schluss__peaks">
+              {k.schluss.hoehepunkte.map(([z, t], i) => (
+                <li key={t} style={{ '--i': i }}>
+                  <strong>{z}</strong>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="kontakt__frage">{k.frage}</p>
+          <p className="schluss__text">{k.text}</p>
+        </Einblenden>
+      </div>
     </Abschnitt>
   );
 }

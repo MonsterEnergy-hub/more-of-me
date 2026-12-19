@@ -15,7 +15,7 @@ const andrew = {
 
   hero: {
     label: 'More of me',
-    rollen: ['Business Psychology, HSLU', 'Leutnant und Zugführer', 'City Leader bei noii', 'Entwickler der App Rhythm'], // [Q03][Q05][Q09][Q19]
+    rollen: ['Business Psychology, HSLU', 'Leutnant und Zugführer', 'City Leader bei Noii', 'Entwickler der App Rhythm'], // [Q03][Q05][Q09][Q19]
     nutzen:
       'Ich verbinde Menschenverständnis mit Umsetzung: Business Psychology an der HSLU mit Schnitt 5.0, Events mit bis zu 400 Gästen und ein geführter Zug mit 40 Soldaten.', // [Q03][Q16][Q05][Q09]
     verfuegbar: 'Ab Februar 2027 zu 100 % verfügbar', // [Q01][Q04]
@@ -30,19 +30,19 @@ const andrew = {
       'Ich möchte verstehen, was Menschen und Marken verbindet, daraus starke Erlebnisse und Partnerschaften entwickeln und damit wirtschaftlichen Erfolg schaffen.', // [Q02]
     // Ikigai aus dem Karriere-Kompass [Q02]
     ikigai: [
-      { feld: 'Was mich begeistert', kurz: 'Begeisterung', text: 'Sport, Events, Musik, Lifestyle, Luxus, Automotive, Marken und Menschen' },
-      { feld: 'Was ich gut kann', kurz: 'Können', text: 'Organisieren, kommunizieren, führen, vernetzen, präsentieren und unter Druck ruhig bleiben' },
-      { feld: 'Was die Welt braucht', kurz: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, starke Partnerschaften, emotionale Kundenbeziehungen und gute Führung' },
-      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Brand Experience, Partnerships, Marketing, Business Development und Projektleitung' },
+      { feld: 'Was mich begeistert', kurz: 'Begeisterung', text: 'Sport, Events, Musik, Lifestyle, Luxus und Automotive. Vor allem Marken und die Menschen, die sie erleben.' },
+      { feld: 'Was ich gut kann', kurz: 'Können', text: 'Organisieren, kommunizieren, führen, vernetzen und präsentieren. Laut Zeugnissen «sehr gut strukturiert» und auch in stressigen Situationen mit Überblick.' } /* [Q05][Q07] */,
+      { feld: 'Was die Welt braucht', kurz: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, starke Partnerschaften, emotionale Kundenbeziehungen und gute Führung. Mein Experiment zeigt: Aufrichtige Marken wirken, nach innen wie nach aussen.' } /* [Q12] */,
+      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Brand Experience, Partnerships, Marketing, Business Development und Projektleitung. Erprobt an Events mit 400 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' } /* [Q05][Q13][Q14] */,
     ],
     sweetSpot: 'Brand Experience & Strategic Partnerships',
-    staerke:
-      'Ich bin weder der reine Eventmanager noch der klassische Analyst. Meine Stärke liegt in der Kombination aus Menschenverständnis, Umsetzung, kommerziellem Denken und Führung.', // [Q02]
+    staerke: '', // gestrichen (Jana 19.12.2026)
     weg: ['Brand Experience', 'Strategic Partnerships', 'Leadership'], // [Q02]
     text: [
       'Ich studiere Business Psychology an der Hochschule Luzern, mit Major Markt- und Konsumentenpsychologie. Abschluss im Juli 2027, aktueller Schnitt 5.0.', // [Q03][Q16]
       'Was mich dabei interessiert, ist nicht die Theorie allein, sondern was sie mit Menschen und Marken macht: an einem Event mit 400 Gästen, am Empfang eines Autohauses oder in einer Kampagne für Swisstransplant.', // [Q05][Q18][Q13]
     ],
+    frage: 'Was macht aus einem Produkt oder einer Dienstleistung eine echte Marke?', // Jana 19.12.2026
   },
 
   erfahrung: {
@@ -52,9 +52,9 @@ const andrew = {
       {
         id: 'noii',
         zeitraum: 'Nov 2024 – Mär 2026',
-        firma: 'noii land AG, Zürich',
+        firma: 'Noii Land AG, Zürich',
         rolle: 'City Leader, Offline-Dating-Events',
-        kontext: 'noii bringt Menschen offline zusammen, an Events in Zürich und Umgebung. Ich war vor Ort verantwortlich, nebenberuflich neben Studium und Job.', // [Q05]
+        kontext: 'Noii bringt Menschen offline zusammen, an Events in Zürich und Umgebung. Ich war vor Ort verantwortlich, nebenberuflich neben Studium und Job.', // [Q05]
         zahl: { wert: 400, label: 'Gäste an den grössten Events, die ich geleitet habe' }, // [Q02][Q03]
         punkte: [
           'Events operativ geleitet, vom Set-up bis zum Check-in',
@@ -63,9 +63,9 @@ const andrew = {
           'Ansprechperson für Gäste, Crew und Locations',
           'Feedback der Gäste erhoben',
         ], // [Q05]
-        hard: ['Event-Operations', 'Moderation', 'Feedback-Erhebung'],
+        hard: ['Event-Operations', 'Crew-Koordination', 'Moderation'],
         soft: ['Führung im Einsatz', 'Auftreten vor Publikum', 'Belastbarkeit'],
-        zitat: { text: 'führte die Event Crew sicher, kompetent und kooperativ', von: 'Zeugnis noii' }, // [Q05]
+        zitat: { text: 'führte die Event Crew sicher, kompetent und kooperativ', von: 'Zeugnis Noii' }, // [Q05]
         denkweise: 'Ein Abend wirkt leicht, wenn die Vorbereitung es nicht war.', // [Q04]
       },
       {
@@ -74,7 +74,7 @@ const andrew = {
         firma: 'Mercer Schweiz AG, Zürich',
         rolle: 'Working Student, 40 %',
         kontext: 'Mercer gehört zu Marsh, einem internationalen Beratungskonzern. Ich arbeitete im HR-Operations-Team und lernte, wie ein Konzern intern kommuniziert.', // [Q11]
-        zahl: { wert: 5, label: 'Gesellschaften, betreut zusammen mit dem Shared Service Center in Warschau' }, // [Q11]
+        zahl: { wert: 5, label: 'Marsh-Gesellschaften, deren Personal ich mit dem Team in Warschau betreute' }, // [Q11]
         punkte: [
           'Mit internen Stakeholdern bis auf CEO-Ebene kommuniziert',
           'Ein internes Event evaluiert',
@@ -82,8 +82,8 @@ const andrew = {
           'Arbeitszeugnisse vorbereitet, Verträge und Vertragsänderungen versandt',
           'Personaldossiers gepflegt, in Workday',
         ], // [Q11][Q02][Q03]
-        hard: ['Workday', 'Prozesse im Konzern', 'Event-Evaluation'],
-        soft: ['Kommunikation auf allen Hierarchiestufen', 'Diskretion', 'Verlässlichkeit'],
+        hard: ['Workday', 'Vertrags- und Dokumentenprozesse', 'Zusammenarbeit über Länder'],
+        soft: ['Kommunikation auf allen Hierarchiestufen', 'Diskretion', 'Resilienz'],
         zitat: { text: 'conduct towards his line managers, colleagues and clients was always exemplary and loyal', von: 'Zeugnis Mercer' }, // [Q11]
         denkweise: 'Den Ton treffen, ob ich mit einem Team in Warschau schreibe oder mit der Geschäftsleitung spreche.',
       },
@@ -100,7 +100,7 @@ const andrew = {
           'Kaffeebars und Kundenzone betreut',
           'Service-Leads unterstützt, teils Werkstattaufträge fakturiert, in SAP',
         ], // [Q18][Q03]
-        hard: ['SAP', 'Kundenprozesse im Autohandel'],
+        hard: ['SAP', 'Kundenprozesse im Autohandel', 'Anliegen einschätzen und weiterleiten'],
         soft: ['Erster Eindruck', 'Schnelle Auffassungsgabe', 'Flexibilität'],
         zitat: { text: 'Seine Leistungen übertrafen unsere Erwartungen.', von: 'Zeugnis Academic Work' }, // [Q18]
         denkweise: 'Brand Experience beginnt nicht in der Kampagne, sondern im ersten Gespräch.',
@@ -109,7 +109,7 @@ const andrew = {
         id: 'batmaid',
         zeitraum: 'Feb – Jul 2024',
         firma: 'Batmaid (Batgroup SA), Zürich',
-        rolle: 'Customer Experience Assistant, Praktikum',
+        rolle: 'Customer Experience Assistant, Praktikum, 100 %', // Pensum: Jana 19.12.2026
         kontext: 'Batmaid vermittelt Reinigungskräfte. Ich betreute Kundinnen und Kunden in der ganzen Deutschschweiz.', // [Q06]
         zahl: { wert: 6, label: 'Monate Customer Experience für die ganze Deutschschweiz' }, // [Q06]
         punkte: [
@@ -117,9 +117,8 @@ const andrew = {
           'Beschwerden gelöst',
           'Datenbank und CRM verwaltet',
           'Kommunikationsprozesse und das Verkaufsmanagement verbessert',
-          'Aufgaben im HR übernommen',
         ], // [Q06]
-        hard: ['CRM', 'Kundenlebenszyklus', 'Prozessoptimierung'],
+        hard: ['CRM', 'Neukunden- und Rückgewinnung', 'Prozessoptimierung'],
         soft: ['Psychologisches Geschick', 'Ruhe', 'Organisation'],
         zitat: { text: 'ruhige, äusserst organisierte und kommunikativ exzellente Arbeitsweise', von: 'Zeugnis Batmaid' }, // [Q06]
         denkweise: 'Eine Beschwerde ist die beste Gelegenheit, eine Kundin zu halten.',
@@ -137,8 +136,8 @@ const andrew = {
           'Interne Events mitorganisiert',
           'Das Flugzeugmanagement und die Administration unterstützt',
         ], // [Q07]
-        hard: ['Präsentationen', 'Factsheets', 'Event-Support'],
-        soft: ['Verantwortungsbewusstsein', 'Überblick unter Druck'],
+        hard: ['Präsentationen und Factsheets', 'Marketing im Premium-Umfeld', 'Event-Support'],
+        soft: ['Verantwortungsbewusstsein', 'Überblick unter Druck', 'Teamorientierung'],
         zitat: { text: 'behielt auch in stressigen Situationen stets den Überblick mit seiner ruhigen Art', von: 'Zeugnis AXIS Aviation' }, // [Q07]
         denkweise: 'Premium heisst: Jedes Detail ist Teil der Marke.',
       },
@@ -146,12 +145,12 @@ const andrew = {
         id: 'securitas',
         zeitraum: 'Mär – Dez 2023',
         firma: 'Securitas AG, Zürich',
-        rolle: 'Mitarbeiter Sicherheitsdienst öffentlicher Verkehr',
+        rolle: 'Mitarbeiter Sicherheitsdienst öffentlicher Verkehr, 20 %', // Pensum: Jana 19.12.2026
         kontext: 'Unterwegs in Zügen und Bahnhöfen, wo Situationen schnell kippen können.', // [Q08]
         zahl: { wert: 4, label: 'Lehrgänge: Einsatz, Publikum, Sicherheit, Aufsichtsdienst ÖV' }, // [Q08]
         punkte: ['Auf Patrouillen Konflikte deeskaliert', 'Mit Blaulichtorganisationen zusammengearbeitet'], // [Q08]
-        hard: ['Deeskalation', 'Einsatzabläufe'],
-        soft: ['Klare Kommunikation', 'Ruhe in dynamischen Situationen'],
+        hard: ['Deeskalation', 'Einsätze mit Blaulichtorganisationen', 'Vier Sicherheitslehrgänge'],
+        soft: ['Klare Kommunikation', 'Ruhe in dynamischen Situationen', 'Gewissenhaftigkeit'],
         zitat: { text: 'Wir waren mit seinen Leistungen sehr zufrieden.', von: 'Zeugnis Securitas' }, // [Q08]
         denkweise: 'Ruhig und klar bleiben, gerade wenn es angespannt wird.',
       },
@@ -188,17 +187,14 @@ const andrew = {
         untertitel: 'Wie Kundinnen und Kunden einen Schweizer Autohändler neben seinem Hersteller wahrnehmen',
         text: 'Meine Bachelorarbeit. Den Praxispartner Merbag habe ich selbst gewonnen.', // [Q01]
         fall: [
-          ['Frage', 'Ordnen Kundinnen und Kunden ihre Erfahrungen dem Namen Merbag zu, und passt ihr Bild zum angestrebten Markenbild?'],
-          ['Vorgehen', 'Quantitative Befragung von Kundinnen und Kunden, ausgewertet entlang der Facetten des Brand Identity Prism von Kapferer.'],
-          ['Ergebnis', 'Vorstudie im Dezember 2026 abgegeben. Ziel bis Juni 2027: ein Facettenprofil und höchstens fünf Handlungsfelder.'],
+          ['Ziel', 'Herausfinden, ob Kundinnen und Kunden ihre Erfahrungen dem Namen Merbag zuordnen und ob ihr Bild zum angestrebten Markenbild passt. Merbag tritt seit Februar 2022 als eigene Marke auf und will in Europa wachsen.'],
+          ['Vorgehen', 'Quantitative Befragung von Kundinnen und Kunden aus dem CRM, ausgewertet entlang der sechs Facetten des Brand Identity Prism von Kapferer. Geplant sind mindestens 136 auswertbare Fragebögen, angestrebt rund 500.'],
+          ['Ergebnis', 'Die Vorstudie ist seit Dezember 2026 abgegeben. Sie zeigt eine echte Forschungslücke: Zu einer Händlermarke neben einer einzigen Prestige-Herstellermarke gibt es bisher keine Studie.'],
+          ['Praxisnutzen', 'Bis Juni 2027 entsteht ein Facettenprofil mit höchstens fünf Handlungsfeldern. Merbag sieht damit, wo Selbstbild und Kundenbild auseinandergehen, und kann die eigene Marke gezielt schärfen.'],
         ], // [Q14]
-        details: [
-          'Merbag tritt seit Februar 2022 als eigene Marke auf.',
-          'Zur Händlermarke neben einer einzigen Prestige-Herstellermarke fand die Vorstudie keine Studie, also eine echte Forschungslücke.',
-          'Geplant sind mindestens 136 auswertbare Fragebögen, angestrebt rund 500.',
-        ], // [Q14]
+        details: [],
         hard: ['Markenforschung', 'Fragebogendesign', 'Statistik'],
-        soft: ['Eigeninitiative', 'Partner gewinnen'],
+        soft: ['Eigeninitiative', 'Partner gewinnen', 'Ausdauer'],
         denkweise: 'Eine Marke ist das, was im Kopf der Kundschaft ankommt, nicht das, was im Leitbild steht.',
       },
       {
@@ -209,17 +205,14 @@ const andrew = {
         untertitel: 'Ein Werbepitch für Swisstransplant',
         text: 'Im Team «InformationLab» entwickelt. Pitch im Januar 2027.', // [Q13]
         fall: [
-          ['Frage', 'Wie gewinnt Swisstransplant junge Fachpersonen in Spitälern? 2025 wurde bei 382 von 1’116 möglichen Spenderinnen und Spendern die Spende nicht geprüft.'],
-          ['Vorgehen', 'Zielgruppe und Hürden analysiert. Die Einsicht: Es fehlt nicht an Wissen, sondern an der Sicherheit, die Fachpersonen anrufen zu dürfen.'],
-          ['Ergebnis', 'Claim «Organspende? Frag die FOGS.», eine einzige Handlung (den Life-Saver-Kontakt speichern) und ein Pilot in 2–3 Spitälern.'],
+          ['Ziel', 'Junge Fachpersonen in Spitälern gewinnen. 2025 wurde bei 382 von 1’116 möglichen Spenderinnen und Spendern die Spende nicht geprüft. Die Evaluationsrate soll von 66 % auf mindestens 80 % steigen.'],
+          ['Vorgehen', 'Zielgruppe und Hürden im Team analysiert. Die Einsicht: Es fehlt nicht an Wissen, sondern an der Sicherheit, die Fachpersonen anrufen zu dürfen. Darauf baut eine Kampagne entlang von 7 Wirkprinzipien der Werbepsychologie.'],
+          ['Ergebnis', 'Der Claim «Organspende? Frag die FOGS.» und eine einzige Handlung: den Life-Saver-Kontakt speichern. Dazu Reels, Screens, Telefon-Kleber, Messenger-Seeding, Medfluencer und ein Gastvortrag, in drei Paketen von CHF 33’180 bis 52’640.'],
+          ['Praxisnutzen', 'Swisstransplant kann die Kampagne zuerst als Pilot in 2–3 Spitälern testen und danach ausrollen. Der Pitch findet im Januar 2027 statt.'],
         ], // [Q13]
-        details: [
-          'Ziel: die Evaluationsrate von 66 % auf mindestens 80 % heben.',
-          'Kanäle: Reels, Screens, Telefon-Kleber, Messenger-Seeding, Medfluencer und ein Gastvortrag.',
-          'Die Kampagne stützt sich auf 7 Wirkprinzipien der Werbepsychologie.',
-        ], // [Q13]
+        details: [],
         hard: ['Insight-Arbeit', 'Kampagnenkonzept', 'Kanalplanung'],
-        soft: ['Teamarbeit', 'Pitchen'],
+        soft: ['Teamarbeit', 'Pitchen', 'Empathie für die Zielgruppe'],
         denkweise: 'Erst die echte Hürde finden, dann eine einzige, einfache Handlung verlangen.',
       },
       {
@@ -230,17 +223,14 @@ const andrew = {
         untertitel: 'Steigt die Bewerbungsabsicht, wenn Produkt- und Arbeitgebermarke gleich aufrichtig wirken?',
         text: 'Teamprojekt im Modul Statistik.', // [Q12]
         fall: [
-          ['Frage', 'Wirken Produktmarke und Arbeitgebermarke zusammen auf die Bewerbungsabsicht?'],
-          ['Vorgehen', 'Online-Experiment mit 8 Varianten einer fiktiven Firma, N = 133.'],
-          ['Ergebnis', 'Die aufrichtige Arbeitgebermarke wirkt sehr stark, gute Produkte verstärken den Effekt. Das Modell erklärt 79 % der Varianz.'],
+          ['Ziel', 'Prüfen, ob die Bewerbungsabsicht steigt, wenn Produktmarke und Arbeitgebermarke gleich aufrichtig wirken.'],
+          ['Vorgehen', 'Online-Experiment im Team mit einer fiktiven Firma und ihrem Traineeprogramm. Design 2 × 2 × 2: Aufrichtigkeit der Produkte und des Arbeitgebers, Branche als Kontrolle, also 8 Varianten. Erhoben mit SoSci Survey (N = 133), ausgewertet mit zweifaktorieller ANOVA.'],
+          ['Ergebnis', 'Die aufrichtige Arbeitgebermarke wirkt sehr stark (ηp² = .77), die Produktmarke mittel (ηp² = .28). Zusammen wirken sie stärker als einzeln (Interaktion p = .007). Das Modell erklärt 79 % der Varianz.'],
+          ['Praxisnutzen', 'Marketing und HR sollten ihre Marken abstimmen. Wer gute Produkte hat, gewinnt mit einer glaubwürdigen Arbeitgebermarke zusätzlich Bewerbende.'],
         ], // [Q12]
-        details: [
-          'Design 2 × 2 × 2: Aufrichtigkeit der Produkte und des Arbeitgebers, Branche als Kontrolle.',
-          'Effekt Arbeitgeber ηp² = .77, Produkt ηp² = .28, Interaktion signifikant (p = .007).',
-          'Fazit für die Praxis: Marketing und HR sollten ihre Marken abstimmen.',
-        ], // [Q12]
+        details: [],
         hard: ['Experimentdesign', 'ANOVA', 'SoSci Survey'],
-        soft: ['Analytisches Denken', 'Teamarbeit'],
+        soft: ['Analytisches Denken', 'Teamarbeit', 'Sorgfalt'],
         denkweise: 'Eine Marke wirkt nach innen und nach aussen, also muss sie aus einem Guss sein.',
       },
       {
@@ -251,18 +241,14 @@ const andrew = {
         untertitel: '«Deine Ziele und deine Menschen, in deinem Rhythmus.»',
         text: 'Eine iPhone-App für Freundschaften, private Ziele und Termine, die ich mit Claude programmiere.', // [Q19][Q03]
         fall: [
-          ['Frage', 'Wie hilft eine App, Freundschaften und Ziele zu pflegen, ohne Druck und ohne schlechtes Gewissen?'],
-          ['Vorgehen', 'Jede Funktion psychologisch begründet und in Swift umgesetzt, ohne Server, ohne Konto. Die Daten bleiben auf dem iPhone.'],
-          ['Ergebnis', 'In Phase 2 mit Tagesplan und Vorschlagszeiten, getestet mit 3 Personen.'],
+          ['Ziel', 'Eine App, die hilft, Freundschaften und private Ziele zu pflegen, ohne Druck und ohne schlechtes Gewissen.'],
+          ['Vorgehen', 'Jede Funktion ist psychologisch begründet und in Swift umgesetzt, ohne Server und ohne Konto. Pro Person gibt es einen eigenen Kontakt-Rhythmus, die Farbe geht von Grün bis Orange, nie Rot. Ziele laufen über WOOP und einen Plan in drei Schritten. Die App schreibt nie Nachrichten für dich: «Die Worte bleiben deine.»'],
+          ['Ergebnis', 'Die App ist in Phase 2 mit Tagesplan und Vorschlagszeiten im Kalender und wurde mit 3 Testpersonen geprüft.'],
+          ['Praxisnutzen', 'Rhythm zeigt, wie Verhaltensdesign ohne Druck funktioniert: höchstens 5 Erinnerungen pro Tag, und wenn sie oft weggewischt werden, wird die App leiser und sagt das offen. Die Daten bleiben auf dem iPhone.'],
         ], // [Q19][Q03]
-        details: [
-          'Pro Person ein eigener Kontakt-Rhythmus, die Farbe geht von Grün bis Orange, nie Rot. Die App zählt nichts.',
-          'Höchstens 5 Erinnerungen pro Tag. Werden sie oft weggewischt, wird die App leiser und sagt das offen.',
-          'Ziele mit WOOP und einem Plan in drei Schritten. Die «Mini»-Version für müde Tage zählt auch.',
-          'Die App schreibt nie Nachrichten für dich: «Die Worte bleiben deine.»',
-        ], // [Q19]
+        details: [],
         hard: ['Swift und SwiftUI', 'Verhaltensdesign', 'Arbeiten mit KI'],
-        soft: ['Neugier', 'Durchhaltewille'],
+        soft: ['Neugier', 'Durchhaltewille', 'Nutzerfokus'],
         denkweise: 'Neue Tools lerne ich, indem ich sie benutze.', // [Q04]
       },
       {
@@ -273,13 +259,14 @@ const andrew = {
         untertitel: 'Ein App-Konzept gegen Doomscrolling',
         text: 'Teamprojekt im Modul Medienpsychologie, zu fünft.', // [Q15]
         fall: [
-          ['Frage', 'Wie lässt sich Doomscrolling bei 18- bis 30-Jährigen unterbrechen?'],
-          ['Vorgehen', 'App-Konzept auf Basis von Instant Gratification und Mood Management: Es erkennt den Impuls und schlägt eine Pause oder einen Medienwechsel vor.'],
-          ['Ergebnis', 'Konzept mit 7 Funktionen und ein Studiendesign über 6 Wochen mit 56 Personen pro Gruppe.'],
+          ['Ziel', 'Doomscrolling bei 18- bis 30-Jährigen unterbrechen, ohne Verbote.'],
+          ['Vorgehen', 'Im Team ein App-Konzept auf Basis von Instant Gratification und Mood Management entwickelt. Die App erkennt den Impuls, zeigt die Stimmung als «Wetter» in fünf Wetterlagen und schlägt eine Pause oder einen Medienwechsel vor.'],
+          ['Ergebnis', 'Ein Konzept mit 7 Funktionen und ein Studiendesign über 6 Wochen: personalisiert gegen nicht personalisiert, mit 56 Personen pro Gruppe, berechnet mit G*Power.'],
+          ['Praxisnutzen', 'Die Studie prüft, ob personalisierte Empfehlungen besser helfen. Das Prinzip passt zu jeder App, die mit dem Impuls arbeiten will statt dagegen.'],
         ], // [Q15]
-        details: ['Die Stimmung erscheint als «Wetter» in fünf Wetterlagen.', 'Die Stichprobe wurde mit G*Power berechnet.'], // [Q15]
-        hard: ['Medienpsychologie', 'Studiendesign'],
-        soft: ['Teamarbeit', 'Kreativität'],
+        details: [],
+        hard: ['Medienpsychologie', 'Konzeption', 'Studiendesign'],
+        soft: ['Teamarbeit', 'Kreativität', 'Perspektivenwechsel'],
         denkweise: 'Gutes Design arbeitet mit dem Impuls, nicht gegen ihn.',
       },
     ],
@@ -330,7 +317,7 @@ const andrew = {
     liste: [
       { zitat: 'Seine Leistungen übertrafen unsere Erwartungen.', von: 'Academic Work, Einsatz bei AMAG' },
       { zitat: 'unersetzlicher Mitarbeiter', von: 'Batmaid' },
-      { zitat: 'sehr hohe Belastbarkeit und Einsatzbereitschaft', von: 'noii' },
+      { zitat: 'sehr hohe Belastbarkeit und Einsatzbereitschaft', von: 'Noii' },
       { zitat: 'demonstrated resilience in stressful situations', von: 'Mercer' },
       { zitat: 'ausgeprägtes Verantwortungsbewusstsein sowie Leistungsbereitschaft', von: 'AXIS Aviation' },
     ],
@@ -342,7 +329,7 @@ const andrew = {
       titel: 'Werkzeuge',
       liste: ['SPSS', 'Qualtrics', 'SoSci Survey', 'Excel', 'PowerPoint', 'Google Workspace', 'Miro', 'SAP', 'Workday', 'CRM', 'CapCut', 'Swift', 'KI-Tools'],
     }, // [Q03][Q19]
-    sprachen: 'Deutsch und Englisch (Muttersprache), Französisch (Konversation)', // [Q03]
+    sprachen: ['Deutsch, Muttersprache', 'Englisch, Muttersprache', 'Französisch, Konversation'], // [Q03]
     zitat: { text: 'Neue Tools lerne ich, indem ich sie benutze.', von: 'Andrew' }, // [Q04]
   },
 
@@ -363,6 +350,16 @@ const andrew = {
     ],
     frage: 'Wo würde ein psychologischer Blick in Ihrem Team am meisten bewirken?',
     text: 'Ich freue mich auf ein Gespräch.',
+    // Peak-End: Das Ende bündelt die Höhepunkte und gibt den Faden an die Leserin oder den Leser weiter
+    schluss: {
+      label: 'Das Ende vom roten Faden',
+      satz: 'Hier endet mein Faden. Die nächste Station könnte Ihr Team sein.',
+      hoehepunkte: [
+        ['400', 'Gäste an Events geleitet'], // [Q02][Q05]
+        ['40', 'Soldaten als Zugführer geführt'], // [Q09]
+        ['5.0', 'Notenschnitt an der HSLU'], // [Q16]
+      ],
+    },
   },
 
   fussband: 'Modelle zeigen, was passiert. Ein Gespräch zeigt, wer dahinter steht.',

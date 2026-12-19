@@ -15,10 +15,16 @@ export default function Profil({ nummer, inhalt, betont }) {
         </Einblenden>
         <Einblenden delay={0.1}>
           <blockquote className="leitbild">{p.nordstern}</blockquote>
-          <p className="staerke">{p.staerke}</p>
+          {p.staerke && <p className="staerke">{p.staerke}</p>}
           {p.text.map(t => <p key={t}>{t}</p>)}
-          <ol className="weg" aria-label="Mein Weg">
-            {p.weg.map((w, i) => <li key={w}>{i === 0 ? w : <span>{w}</span>}</li>)}
+          {p.frage && <p className="kompass__frage">{p.frage}</p>}
+          <ol className="wegleiste" aria-label="Mein Weg">
+            {p.weg.map((w, i) => (
+              <li key={w}>
+                {i > 0 && <span className="wegleiste__pfeil" aria-hidden="true">→</span>}
+                <span className="wegleiste__schritt">{w}</span>
+              </li>
+            ))}
           </ol>
         </Einblenden>
         {/* Wegpunkte in der Spaltenlücke: der Faden verlässt das Ikigai nach rechts unten und läuft zwischen den Spalten hinab */}

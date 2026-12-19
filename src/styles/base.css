@@ -1529,3 +1529,151 @@ h2.abschnitt__titel em {
   .angekommen::before { animation: none; opacity: 1; }
   .unterstreichen .abschnitt__titel::after { animation: none; }
 }
+
+/* ===== Runde 5 ===== */
+/* Unterstreichung startet sofort, wenn der Faden ankommt */
+.unterstreichen .abschnitt__titel::after {
+  animation-delay: 0s;
+}
+/* Markenfrage im Kompass */
+.kompass__frage {
+  margin: 1.75rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--akzent);
+  font-family: var(--font-titel);
+  font-style: var(--kursiv);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--akzent);
+}
+/* Weg: gleiche Abstände und Pfeile zwischen allen drei Begriffen */
+.wegleiste {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0;
+  font-size: 0.85rem;
+}
+.wegleiste li {
+  display: inline-flex;
+  align-items: center;
+}
+.wegleiste__pfeil {
+  width: 2.4rem;
+  text-align: center;
+  color: var(--akzent);
+}
+.wegleiste__schritt {
+  border: 1px solid var(--akzent);
+  color: var(--akzent);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  white-space: nowrap;
+}
+/* Sprachen untereinander */
+.sprachen__liste {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0;
+}
+.sprachen__liste li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--linie);
+}
+/* Schluss nach Peak-End */
+.schluss {
+  position: relative;
+  margin-top: clamp(5rem, 10vw, 8rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--linie);
+}
+.schluss > .knoten--ziel {
+  top: clamp(2.5rem, 5vw, 4rem);
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.4s ease;
+}
+.schluss.angekommen > .knoten--ziel {
+  background: var(--akzent);
+  transform: scale(1.35);
+}
+.schluss > .knoten--ziel::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--akzent);
+  opacity: 0;
+}
+.schluss.angekommen > .knoten--ziel::after {
+  animation: ziel-ring 1.6s ease-out 2;
+}
+@keyframes ziel-ring {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(4); opacity: 0; }
+}
+.schluss__label {
+  margin: 0 0 1rem;
+}
+.schluss__satz {
+  font-family: var(--font-titel);
+  font-weight: var(--titel-gewicht);
+  text-transform: var(--titel-transform);
+  font-size: clamp(2.4rem, 5.6vw, 4.8rem);
+  line-height: 1.04;
+  max-width: 60rem;
+  margin: 0 0 2.5rem;
+}
+.schluss__peaks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1.25rem;
+}
+.schluss__peaks li {
+  border-top: 2px solid var(--akzent);
+  padding-top: 0.9rem;
+  opacity: 0.35;
+  transform: translateY(8px);
+  transition: opacity 0.6s ease calc(var(--i) * 0.18s + 0.3s), transform 0.6s ease calc(var(--i) * 0.18s + 0.3s);
+}
+.schluss.angekommen .schluss__peaks li {
+  opacity: 1;
+  transform: none;
+}
+.schluss__peaks strong {
+  display: block;
+  font-family: var(--font-titel);
+  font-weight: var(--titel-gewicht);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 1;
+  color: var(--akzent);
+}
+.schluss__peaks span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+}
+.schluss .kontakt__frage {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  max-width: 46rem;
+}
+.schluss__text {
+  font-size: 1.1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .schluss__peaks li { opacity: 1; transform: none; }
+}
+.leitbild + p {
+  margin-top: 1.75rem;
+}
+@media (max-width: 760px) {
+  .schluss > .knoten--ziel { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
+  .schluss.angekommen > .knoten--ziel { transform: scale(1.15); }
+}

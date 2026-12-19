@@ -12,7 +12,12 @@ export default function Skills({ nummer, inhalt, betont }) {
       </div>
       <Einblenden>
         <div className="raster raster--2 skills-unten">
-          <p className="sprachen"><span className="label">Sprachen</span>{s.sprachen}</p>
+          <div className="sprachen">
+            <span className="label">Sprachen</span>
+            <ul className="sprachen__liste">
+              {[].concat(s.sprachen).map(x => <li key={x}>{x}</li>)}
+            </ul>
+          </div>
           {s.zitat && <p className="zitat-klein">«{s.zitat.text}»</p>}
         </div>
       </Einblenden>
