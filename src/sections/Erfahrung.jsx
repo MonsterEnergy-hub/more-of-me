@@ -20,6 +20,7 @@ export default function Erfahrung({ nummer, inhalt, betont }) {
                       <li key={pt}>{pt}</li>
                     ))}
                   </ul>
+                  {s.fazit && <p className="station__fazit">{s.fazit}</p>}
                 </div>
                 {s.zahl && (
                   <p className="station__zahl">

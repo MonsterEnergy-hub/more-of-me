@@ -7,9 +7,7 @@ const andrew = {
   person: {
     vorname: 'Andrew',
     name: 'Andrew Märchy',
-    // Platzhalter: Jana trägt die Kontaktdaten selbst ein (nicht in den Fakten).
-    email: '[E-Mail]',
-    telefon: '[Telefon]',
+    // Bewusst ohne E-Mail und Telefon (Jana, 19.12.2026)
     ort: 'Zürich', // [Q01] Heimatort; Wohnort bei Bedarf im Profil ersetzen
   },
 
@@ -34,7 +32,8 @@ const andrew = {
       'Ich entwickle Markenpartnerschaften und Erlebnisse, die Menschen bewegen und gleichzeitig wirtschaftlichen Mehrwert schaffen.', // [Q02]
     text: [
       'Ich studiere Business Psychology an der Hochschule Luzern, mit Major Markt- und Konsumentenpsychologie und Minor HR- und Organisationspsychologie. Abschluss im Juli 2027, aktueller Schnitt 5.0.', // [Q03][Q16]
-      'Neben dem Studium habe ich Events mit bis zu 400 Gästen geleitet, im HR eines internationalen Beratungsunternehmens gearbeitet und als Leutnant einen Zug mit 40 Soldaten geführt.', // [Q05][Q02][Q11][Q09]
+      'Neben dem Studium habe ich Events mit bis zu 400 Gästen geleitet und im HR eines internationalen Beratungsunternehmens gearbeitet.', // [Q05][Q02][Q11]
+      'Im Sicherheitsdienst des öffentlichen Verkehrs habe ich gelernt, Konflikte zu deeskalieren, und als Leutnant einen Zug mit 40 Soldaten geführt. Beides hat mir gezeigt, wie viel Kommunikation ausmacht, wenn eine Situation schnell kippen kann.', // [Q08][Q09]
     ],
     fokus: 'Brand Experience und Strategic Partnerships, dazu Konsumentenpsychologie und Verhaltensökonomie.', // [Q02][Q01]
   },
@@ -112,9 +111,14 @@ const andrew = {
         id: 'securitas',
         zeitraum: 'Mär – Dez 2023',
         firma: 'Securitas AG, Zürich',
-        rolle: 'Mitarbeiter Sicherheitsdienst ÖV',
-        zahl: null,
-        punkte: ['Konflikte in Zügen und Bahnhöfen deeskaliert', 'Mit Blaulichtorganisationen zusammengearbeitet'],
+        rolle: 'Mitarbeiter Sicherheitsdienst öffentlicher Verkehr',
+        zahl: { wert: 4, label: 'Lehrgänge: Einsatz, Publikum, Sicherheit, Aufsichtsdienst ÖV' },
+        punkte: [
+          'Auf Patrouillen in Zügen und Bahnhöfen Konflikte deeskaliert',
+          'Mit Blaulichtorganisationen zusammengearbeitet',
+          'Laut Zeugnis: «Wir waren mit seinen Leistungen sehr zufrieden.»',
+        ],
+        fazit: 'Was ich mitnehme: ruhig und klar kommunizieren, gerade wenn eine Situation angespannt ist.',
         quellen: 'Q08',
       },
       {
@@ -128,11 +132,12 @@ const andrew = {
           'Verantwortung rund um die Uhr, Stellvertretung des Einheitskommandanten',
           'Ausbildung des Zuges geplant und durchgeführt',
         ],
+        fazit: 'Was ich mitnehme: Menschen unterschiedlicher Herkunft führen und Verantwortung übernehmen, rund um die Uhr.',
         quellen: 'Q09, Q03',
       },
     ],
-    // Standard: Securitas ausgeblendet (Ton, siehe Fakten Abschnitt 5)
-    ausblenden: ['securitas'],
+    // Securitas wird gezeigt, mit Fokus auf Kommunikation in dynamischen Situationen (Jana, 19.12.2026)
+    ausblenden: [],
   },
 
   projekte: {
@@ -273,7 +278,8 @@ const andrew = {
       punkte: [
         'Konsumenten- und Entscheidungspsychologie',
         'Marktforschung: Umfragen, Experimente, Interviews',
-        'Führung und Konfliktmanagement',
+        'Kommunikation in dynamischen Situationen: Deeskalation im ÖV, Führung im Militär',
+        'Führung und Konfliktmanagement (SVF-Module)',
         'Präsentation und Kommunikation',
         'Events planen und vor Ort leiten',
       ], // [Q03][Q09][Q10][Q05]
@@ -297,7 +303,6 @@ const andrew = {
     nummerTitel: ['Kontakt', 'Gespräch'],
     frage: 'Wo würde ein psychologischer Blick in Ihrem Team am meisten bewirken?',
     text: 'Ich freue mich auf ein Gespräch. Nach den Prüfungen im Januar bin ich ab Februar 2027 zu 100 % verfügbar.', // [Q01][Q04]
-    button: 'E-Mail schreiben',
   },
 
   fussband: 'Modelle zeigen, was passiert. Ein Gespräch zeigt, wer dahinter steht.',

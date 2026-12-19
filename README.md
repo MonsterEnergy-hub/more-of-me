@@ -52,6 +52,5 @@ für Bold Dark `hero.video: 'media/andrew.mp4'`). Ohne Foto erscheint ein ruhige
 
 ## Offen
 
-- Kontaktdaten: `[E-Mail]` und `[Telefon]` in `src/content/andrew.js` ersetzen (erscheinen bis dahin gelb markiert).
 - Hero-Foto (symmetrisch, ruhiger Hintergrund) und Video für Bold Dark.
 - Visionboard: zurückgestellt.

@@ -3,6 +3,9 @@
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  NODE_VERSION = "22"
+
 # Alle Seiten mit noindex markieren, auch für Suchmaschinen, die das Meta-Tag ignorieren
 [[headers]]
   for = "/*"
