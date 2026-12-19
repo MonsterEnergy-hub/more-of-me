@@ -8,6 +8,7 @@ import Stimmen from './sections/Stimmen.jsx';
 import Skills from './sections/Skills.jsx';
 import Mehr from './sections/Mehr.jsx';
 import Kontakt from './sections/Kontakt.jsx';
+import Navigation from './sections/Navigation.jsx';
 
 const BAUSTEINE = { profil: Profil, erfahrung: Erfahrung, projekte: Projekte, ausbildung: Ausbildung, stimmen: Stimmen, skills: Skills, mehr: Mehr, kontakt: Kontakt };
 
@@ -15,8 +16,9 @@ export default function App() {
   const liste = (profil.bausteine || []).filter(id => BAUSTEINE[id]);
   return (
     <>
-      <main>
-        <Hero inhalt={inhalt} profil={profil} />
+      <Navigation inhalt={inhalt} bausteine={liste} />
+      <main id="top">
+        <Hero inhalt={inhalt} profil={profil} erstesZiel={liste[0]} />
         {liste.map((id, i) => {
           const Baustein = BAUSTEINE[id];
           return <Baustein key={id} nummer={i + 1} inhalt={inhalt} profil={profil} betont={profil.betonen?.includes(id)} />;

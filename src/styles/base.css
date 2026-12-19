@@ -135,8 +135,8 @@ main {
   right: 0;
 }
 .hero__foto {
-  margin: 3rem 0 2rem;
-  width: min(15rem, 52vw);
+  margin: 2.5rem 0 1.5rem;
+  width: min(11.5rem, 42vw, 24svh);
   aspect-ratio: 4 / 5;
 }
 .hero__foto img {
@@ -154,7 +154,7 @@ main {
   place-items: center;
   align-content: center;
   font-family: var(--font-titel);
-  font-size: 3.5rem;
+  font-size: clamp(2rem, 5svh, 3rem);
   color: var(--text-leise);
   position: relative;
 }
@@ -615,4 +615,195 @@ main {
   font-family: var(--font-text);
   font-size: 1rem;
   font-weight: 600;
+}
+
+/* ---------- Hero: Name als Hauptzeile ---------- */
+html {
+  scroll-behavior: smooth;
+}
+section[id] {
+  scroll-margin-top: 3.5rem;
+}
+.hero__name {
+  font-size: clamp(3.4rem, min(11vw, 13svh), 9rem);
+  line-height: 0.95;
+  margin: 0 0 1rem;
+}
+.hero__nach {
+  font-style: var(--kursiv);
+  color: var(--akzent);
+}
+.hero__nutzen {
+  max-width: 36rem;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  margin: 0.5rem 0 1rem;
+}
+.hero__verfuegbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--text-leise);
+  margin-bottom: 1.5rem;
+}
+.punkt {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--akzent);
+}
+.hero__weiter {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.8rem 0.4rem;
+  border-bottom: 1px solid var(--linie);
+}
+.hero__weiter span {
+  display: inline-block;
+  margin-left: 0.4rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__weiter span {
+    animation: schweben 2.4s ease-in-out infinite;
+  }
+}
+@keyframes schweben {
+  50% {
+    transform: translateY(4px);
+  }
+}
+.hero--bold .hero__name {
+  font-size: clamp(2.6rem, min(8vw, 10svh), 6.5rem);
+}
+.hero--bold .hero__pressure {
+  height: clamp(6rem, 18vw, 14rem);
+  margin: 2.5rem 0 1rem;
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0.85rem clamp(1.25rem, 6vw, 6rem);
+  background: var(--grund);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linie);
+  transform: translateY(-110%);
+  transition: transform 0.35s ease;
+}
+.nav--sichtbar {
+  transform: none;
+}
+.nav a {
+  text-decoration: none;
+}
+.nav__name {
+  font-family: var(--font-titel);
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+[data-theme='bold'] .nav__name {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+.nav__links {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+.nav__links a {
+  color: var(--text-leise);
+}
+.nav__links a:hover {
+  color: var(--text);
+}
+@media (min-width: 900px) {
+  .nav__links {
+    display: flex;
+  }
+}
+.nav__fortschritt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--akzent);
+  transform-origin: 0 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav {
+    transition: none;
+  }
+}
+
+/* ---------- Projekt: Frage, Vorgehen, Ergebnis ---------- */
+.projekt__text {
+  color: var(--text-leise);
+  margin-bottom: 1.25rem;
+}
+.projekt__fall {
+  margin: 0;
+  display: grid;
+  gap: 1rem 2rem;
+  max-width: 62rem;
+}
+@media (min-width: 860px) {
+  .projekt__fall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.projekt__fall dt,
+.fragen dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--akzent);
+  margin-bottom: 0.35rem;
+}
+.projekt__fall dd {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.5;
+  border-top: 1px solid var(--linie);
+  padding-top: 0.6rem;
+}
+
+/* ---------- Kontakt: Fragen ---------- */
+.fragen {
+  margin: 1.25rem 0 clamp(3rem, 7vw, 5rem);
+  display: grid;
+  gap: 1.5rem 3rem;
+}
+@media (min-width: 860px) {
+  .fragen {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.fragen dt {
+  color: var(--text);
+  font-family: var(--font-titel);
+  font-size: 1.35rem;
+  font-weight: var(--titel-gewicht);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.fragen dd {
+  margin: 0;
+  color: var(--text-leise);
 }

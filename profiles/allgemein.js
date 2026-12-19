@@ -20,7 +20,7 @@ export default {
 
   // Reihenfolge der Bausteine nach dem Hero. Weglassen = ausblenden.
   // Mögliche Bausteine: profil, erfahrung, projekte, ausbildung, stimmen, skills, mehr, kontakt
-  bausteine: ['profil', 'erfahrung', 'projekte', 'stimmen', 'ausbildung', 'skills', 'mehr', 'kontakt'],
+  bausteine: ['profil', 'erfahrung', 'stimmen', 'projekte', 'ausbildung', 'skills', 'mehr', 'kontakt'],
 
   // Gewichtung: welcher Baustein gross erscheint (mehr Platz, grössere Schrift)
   betonen: ['projekte'],

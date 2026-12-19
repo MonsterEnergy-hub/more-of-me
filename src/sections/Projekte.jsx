@@ -57,11 +57,14 @@ function Karte({ x, i }) {
     <h3 className="projekt__titel">{x.titel}</h3>
     <p className="projekt__unter">{x.untertitel}</p>
     <p className="projekt__text">{x.text}</p>
-    <ul className="projekt__fakten">
-      {x.fakten.map(f => (
-        <li key={f}>{f}</li>
-      ))}
-    </ul>
+    <dl className="projekt__fall">
+        {x.fall.map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
     </>
   );
 }

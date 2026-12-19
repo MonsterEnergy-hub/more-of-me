@@ -15,13 +15,15 @@ const andrew = {
     label: 'More of me',
     titel: 'More of me.',
     intro: 'Andrew Märchy',
+    // Ein Satz Nutzen in 5 Sekunden (Recruiter, Hormozi), nur aus belegten Fakten
+    nutzen: 'Ich studiere Business Psychology an der HSLU, Schnitt 5.0, und verbinde Marktforschung mit Erfahrung aus Events, HR und Führung.', // [Q03][Q16][Q05][Q11][Q09]
+    verfuegbar: 'Ab Februar 2027 zu 100 % verfügbar', // [Q01][Q04]
     rollen: [
       'Business Psychology, HSLU',
       'Leutnant und Zugführer',
       'City Leader bei noii',
       'Entwickler der App Rhythm',
     ], // [Q03][Q05][Q09][Q19]
-    unterzeile: 'Mehr als ein Lebenslauf: was ich mache, wie ich denke und was andere über meine Arbeit sagen.',
     fuer: '', // im Firmenprofil: z. B. «für Mercedes-Benz»
   },
 
@@ -148,8 +150,12 @@ const andrew = {
         art: 'Bachelorarbeit · bis Jun 2027',
         titel: 'A Brand Behind a Brand',
         untertitel: 'Wie Kundinnen und Kunden einen Schweizer Autohändler neben seinem Hersteller wahrnehmen',
-        text: 'Meine Bachelorarbeit mit Merbag, den Praxispartner habe ich selbst gewonnen. Die Frage: Ordnen Kundinnen und Kunden ihre Erfahrungen dem Namen Merbag zu, und wie passt ihr Bild zum angestrebten Markenbild? Grundlage ist das Brand Identity Prism von Kapferer, die Methode eine quantitative Befragung.',
-        fakten: ['Vorstudie abgegeben im Dezember 2026', 'Ziel: Facettenprofil und konkrete Handlungsfelder'],
+        text: 'Meine Bachelorarbeit. Den Praxispartner Merbag habe ich selbst gewonnen.',
+        fall: [
+          ['Frage', 'Ordnen Kundinnen und Kunden ihre Erfahrungen dem Namen Merbag zu, und passt ihr Bild zum angestrebten Markenbild?'],
+          ['Vorgehen', 'Quantitative Befragung von Kundinnen und Kunden, ausgewertet entlang des Brand Identity Prism von Kapferer.'],
+          ['Ergebnis', 'Vorstudie im Dezember 2026 abgegeben. Ziel bis Juni 2027: ein Facettenprofil und konkrete Handlungsfelder.'],
+        ],
         team: false,
         quellen: 'Q01, Q14',
       },
@@ -158,8 +164,12 @@ const andrew = {
         art: 'Werbepsychologie · Teamprojekt',
         titel: 'LIFE SAVER',
         untertitel: 'Ein Werbepitch für Swisstransplant',
-        text: 'Im Team haben wir eine Kampagne entwickelt, die junge Fachpersonen in Spitälern erreicht. Die Einsicht dahinter: Es fehlt nicht an Wissen, sondern an der Sicherheit, die Fachpersonen für Organspende anrufen zu dürfen. Daraus wurde ein Claim und eine einzige Handlung.',
-        fakten: ['Claim: «Organspende? Frag die FOGS.»', 'Eine Handlung: den Life-Saver-Kontakt speichern', 'Pilot in 2–3 Spitälern vorgeschlagen'],
+        text: 'Teamprojekt im Modul Werbepsychologie.',
+        fall: [
+          ['Frage', 'Wie gewinnt Swisstransplant junge Fachpersonen in Spitälern? 2025 wurde bei 34 % der möglichen Spenderinnen und Spender die Spende nicht geprüft.'],
+          ['Vorgehen', 'Im Team Zielgruppe und Hürden analysiert. Die Einsicht: Es fehlt nicht an Wissen, sondern an der Sicherheit, die Fachpersonen anrufen zu dürfen.'],
+          ['Ergebnis', 'Claim «Organspende? Frag die FOGS.», eine einzige Handlung (Kontakt speichern) und ein Pilot in 2–3 Spitälern. Pitch im Januar 2027.'],
+        ],
         team: true,
         quellen: 'Q13',
       },
@@ -168,8 +178,12 @@ const andrew = {
         art: 'Statistik · Online-Experiment im Team',
         titel: 'Brand Sincerity',
         untertitel: 'Steigt die Bewerbungsabsicht, wenn Produkt- und Arbeitgebermarke gleich aufrichtig wirken?',
-        text: 'Im Team haben wir ein Experiment mit acht Varianten einer fiktiven Firma aufgesetzt und mit 133 Personen durchgeführt. Ergebnis: Eine aufrichtige Arbeitgebermarke wirkt sehr stark, gute Produkte verstärken diesen Effekt zusätzlich.',
-        fakten: ['2 × 2 × 2 Design, N = 133', 'Modell erklärt 79 % der Varianz', 'Fazit: Marketing und HR sollten ihre Marken abstimmen'],
+        text: 'Teamprojekt im Modul Statistik.',
+        fall: [
+          ['Frage', 'Steigt die Bewerbungsabsicht, wenn Produkt- und Arbeitgebermarke gleich aufrichtig wirken?'],
+          ['Vorgehen', 'Im Team ein Online-Experiment mit 8 Varianten einer fiktiven Firma aufgesetzt, N = 133.'],
+          ['Ergebnis', 'Die aufrichtige Arbeitgebermarke wirkt sehr stark, gute Produkte verstärken den Effekt. Das Modell erklärt 79 % der Varianz. Fazit: Marketing und HR sollten ihre Marken abstimmen.'],
+        ],
         team: true,
         quellen: 'Q12',
       },
@@ -178,8 +192,12 @@ const andrew = {
         art: 'Eigenes Projekt · seit Nov 2026',
         titel: 'Rhythm',
         untertitel: '«Deine Ziele und deine Menschen, in deinem Rhythmus.»',
-        text: 'Eine iPhone-App für Freundschaften, private Ziele und Termine, die ich mit Claude programmiere. Jede Funktion ist psychologisch begründet: Die App zählt nichts, macht keinen Druck und schreibt nie Nachrichten für dich. Die Daten bleiben auf dem iPhone.',
-        fakten: ['Swift und SwiftUI, ohne Server und ohne Konto', 'Höchstens 5 Erinnerungen pro Tag, die leiser werden', 'Getestet mit 3 Personen'],
+        text: 'Mein eigenes Projekt neben dem Studium.',
+        fall: [
+          ['Frage', 'Wie hilft eine App, Freundschaften und Ziele zu pflegen, ohne Druck und ohne schlechtes Gewissen?'],
+          ['Vorgehen', 'Mit Claude in Swift programmiert. Jede Funktion psychologisch begründet: nichts zählen, höchstens 5 Erinnerungen pro Tag, Daten bleiben auf dem iPhone.'],
+          ['Ergebnis', 'In Phase 2 und getestet mit 3 Personen.'],
+        ],
         team: false,
         quellen: 'Q19, Q03',
       },
@@ -188,8 +206,12 @@ const andrew = {
         art: 'Medienpsychologie · Teamprojekt',
         titel: 'Medienwetter',
         untertitel: 'Ein App-Konzept gegen Doomscrolling',
-        text: 'Im Team haben wir ein App-Konzept für 18- bis 30-Jährige entwickelt: Es erkennt den Impuls zum Weiterscrollen und schlägt eine Pause oder einen Medienwechsel vor. Die Stimmung erscheint als Wetter.',
-        fakten: ['Theorien: Instant Gratification und Mood Management', 'Studiendesign 2 × 2 über 6 Wochen'],
+        text: 'Teamprojekt im Modul Medienpsychologie, zu fünft.',
+        fall: [
+          ['Frage', 'Wie lässt sich Doomscrolling bei 18- bis 30-Jährigen unterbrechen?'],
+          ['Vorgehen', 'Im Team ein App-Konzept auf Basis von Instant Gratification und Mood Management entwickelt.'],
+          ['Ergebnis', 'Konzept mit 7 Funktionen, Stimmung als «Wetter», und ein Studiendesign über 6 Wochen mit 56 Personen pro Gruppe.'],
+        ],
         team: true,
         quellen: 'Q15',
       },
@@ -198,8 +220,12 @@ const andrew = {
         art: 'Konzepttest · Studienprojekt',
         titel: 'Gourmetlino',
         untertitel: 'Zwei Food-Konzepte im Test',
-        text: 'Im Team haben wir Trends und Wettbewerb analysiert, zwei Food-Konzepte per Umfrage getestet, mit SPSS ausgewertet und Empfehlungen inklusive Kommunikation abgeleitet.',
-        fakten: ['Umfrage und Auswertung in SPSS'],
+        text: 'Teamprojekt im Studium.',
+        fall: [
+          ['Frage', 'Welches von zwei Food-Konzepten hat mehr Potenzial?'],
+          ['Vorgehen', 'Im Team Trends und Wettbewerb analysiert und beide Konzepte per Umfrage getestet, ausgewertet mit SPSS.'],
+          ['Ergebnis', 'Empfehlungen inklusive Kommunikation.'],
+        ],
         team: true,
         quellen: 'Q03',
       },
@@ -208,8 +234,12 @@ const andrew = {
         art: 'Customer Journey · Studienprojekt',
         titel: 'E-Commerce-Journey',
         untertitel: 'Für einen Uhrenhändler',
-        text: 'Im Team haben wir Interviews geführt, eine Persona und eine Soll-Journey entwickelt und daraus einen Prototyp gebaut.',
-        fakten: ['Note 5.0'],
+        text: 'Teamprojekt im Studium.',
+        fall: [
+          ['Frage', 'Wie sieht eine bessere Online-Journey für einen Uhrenhändler aus?'],
+          ['Vorgehen', 'Im Team Interviews geführt, Persona und Soll-Journey entwickelt.'],
+          ['Ergebnis', 'Prototyp, Note 5.0.'],
+        ],
         team: true,
         quellen: 'Q03',
       },
@@ -301,8 +331,14 @@ const andrew = {
 
   kontakt: {
     nummerTitel: ['Kontakt', 'Gespräch'],
+    fragenTitel: 'Was Sie sich vielleicht fragen',
+    fragen: [
+      ['Ab wann und wie viel?', 'Nach den Prüfungen im Januar ab Februar 2027 zu 100 %. Im Februar gibt es eine Blockwoche, die Bachelorarbeit schreibe ich abends und am Wochenende.'], // [Q01][Q04]
+      ['Warum von der Uni an die HSLU?', 'Weil ich angewandt arbeiten will: mit echten Partnern wie Merbag oder Swisstransplant statt nur mit Theorie.'], // [Q01][Q13][Q14]
+      ['Wie arbeitet Andrew im Team?', '33 Gruppenprojekte im Studium. Academic Work schreibt im Zeugnis von einer «eigenständigen, aufgeschlossenen und teamfähigen Arbeitsweise».'], // [Q01][Q18]
+    ],
     frage: 'Wo würde ein psychologischer Blick in Ihrem Team am meisten bewirken?',
-    text: 'Ich freue mich auf ein Gespräch. Nach den Prüfungen im Januar bin ich ab Februar 2027 zu 100 % verfügbar.', // [Q01][Q04]
+    text: 'Ich freue mich auf ein Gespräch.',
   },
 
   fussband: 'Modelle zeigen, was passiert. Ein Gespräch zeigt, wer dahinter steht.',
