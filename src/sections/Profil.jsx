@@ -9,7 +9,7 @@ export default function Profil({ nummer, inhalt, betont }) {
         {p.kernsatz}
       </ScrollReveal>
       <div className="raster raster--2 kompass">
-        <Einblenden>
+        <Einblenden className="kompass__links">
           <span className="wegpunkt" style={{ top: '6%' }} data-faden aria-hidden="true" />
           <Ikigai felder={p.ikigai} mitte={p.sweetSpot} />
         </Einblenden>
@@ -21,6 +21,8 @@ export default function Profil({ nummer, inhalt, betont }) {
             {p.weg.map((w, i) => <li key={w}>{i === 0 ? w : <span>{w}</span>}</li>)}
           </ol>
         </Einblenden>
+        {/* Wegpunkte in der Spaltenlücke: der Faden verlässt das Ikigai nach rechts unten und läuft zwischen den Spalten hinab */}
+        <span className="wegpunkt wegpunkt--luecke wegpunkt--luecke-unten" data-faden aria-hidden="true" />
       </div>
     </Abschnitt>
   );
@@ -31,9 +33,15 @@ function Ikigai({ felder, mitte }) {
   const pos = ['oben', 'rechts', 'unten', 'links'];
   return (
     <figure className="ikigai" aria-label={`Ikigai. Sweet Spot: ${mitte}`}>
+      <p className="label ikigai__titel">Mein Ikigai</p>
       <div className="ikigai__kreise" aria-hidden="true">
-        {pos.map(p => <span key={p} className={`ikigai__kreis ikigai__kreis--${p}`} />)}
+        {pos.map((p, i) => (
+          <span key={p} className={`ikigai__kreis ikigai__kreis--${p}`}>
+            <span className="ikigai__name">{felder[i]?.kurz || felder[i]?.feld}</span>
+          </span>
+        ))}
         <span className="ikigai__mitte" data-faden />
+        <span className="wegpunkt wegpunkt--luecke wegpunkt--luecke-oben" data-faden aria-hidden="true" />
         <span className="wegpunkt wegpunkt--aus" data-faden aria-hidden="true" />
       </div>
       <p className="ikigai__sweet"><span className="label">Sweet Spot</span>{mitte}</p>

@@ -30,10 +30,10 @@ const andrew = {
       'Ich möchte verstehen, was Menschen und Marken verbindet, daraus starke Erlebnisse und Partnerschaften entwickeln und damit wirtschaftlichen Erfolg schaffen.', // [Q02]
     // Ikigai aus dem Karriere-Kompass [Q02]
     ikigai: [
-      { feld: 'Was mich begeistert', text: 'Sport, Events, Musik, Lifestyle, Luxus, Automotive, Marken und Menschen' },
-      { feld: 'Was ich gut kann', text: 'Organisieren, kommunizieren, führen, vernetzen, präsentieren und unter Druck ruhig bleiben' },
-      { feld: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, starke Partnerschaften, emotionale Kundenbeziehungen und gute Führung' },
-      { feld: 'Wo ich Wert schaffe', text: 'Brand Experience, Partnerships, Marketing, Business Development und Projektleitung' },
+      { feld: 'Was mich begeistert', kurz: 'Begeisterung', text: 'Sport, Events, Musik, Lifestyle, Luxus, Automotive, Marken und Menschen' },
+      { feld: 'Was ich gut kann', kurz: 'Können', text: 'Organisieren, kommunizieren, führen, vernetzen, präsentieren und unter Druck ruhig bleiben' },
+      { feld: 'Was die Welt braucht', kurz: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, starke Partnerschaften, emotionale Kundenbeziehungen und gute Führung' },
+      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Brand Experience, Partnerships, Marketing, Business Development und Projektleitung' },
     ],
     sweetSpot: 'Brand Experience & Strategic Partnerships',
     staerke:
@@ -182,6 +182,7 @@ const andrew = {
     liste: [
       {
         id: 'merbag',
+        bilder: [{ src: 'media/projekte/merbag-prisma.webp', alt: 'Brand Identity Prism mit sechs Facetten, eigene Darstellung aus der Vorstudie', text: 'Das Raster der Arbeit: das Brand Identity Prism, eigene Darstellung aus der Vorstudie.' }],
         art: 'Bachelorarbeit · bis Jun 2027',
         titel: 'A Brand Behind a Brand',
         untertitel: 'Wie Kundinnen und Kunden einen Schweizer Autohändler neben seinem Hersteller wahrnehmen',
@@ -202,6 +203,7 @@ const andrew = {
       },
       {
         id: 'lifesaver',
+        bilder: [{ src: 'media/projekte/lifesaver-titel.webp', alt: 'Titelfolie LIFE SAVER: Organspende? Frag die FOGS.', text: 'Titelfolie des Pitchdecks für Swisstransplant.' }, { src: 'media/projekte/lifesaver-reel.webp', alt: 'Storyboard Reel R2 «Weisst du, wen du rufst?» in vier Bildern', text: 'Storyboard für Reel R2: vier Bilder, 15 Sekunden.' }],
         art: 'Werbepsychologie · Teamprojekt',
         titel: 'LIFE SAVER',
         untertitel: 'Ein Werbepitch für Swisstransplant',
@@ -222,6 +224,7 @@ const andrew = {
       },
       {
         id: 'sincerity',
+        bilder: [{ src: 'media/projekte/sincerity-interaktion.webp', alt: 'Interaktionsdiagramm: Arbeitgebermarke und Produktmarke wirken zusammen', text: 'Das Hauptergebnis aus dem Poster: Beide Marken wirken, zusammen stärker.' }],
         art: 'Statistik · Online-Experiment im Team',
         titel: 'Brand Sincerity',
         untertitel: 'Steigt die Bewerbungsabsicht, wenn Produkt- und Arbeitgebermarke gleich aufrichtig wirken?',
@@ -263,6 +266,7 @@ const andrew = {
       },
       {
         id: 'medienwetter',
+        bilder: [{ src: 'media/projekte/medienwetter-ablauf.webp', alt: 'Drei Handy-Screens: erkennen, empfehlen, bestätigen', text: 'Der Ablauf in der App aus Sicht einer Nutzerin.' }],
         art: 'Medienpsychologie · Teamprojekt',
         titel: 'Medienwetter',
         untertitel: 'Ein App-Konzept gegen Doomscrolling',

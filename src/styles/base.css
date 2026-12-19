@@ -1298,3 +1298,187 @@ h2.abschnitt__titel em {
 }
 
 .station__zitat { margin-top: 1.4rem; }
+
+/* ===== Runde 3 ===== */
+/* Ikigai beschriftet */
+.ikigai__titel {
+  margin: 0 0 1rem;
+}
+.ikigai__name {
+  position: absolute;
+  width: 7.5em;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--akzent);
+  transform: translate(-50%, -50%);
+}
+.ikigai__kreis--oben .ikigai__name { left: 50%; top: 16%; }
+.ikigai__kreis--rechts .ikigai__name { left: 80%; top: 50%; width: 6em; }
+.ikigai__kreis--unten .ikigai__name { left: 50%; top: 84%; }
+.ikigai__kreis--links .ikigai__name { left: 20%; top: 50%; width: 6em; }
+
+/* Faden aus dem Ikigai durch die Spaltenlücke */
+.kompass__links {
+  container-type: inline-size;
+  position: relative;
+}
+.wegpunkt--luecke {
+  display: none;
+}
+@media (min-width: 860px) {
+  .wegpunkt--luecke { display: block; }
+  .ikigai__kreise .wegpunkt--aus { display: none; }
+  .ikigai__kreise .wegpunkt--luecke-oben {
+    left: calc(100cqw + clamp(2rem, 5vw, 5rem) * 0.5);
+    top: 108%;
+  }
+  .kompass > .wegpunkt--luecke-unten {
+    left: calc((100% - clamp(2rem, 5vw, 5rem)) * 5 / 12 + clamp(2rem, 5vw, 5rem) * 0.5);
+    top: calc(100% + 1rem);
+  }
+}
+
+/* Projekte: mehr Luft, damit der Faden zwischen den Projekten frei schwingen kann */
+.projekte {
+  gap: 0;
+}
+.projekt {
+  --pb: clamp(10rem, 20vw, 17rem);
+  padding-bottom: var(--pb);
+}
+.projekt:last-child {
+  padding-bottom: 0;
+}
+.projekt > .wegpunkt--ende {
+  top: auto;
+  bottom: var(--pb);
+}
+.projekt > .wegpunkt--schwung {
+  top: auto;
+  bottom: calc(var(--pb) * 0.5);
+}
+.projekt > .wegpunkt--schwung-a { left: 34%; }
+.projekt > .wegpunkt--schwung-b { left: 62%; }
+@media (max-width: 760px) {
+  .projekt > .wegpunkt--schwung-a { left: 42%; }
+  .projekt > .wegpunkt--schwung-b { left: 70%; }
+}
+
+/* Bilder aus der Arbeit */
+.projekt__bild {
+  margin: 1.75rem 0 0;
+}
+.projekt__bild button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  cursor: zoom-in;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.projekt__bild button:hover,
+.projekt__bild button:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.12);
+}
+.projekt__bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.projekt__bild figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  opacity: 0.75;
+}
+.bildzoom {
+  max-width: min(94vw, 1400px);
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  overflow: visible;
+  cursor: zoom-out;
+}
+.bildzoom::backdrop {
+  background: rgb(10 10 10 / 0.75);
+}
+.bildzoom img {
+  display: block;
+  max-width: 100%;
+  max-height: 92vh;
+  border-radius: 12px;
+}
+.bildzoom__zu {
+  position: absolute;
+  top: -0.9rem;
+  right: -0.9rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 0;
+  background: var(--akzent);
+  color: var(--akzent-text, #fff);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Ankunft des Fadens: Station leuchtet kurz auf, der Titel wackelt */
+.station::before,
+.projekt::before {
+  content: '';
+  position: absolute;
+  inset: 0.75rem -1.25rem;
+  border: 1.5px solid var(--akzent);
+  border-radius: 18px;
+  opacity: 0;
+  pointer-events: none;
+}
+.station:first-child::before {
+  top: -1rem;
+}
+.projekt::before {
+  inset: -1.25rem -1.5rem;
+  bottom: calc(var(--pb) - 1.5rem);
+}
+.projekt:last-child::before {
+  bottom: -1.5rem;
+}
+.angekommen::before {
+  animation: faden-leuchten 1.6s ease-out;
+}
+.station.angekommen h3,
+.projekt.angekommen .projekt__titel {
+  animation: faden-wackeln 0.6s ease 0.15s;
+}
+@keyframes faden-leuchten {
+  0% { opacity: 0; box-shadow: 0 0 0 0 transparent; }
+  18% { opacity: 1; box-shadow: 0 0 34px color-mix(in srgb, var(--akzent) 45%, transparent), inset 0 0 18px color-mix(in srgb, var(--akzent) 12%, transparent); }
+  100% { opacity: 0; box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes faden-wackeln {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-6px) rotate(-0.6deg); }
+  40% { transform: translateX(5px) rotate(0.5deg); }
+  60% { transform: translateX(-3px) rotate(-0.3deg); }
+  80% { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .angekommen::before,
+  .station.angekommen h3,
+  .projekt.angekommen .projekt__titel { animation: none; }
+}
+@media (max-width: 760px) {
+  .station::before { inset: 0.75rem -0.6rem; }
+  .projekt::before { left: -0.6rem; right: -0.6rem; }
+}

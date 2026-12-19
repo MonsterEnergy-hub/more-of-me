@@ -1,9 +1,13 @@
+import { useRef, useState } from 'react';
 import { Abschnitt, Einblenden, Skills } from './Abschnitt.jsx';
 
 // Projekte als redaktionelle Reihen: links Nummer und Titel, rechts Frage, Vorgehen, Ergebnis
 // und der Hintergrund. Der rote Faden läuft durch jede Projektnummer.
 export default function Projekte({ nummer, inhalt, betont }) {
   const p = inhalt.projekte;
+  const [gross, setGross] = useState(null);
+  const dialog = useRef(null);
+  const zeigen = b => { setGross(b); dialog.current?.showModal(); };
   const liste = (p.auswahl || p.liste.map(x => x.id)).map(id => p.liste.find(x => x.id === id)).filter(Boolean);
   return (
     <Abschnitt id="projekte" nummer={nummer} kopf={p.kopf} betont={betont}>
@@ -18,6 +22,14 @@ export default function Projekte({ nummer, inhalt, betont }) {
               <h3 className="projekt__titel">{x.titel}</h3>
               <p className="projekt__unter">{x.untertitel}</p>
               <p className="projekt__text">{x.text}</p>
+              {x.bilder?.map(b => (
+                <figure key={b.src} className="projekt__bild">
+                  <button type="button" onClick={() => zeigen(b)} aria-label={`${b.alt}, gross anzeigen`}>
+                    <img src={b.src} alt={b.alt} loading="lazy" decoding="async" />
+                  </button>
+                  {b.text && <figcaption>{b.text}</figcaption>}
+                </figure>
+              ))}
             </Einblenden>
             <Einblenden delay={0.08} className="projekt__koerper">
               <dl className="projekt__fall">
@@ -36,9 +48,20 @@ export default function Projekte({ nummer, inhalt, betont }) {
               )}
               <Skills hard={x.hard} soft={x.soft} denkweise={x.denkweise} />
             </Einblenden>
+            {i < liste.length - 1 && (
+              <>
+                {/* Zwischenraum: der Faden verlässt den Rand und schwingt frei zum nächsten Projekt */}
+                <span className="wegpunkt wegpunkt--ende" data-faden aria-hidden="true" />
+                <span className={`wegpunkt wegpunkt--schwung wegpunkt--schwung-${i % 2 ? 'b' : 'a'}`} data-faden aria-hidden="true" />
+              </>
+            )}
           </article>
         ))}
       </div>
+      <dialog ref={dialog} className="bildzoom" onClick={() => dialog.current?.close()} onClose={() => setGross(null)}>
+        {gross && <img src={gross.src} alt={gross.alt} />}
+        <button type="button" className="bildzoom__zu" aria-label="Schliessen">×</button>
+      </dialog>
       {p.fussnote && (
         <Einblenden>
           <p className="fussnote">{p.fussnote}</p>

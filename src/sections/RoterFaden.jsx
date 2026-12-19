@@ -15,7 +15,7 @@ export default function RoterFaden() {
     const rail = railRef.current;
     const ball = rail.firstElementChild;
     const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
-    let len = 0, proben = [], top = 0, raf = 0;
+    let len = 0, proben = [], top = 0, raf = 0, halte = [];
 
     const layout = () => {
       const mb = main.getBoundingClientRect();
@@ -51,6 +51,10 @@ export default function RoterFaden() {
       proben = [];
       for (let l = 0; l <= len; l += 16) proben.push([l, path.getPointAtLength(l).y]);
       proben.push([len, path.getPointAtLength(len).y]);
+      // Haltestellen: Stationen und Projekte, deren Knoten der Faden erreichen kann
+      halte = [...main.querySelectorAll('.station > .knoten, .projekt > .knoten')]
+        .map(k => ({ el: k.parentElement, y: lage(k)?.[1] }))
+        .filter(h => h.y != null);
       zeichnen();
     };
 
@@ -68,6 +72,11 @@ export default function RoterFaden() {
       raf = 0;
       const ziel = scrollY + innerHeight * 0.72 - top;
       path.style.strokeDashoffset = ruhig.matches ? 0 : len - laengeBis(ziel);
+      // Kommt der Faden an einem Knoten an, leuchtet die Station kurz auf. Zurückscrollen setzt sie zurück.
+      if (!ruhig.matches) for (const h of halte) {
+        if (ziel >= h.y) h.el.classList.add('angekommen');
+        else if (ziel < h.y - 60) h.el.classList.remove('angekommen');
+      }
       const max = document.documentElement.scrollHeight - innerHeight;
       const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
       ball.style.transform = `translateY(${p * rail.clientHeight}px) rotate(${p * 900}deg)`;
