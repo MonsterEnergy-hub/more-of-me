@@ -1677,3 +1677,55 @@ h2.abschnitt__titel em {
   .schluss > .knoten--ziel { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
   .schluss.angekommen > .knoten--ziel { transform: scale(1.15); }
 }
+
+/* ===== Galerie «Mehr von mir» ===== */
+.galerie {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  columns: 3 16rem;
+  column-gap: 1.25rem;
+}
+.galerie__stueck {
+  break-inside: avoid;
+  margin: 0 0 1.25rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--linie);
+}
+.galerie__stueck img,
+.galerie__stueck video {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.galerie__stueck--video video {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+.galerie__stueck:hover img,
+.galerie__stueck:hover video {
+  transform: scale(1.04);
+}
+.galerie__stueck figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.5rem 1rem 0.85rem;
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.62), transparent);
+}
+.galerie__stueck--video::after {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--akzent);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.7);
+}

@@ -336,8 +336,23 @@ const andrew = {
   mehr: {
     kopf: { nav: 'Mensch', titel: ['Mehr', 'von mir'] },
     zitat: 'Wie halb Zürich habe ich während Covid mit Kochen angefangen. Anders als halb Zürich habe ich nie aufgehört.', // [Q04]
-    interessen: ['Kochen', 'Wandern', 'Laufen', 'Motorrad', 'Formel 1', 'Strong Viking 2027'], // [Q01][Q03]
+    interessen: ['Kochen', 'Wandern', 'Laufen', 'Motorrad', 'Bouldern', 'Formel 1', 'Strong Viking 2027'], // [Q01][Q03]
     inspiration: 'Ich folge Rory Sutherland und höre den Podcast «The Nudge».', // [Q01]
+    // Fotos und Videos von Jana (19.12.2026). Videos ohne Ton, damit keine fremde Musik mitläuft.
+    galerie: [
+      { typ: 'video', src: 'media/mensch/gross-aubrig.mp4', poster: 'media/mensch/gross-aubrig-poster.jpg', text: 'Gross Aubrig: los in der Dunkelheit, oben im Schnee' },
+      { typ: 'bild', src: 'media/mensch/motorrad.webp', text: 'Mit dem Motorrad über die Pässe' },
+      { typ: 'bild', src: 'media/mensch/befehl.webp', text: 'Armee: Befehlsausgabe im Gelände' },
+      { typ: 'bild', src: 'media/mensch/wasserfall.webp', text: 'Draussen, bei jedem Wetter' },
+      { typ: 'bild', src: 'media/mensch/helikopter.webp', text: 'Armee: Übung mit dem Helikopter' },
+      { typ: 'video', src: 'media/mensch/walenstadt.mp4', poster: 'media/mensch/walenstadt-poster.jpg', text: 'Wandern mit Freunden ab Walenstadt' },
+      { typ: 'bild', src: 'media/mensch/schlucht.webp', text: 'Abseits der markierten Wege' },
+      { typ: 'bild', src: 'media/mensch/bouldern.webp', text: 'Bouldern' },
+      { typ: 'bild', src: 'media/mensch/see.webp', text: 'Sommer am Bergsee' },
+      { typ: 'bild', src: 'media/mensch/kino.webp', text: 'Mit Freunden im Kino' },
+      { typ: 'video', src: 'media/mensch/training.mp4', poster: 'media/mensch/training-poster.jpg', text: 'Training an der frischen Luft' },
+      { typ: 'bild', src: 'media/mensch/helm.webp', text: 'Bereit für die nächste Fahrt' },
+    ],
   },
 
   kontakt: {
