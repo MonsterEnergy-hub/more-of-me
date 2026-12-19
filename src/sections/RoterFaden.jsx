@@ -15,7 +15,7 @@ export default function RoterFaden() {
     const rail = railRef.current;
     const ball = rail.firstElementChild;
     const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
-    let len = 0, proben = [], top = 0, raf = 0, halte = [];
+    let len = 0, proben = [], top = 0, raf = 0, halte = [], ist = null, weich = 0;
 
     const layout = () => {
       const mb = main.getBoundingClientRect();
@@ -55,7 +55,8 @@ export default function RoterFaden() {
       halte = [...main.querySelectorAll('.knoten')]
         .map(k => ({ el: k.parentElement, kopf: k.parentElement.matches('.abschnitt__kopf'), y: lage(k)?.[1] }))
         .filter(h => h.y != null)
-        .sort((a, b) => a.y - b.y);
+        .sort((a, b) => a.y - b.y)
+        .map(h => ({ ...h, l: laengeBis(h.y) }));
       zeichnen();
     };
 
@@ -71,17 +72,29 @@ export default function RoterFaden() {
 
     const zeichnen = () => {
       raf = 0;
-      const ziel = scrollY + innerHeight * 0.72 - top;
-      path.style.strokeDashoffset = ruhig.matches ? 0 : len - laengeBis(ziel);
+      // Die Spitze liegt etwa in der Mitte des Bildschirms, also dort, wo man liest
+      const ziel = scrollY + innerHeight * 0.58 - top;
+      const soll = laengeBis(ziel);
+      if (ruhig.matches) path.style.strokeDashoffset = 0;
+      else {
+        // Weich nachziehen und Tempo begrenzen: in Kurven wächst der Faden sonst schneller, als man scrollt
+        if (ist === null || Math.abs(soll - ist) > 2500) ist = soll;
+        const d = soll - ist;
+        ist += Math.sign(d) * Math.min(Math.abs(d) * 0.12, 14);
+        if (Math.abs(soll - ist) < 0.5) ist = soll;
+        path.style.strokeDashoffset = len - ist;
+        if (ist !== soll && !weich) weich = requestAnimationFrame(() => { weich = 0; zeichnen(); });
+      }
       // Der zuletzt erreichte Knoten ist aktiv: seine Station leuchtet, bis der Faden den nächsten Knoten erreicht.
       // Bei Abschnittsköpfen läuft beim Ankommen die Unterstreichung des Titels.
       let aktiv = null;
-      for (const h of halte) if (ziel >= h.y) aktiv = h;
+      const spitze = ruhig.matches ? laengeBis(ziel) : ist;
+      for (const h of halte) if (spitze >= h.l) aktiv = h;
       for (const h of halte) {
         if (h.kopf) {
           // Unterstreichung einmal komplett abspielen; erst wer weit zurückscrollt, sieht sie wieder
-          if (ziel >= h.y && !ruhig.matches) h.el.classList.add('unterstreichen');
-          else if (ziel < h.y - 120) h.el.classList.remove('unterstreichen');
+          if (spitze >= h.l && !ruhig.matches) h.el.classList.add('unterstreichen');
+          else if (spitze < h.l - 160) h.el.classList.remove('unterstreichen');
         } else if (h === aktiv && !ruhig.matches) h.el.classList.add('angekommen');
         else h.el.classList.remove('angekommen');
       }
@@ -97,7 +110,7 @@ export default function RoterFaden() {
     addEventListener('load', layout);
     document.fonts?.ready.then(layout);
     layout();
-    return () => { ro.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('load', layout); cancelAnimationFrame(raf); };
+    return () => { ro.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('load', layout); cancelAnimationFrame(raf); cancelAnimationFrame(weich); };
   }, []);
 
   return (
