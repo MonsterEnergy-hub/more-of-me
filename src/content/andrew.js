@@ -340,7 +340,7 @@ const andrew = {
     inspiration: 'Ich folge Rory Sutherland und höre den Podcast «The Nudge».', // [Q01]
     // Fotos und Videos von Jana (19.12.2026). Videos ohne Ton, damit keine fremde Musik mitläuft.
     galerie: [
-      { typ: 'video', src: 'media/mensch/gross-aubrig.mp4', poster: 'media/mensch/gross-aubrig-poster.jpg', text: 'Gross Aubrig: los in der Dunkelheit, oben im Schnee' },
+      { typ: 'video', src: 'media/mensch/gross-aubrig.mp4', poster: 'media/mensch/gross-aubrig-poster.jpg', text: 'Gross Aubrig: Anfahrt, Aufstieg in der Nacht und danach' },
       { typ: 'bild', src: 'media/mensch/motorrad.webp', text: 'Mit dem Motorrad über die Pässe' },
       { typ: 'bild', src: 'media/mensch/befehl.webp', text: 'Armee: Befehlsausgabe im Gelände' },
       { typ: 'bild', src: 'media/mensch/wasserfall.webp', text: 'Draussen, bei jedem Wetter' },
