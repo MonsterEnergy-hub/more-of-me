@@ -39,5 +39,18 @@ export default {
   },
 
   // Texte überschreiben: gleiche Struktur wie src/content/andrew.js, nur was sich ändert.
-  overrides: {},
+  overrides: {
+    profil: {
+      text: [
+        'Ich studiere Business Psychology an der Hochschule Luzern, mit Major Markt- und Konsumentenpsychologie. Abschluss im Juli 2027.',
+        'Was mich dabei interessiert, ist nicht die Theorie allein, sondern was sie mit Menschen und Marken macht: an einem Event mit 400 Gästen, am Empfang eines Autohauses oder in einer Kampagne für Swisstransplant.',
+      ],
+      ikigai: [
+        { feld: 'Was mich begeistert', kurz: 'Begeisterung', text: 'Sport, Events, Musik, Lifestyle, Luxus und Automotive. Vor allem Marken und die Menschen, die sie erleben.' },
+        { feld: 'Was ich gut kann', kurz: 'Können', text: 'Organisieren, kommunizieren, führen, vernetzen und präsentieren. Laut Zeugnissen «sehr gut strukturiert» und auch in stressigen Situationen mit Überblick.' },
+        { feld: 'Was die Welt braucht', kurz: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, starke Partnerschaften, emotionale Kundenbeziehungen und gute Führung.' },
+        { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Brand Experience, Partnerships, Marketing, Business Development und Projektleitung. Erprobt an Events mit 400 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' },
+      ],
+    },
+  },
 };
