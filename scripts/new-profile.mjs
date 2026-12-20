@@ -1,11 +1,12 @@
-// Legt ein neues Firmenprofil an: npm run neues-profil -- mercedes
-// Der URL-Ordner entspricht dem Profilnamen, z. B. /mercedes/.
-// Trägt das Profil automatisch in profiles/index.js ein.
+// Legt ein neues Firmenprofil an: npm run neues-profil -- amag
+// Jede Firma erhält ihren eigenen URL-Pfad und eine eigene Profil-Konfiguration.
 import { readFile, writeFile, access } from 'node:fs/promises';
 
-const id = (process.argv[2] || '').toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '');
+const id = (process.argv[2] || '').toLowerCase()
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
 if (!/^[a-z][a-z0-9-]{1,39}$/.test(id)) {
-  console.error('Bitte einen Namen mit 2–40 Zeichen angeben, z. B.: npm run neues-profil -- mercedes');
+  console.error('Bitte einen Namen mit 2–40 Zeichen angeben, z. B.: npm run neues-profil -- amag');
   process.exit(1);
 }
 const ziel = `profiles/${id}.js`;
@@ -24,7 +25,9 @@ await writeFile(ziel, vorlage);
 
 const name = id.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
 let index = await readFile('profiles/index.js', 'utf8');
-index = index.replace(/(\nexport default \{)/, `\nimport ${name} from './${id}.js';$1`).replace(/ \};\s*$/, `, '${id}': ${name} };\n`);
+if (index.includes(`from './${id}.js'`)) throw new Error(`Profil ${id} ist bereits registriert.`);
+index = index.replace(/(\nexport default \{)/, `\nimport ${name} from './${id}.js';$1`)
+  .replace(/ \};\s*$/, `, '${id}': ${name} };\n`);
 await writeFile('profiles/index.js', index);
 
-console.log(`Neues Profil: ${ziel}\nURL-Pfad: /${id}/\nJetzt Anzeigename, Farben, Reihenfolge und Texte in ${ziel} anpassen.`);
+console.log(`Neues Profil: ${ziel}\nEigener URL-Pfad: /${id}/\nPasse nun Anzeigename, Farben, Reihenfolge und Texte in ${ziel} an.`);
