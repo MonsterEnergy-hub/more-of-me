@@ -1,4 +1,4 @@
-name: Deploy application profiles to GitHub Pages
+name: Build private website preview
 
 on:
   push:
@@ -7,11 +7,10 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  actions: read
 
 concurrency:
-  group: github-pages
+  group: private-preview
   cancel-in-progress: true
 
 jobs:
@@ -29,18 +28,9 @@ jobs:
         run: npm ci
       - name: Build all independent profiles
         run: npm run build
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Save private preview build
+        uses: actions/upload-artifact@v4
         with:
+          name: more-of-me-preview
           path: dist
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          retention-days: 7
