@@ -1729,3 +1729,28 @@ h2.abschnitt__titel em {
   background: var(--akzent);
   box-shadow: 0 0 0 3px rgb(255 255 255 / 0.7);
 }
+
+
+/* Wollknaeuel-CTA: bewusst explizite Groesse, unabhaengig von globalen SVG-Regeln */
+.hero__weiter--wolle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  border: 0;
+  line-height: 1;
+}
+.hero__weiter--wolle .hero__wollknaeuel {
+  display: block;
+  width: 120px;
+  height: 120px;
+  max-width: none;
+  flex: 0 0 120px;
+  overflow: visible;
+}
+.hero__weiter--wolle .knoten--start {
+  left: 50%;
+  bottom: -0.35rem;
+}
