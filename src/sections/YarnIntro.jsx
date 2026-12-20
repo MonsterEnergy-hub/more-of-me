@@ -25,7 +25,7 @@ export default function YarnIntro({ onComplete }) {
     let finishTimer = 0;
     let disposed = false;
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.round(width * dpr);
@@ -43,6 +43,7 @@ export default function YarnIntro({ onComplete }) {
     const red = '#c7192b';
     const darkRed = '#7d0d19';
     const easeOut = value => 1 - Math.pow(1 - value, 3);
+    const easeInOut = value => value < .5 ? 4 * value * value * value : 1 - Math.pow(-2 * value + 2, 3) / 2;
 
     function strand(points, lineWidth, color, alpha = 1) {
       if (points.length < 2) return;
@@ -104,19 +105,23 @@ export default function YarnIntro({ onComplete }) {
       const elapsed = now - start;
       const motionElapsed = Math.min(elapsed, arrivalDuration);
       const progress = Math.max(0, Math.min(1, (elapsed - arrivalDuration) / loadingDuration));
+      const travel = easeInOut(Math.min(1, elapsed / arrivalDuration));
       const eased = easeOut(Math.min(1, elapsed / arrivalDuration));
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = '#10100f';
       ctx.fillRect(0, 0, width, height);
 
       const radius = Math.max(34, Math.min(82, Math.min(width, height)*.105)) * (1 - .18*eased);
-      const x = width*(.17 + .48*eased);
+      const startX = width * .17;
+      const travelX = width * .48 * travel;
+      const x = startX + travelX;
       const y = height*(.52 - .025*Math.sin(eased*Math.PI));
-      const tail = drawBall(x, y, radius, motionElapsed*.00125);
+      const rollAngle = travelX / Math.max(radius, 1) * .92;
+      const tail = drawBall(x, y, radius, rollAngle);
 
       const threadLength = Math.max(0, (width*.9 + height*.35) * eased);
       const points = [];
-      const count = 150;
+      const count = 72;
       for (let i = 0; i <= count; i++) {
         const q = i/count;
         const px = tail[0] - threadLength*q;
@@ -131,11 +136,11 @@ export default function YarnIntro({ onComplete }) {
         if (loopT <= 0) continue;
         ctx.beginPath();
         const loopR = radius*(.55 + loopT*(1.9 + j*.34));
-        for (let a = 0; a <= 100; a++) {
-          const angle = a/100*Math.PI*2;
-          const wobble = 1 + .12*Math.sin(angle*3 + motionElapsed*.002 + j);
-          const px = x + Math.cos(angle + motionElapsed*.0008)*(loopR*wobble);
-          const py = y + Math.sin(angle + motionElapsed*.0008)*(loopR*.62*wobble);
+        for (let a = 0; a <= 48; a++) {
+          const angle = a/48*Math.PI*2;
+          const wobble = 1 + .08*Math.sin(angle*3 + rollAngle*.35 + j);
+          const px = x + Math.cos(angle + rollAngle*.22)*(loopR*wobble);
+          const py = y + Math.sin(angle + rollAngle*.22)*(loopR*.62*wobble);
           if (a===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
         }
         ctx.strokeStyle = j===0 ? 'rgba(224,35,49,.9)' : 'rgba(173,19,32,.65)';
