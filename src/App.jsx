@@ -14,6 +14,31 @@ import RoterFaden from './sections/RoterFaden.jsx';
 import YarnIntro from './sections/YarnIntro.jsx';
 
 const BAUSTEINE = { profil: Profil, erfahrung: Erfahrung, projekte: Projekte, ausbildung: Ausbildung, stimmen: Stimmen, skills: Skills, mehr: Mehr, kontakt: Kontakt };
+const GROESSEN = ['s', 'm', 'l', 'xl'];
+const LAYOUTS = ['standard', 'kompakt', 'fokus', 'bildfokus'];
+
+function BausteinAnsicht({ id, nummer }) {
+  const Baustein = BAUSTEINE[id];
+  const optionen = profil.bausteinOptionen?.[id] || {};
+  const groesse = GROESSEN.includes(optionen.groesse) ? optionen.groesse : 'l';
+  const layout = LAYOUTS.includes(optionen.layout) ? optionen.layout : 'standard';
+  const className = `baustein baustein--groesse-${groesse} baustein--${layout}`;
+  const inhaltsteil = <Baustein nummer={nummer} inhalt={inhalt} profil={profil} betont={profil.betonen?.includes(id)} />;
+
+  if (optionen.einklappbar) {
+    return (
+      <details className={`${className} baustein--einklappbar`} open={optionen.offen !== false}>
+        <summary className="baustein__summary">
+          <span>{inhalt[id].kopf.nav}</span>
+          <span className="baustein__toggle" aria-hidden="true" />
+        </summary>
+        {inhaltsteil}
+      </details>
+    );
+  }
+
+  return <div className={className}>{inhaltsteil}</div>;
+}
 
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
@@ -25,10 +50,7 @@ export default function App() {
       <main id="top">
         <RoterFaden />
         <Hero inhalt={inhalt} profil={profil} erstesZiel={liste[0]} />
-        {liste.map((id, i) => {
-          const Baustein = BAUSTEINE[id];
-          return <Baustein key={id} nummer={i + 1} inhalt={inhalt} profil={profil} betont={profil.betonen?.includes(id)} />;
-        })}
+        {liste.map((id, i) => <BausteinAnsicht key={id} id={id} nummer={i + 1} />)}
       </main>
       <footer className="fussband">
         <p>{inhalt.fussband}</p>
