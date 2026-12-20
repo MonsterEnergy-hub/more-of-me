@@ -349,7 +349,7 @@ const andrew = {
       { typ: 'bild', src: 'media/mensch/schlucht.webp', text: 'Abseits der markierten Wege' },
       { typ: 'bild', src: 'media/mensch/bouldern.webp', text: 'Bouldern' },
       { typ: 'bild', src: 'media/mensch/see.webp', text: 'Sommer am Bergsee' },
-      { typ: 'bild', src: 'media/mensch/kino.webp', text: 'Mit Freunden im Kino' },
+      { typ: 'bild', src: 'media/mensch/kochen.webp', text: 'Kochen mit Freunden' },
       { typ: 'video', src: 'media/mensch/training.mp4', poster: 'media/mensch/training-poster.jpg', text: 'Training an der frischen Luft' },
       { typ: 'bild', src: 'media/mensch/helm.webp', text: 'Bereit für die nächste Fahrt' },
     ],

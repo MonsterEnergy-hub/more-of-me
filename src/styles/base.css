@@ -1690,7 +1690,7 @@ h2.abschnitt__titel em {
   position: relative;
   overflow: hidden;
   border-radius: 12px;
-  background: var(--linie);
+  background: transparent; /* kein grauer Platzhalter, falls ein Bild oder Video später lädt */
 }
 .galerie__stueck img,
 .galerie__stueck video {
