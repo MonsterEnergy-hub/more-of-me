@@ -1744,10 +1744,10 @@ h2.abschnitt__titel em {
 }
 .hero__weiter--wolle .hero__wollknaeuel {
   display: block;
-  width: 120px;
-  height: 120px;
+  width: 220px;
+  height: 220px;
   max-width: none;
-  flex: 0 0 120px;
+  flex: 0 0 220px;
   overflow: visible;
 }
 .hero__weiter--wolle .knoten--start {
