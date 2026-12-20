@@ -31,7 +31,7 @@ export default function Kontakt({ nummer, inhalt, betont }) {
               {k.schluss.hoehepunkte.map(([z, t], i) => (
                 <li key={t} style={{ '--i': i }}>
                   <strong>{z}</strong>
-                  <span>{t}</span>
+                  {t && <span>{t}</span>}
                 </li>
               ))}
             </ul>
