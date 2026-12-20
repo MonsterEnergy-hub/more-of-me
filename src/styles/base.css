@@ -1754,3 +1754,75 @@ h2.abschnitt__titel em {
   left: 50%;
   bottom: -0.35rem;
 }
+
+
+/* ===== Modulare Bausteine: Standard bleibt unverändert, Profile dürfen gezielt variieren ===== */
+.baustein { --baustein-breite: 82rem; }
+.baustein--groesse-s { --baustein-breite: 54rem; }
+.baustein--groesse-m { --baustein-breite: 68rem; }
+.baustein--groesse-l { --baustein-breite: 82rem; }
+.baustein--groesse-xl { --baustein-breite: 96rem; }
+.baustein > .abschnitt { max-width: var(--baustein-breite); }
+.baustein--kompakt > .abschnitt {
+  padding-top: clamp(3rem, 7vw, 5rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+.baustein--fokus > .abschnitt {
+  max-width: none;
+  padding-left: max(var(--rand), calc((100vw - var(--baustein-breite)) / 2));
+  padding-right: max(var(--rand), calc((100vw - var(--baustein-breite)) / 2));
+  background: var(--grund-2);
+}
+.baustein--bildfokus .projekt__bild img {
+  width: 100%;
+  max-height: min(72vh, 52rem);
+  object-fit: contain;
+  background: var(--grund-2);
+}
+.baustein--einklappbar > .baustein__summary {
+  width: min(calc(100% - 2 * var(--rand)), var(--baustein-breite));
+  margin: 0 auto;
+  padding: 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  border-top: 1px solid var(--linie);
+  color: var(--text-leise);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.baustein--einklappbar > .baustein__summary::-webkit-details-marker { display: none; }
+.baustein__toggle {
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid var(--akzent);
+  border-radius: 50%;
+  position: relative;
+  flex: 0 0 auto;
+}
+.baustein__toggle::before,
+.baustein__toggle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.55rem;
+  height: 1px;
+  background: var(--akzent);
+  transform: translate(-50%, -50%);
+}
+.baustein__toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  transition: transform 0.2s ease;
+}
+.baustein--einklappbar[open] > .baustein__summary .baustein__toggle::after {
+  transform: translate(-50%, -50%) rotate(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .baustein__toggle::after { transition: none; }
+}
