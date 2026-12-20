@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { inhalt, profil } from './lib.js';
 import Hero from './sections/Hero.jsx';
 import Profil from './sections/Profil.jsx';
@@ -10,13 +11,16 @@ import Mehr from './sections/Mehr.jsx';
 import Kontakt from './sections/Kontakt.jsx';
 import Navigation from './sections/Navigation.jsx';
 import RoterFaden from './sections/RoterFaden.jsx';
+import YarnIntro from './sections/YarnIntro.jsx';
 
 const BAUSTEINE = { profil: Profil, erfahrung: Erfahrung, projekte: Projekte, ausbildung: Ausbildung, stimmen: Stimmen, skills: Skills, mehr: Mehr, kontakt: Kontakt };
 
 export default function App() {
+  const [introDone, setIntroDone] = useState(false);
   const liste = (profil.bausteine || []).filter(id => BAUSTEINE[id]);
   return (
     <>
+      {!introDone && <YarnIntro onComplete={() => setIntroDone(true)} />}
       <Navigation inhalt={inhalt} bausteine={liste} />
       <main id="top">
         <RoterFaden />
