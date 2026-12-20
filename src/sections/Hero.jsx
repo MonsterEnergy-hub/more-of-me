@@ -65,7 +65,7 @@ function Text({ inhalt, erstesZiel }) {
       </p>
       {erstesZiel && (
         <a className="hero__weiter hero__weiter--wolle" href={`#${erstesZiel}`} aria-label="Folge dem roten Faden">
-          <svg className="hero__wollknaeuel" data-faden width="120" height="120" viewBox="0 0 120 120" style={{ display: "block", width: "220px", height: "220px", flex: "0 0 220px", overflow: "visible" }} role="img" aria-labelledby="wollknaeuel-titel">
+          <svg className="hero__wollknaeuel" width="120" height="120" viewBox="0 0 120 120" style={{ display: "block", width: "220px", height: "220px", flex: "0 0 220px", overflow: "visible" }} role="img" aria-labelledby="wollknaeuel-titel">
             <title id="wollknaeuel-titel">Folge dem roten Faden</title>
             <defs>
               <path id="wolltext-bogen" d="M 0 67 A 60 60 0 0 1 120 67" />
@@ -82,6 +82,7 @@ function Text({ inhalt, erstesZiel }) {
             </text>
             <circle cx="60" cy="65" r="37" fill="none" stroke="rgba(255,255,255,.3)" strokeWidth="1" />
           </svg>
+          <span className="hero__faden-start" data-faden aria-hidden="true" />
         </a>
       )}
     </>
