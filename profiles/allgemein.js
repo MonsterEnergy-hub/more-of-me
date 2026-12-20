@@ -40,6 +40,15 @@ export default {
 
   // Texte überschreiben: gleiche Struktur wie src/content/andrew.js, nur was sich ändert.
   overrides: {
+    kontakt: {
+      schluss: {
+        hoehepunkte: [
+          ['Analytisch', ''],
+          ['Ambitioniert', ''],
+          ['Offen', ''],
+        ],
+      },
+    },
     profil: {
       text: [
         'Ich studiere Business Psychology an der Hochschule Luzern, mit Major Markt- und Konsumentenpsychologie. Abschluss im Juli 2027.',
