@@ -64,8 +64,25 @@ function Text({ inhalt, erstesZiel }) {
         {h.verfuegbar}
       </p>
       {erstesZiel && (
-        <a className="hero__weiter" href={`#${erstesZiel}`}>
-          {h.weiter} <span aria-hidden="true">↓</span>
+        <a className="hero__weiter hero__weiter--wolle" href={`#${erstesZiel}`} aria-label="Dem roten Faden folgen">
+          <svg className="hero__wollknaeuel" viewBox="0 0 120 120" role="img" aria-labelledby="wollknaeuel-titel">
+            <title id="wollknaeuel-titel">Folge dem roten Faden</title>
+            <defs>
+              <path id="wolltext-bogen" d="M 22 62 A 38 38 0 0 1 98 62" />
+              <clipPath id="wollknaeuel-clip"><circle cx="60" cy="65" r="37" /></clipPath>
+            </defs>
+            <circle cx="60" cy="65" r="37" fill="var(--akzent)" />
+            <g clipPath="url(#wollknaeuel-clip)" fill="none" strokeLinecap="round">
+              <path d="M20 52 C38 28 77 29 101 54 M18 63 C42 39 78 42 103 67 M20 77 C42 55 77 57 100 83 M30 96 C48 72 73 73 91 98" stroke="rgba(35,0,5,.48)" strokeWidth="5" />
+              <path d="M27 42 C48 61 71 24 96 46 M21 72 C47 91 72 45 101 72 M36 101 C52 79 76 91 89 62" stroke="rgba(255,190,190,.55)" strokeWidth="3.2" />
+              <path d="M47 24 C35 50 53 83 76 104 M74 27 C58 51 80 78 69 105" stroke="rgba(65,0,10,.38)" strokeWidth="3.5" />
+            </g>
+            <path d="M22 62 A38 38 0 0 1 98 62" fill="none" />
+            <text fill="#fff7f3" fontSize="9.2" fontWeight="800" letterSpacing=".55" textAnchor="middle">
+              <textPath href="#wolltext-bogen" startOffset="50%">FOLGE DEM ROTEN FADEN</textPath>
+            </text>
+            <circle cx="60" cy="65" r="37" fill="none" stroke="rgba(255,255,255,.3)" strokeWidth="1" />
+          </svg>
           <span className="knoten knoten--start" data-faden aria-hidden="true" />
         </a>
       )}
