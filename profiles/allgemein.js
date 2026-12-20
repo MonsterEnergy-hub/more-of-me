@@ -4,7 +4,7 @@
 
 export default {
   // Ordnername auf Netlify. Zufällig, damit die Seite nicht erraten werden kann.
-  ordner: '9kf8hqn8vrs9',
+  ordner: 'More_Of_Me_Andrew_Märchy',
   firma: '', // leer = allgemeine Version
   sprache: 'de',
 
