@@ -31,11 +31,13 @@ await mkdir('dist', { recursive: true });
 const leer = '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>404</title>';
 await writeFile('dist/404.html', leer);
 await writeFile('dist/robots.txt', 'User-agent: *\nDisallow:\n');
-// Aliase: andere Schreibweisen leiten auf den echten Ordner weiter
+// Aliase: andere Schreibweisen leiten auf den echten Ordner weiter (erster Eintrag gewinnt)
+const vergeben = new Set();
 for (const id of ids) {
   const p = profile[id];
   for (const alias of p.aliase || []) {
-    if (alias === p.ordner || ordner.has(alias)) continue;
+    if (alias === p.ordner || ordner.has(alias) || vergeben.has(alias)) continue;
+    vergeben.add(alias);
     const ziel = `../${encodeURIComponent(p.ordner)}/`;
     await mkdir(`dist/${alias}`, { recursive: true });
     await writeFile(
