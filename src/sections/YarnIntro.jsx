@@ -20,30 +20,27 @@ export default function YarnIntro({ onComplete }) {
       return;
     }
 
-    let width = 0, height = 0, dpr = 1;
+    let w = 0, h = 0, dpr = 1;
     let raf = 0;
     let finishTimer = 0;
     let disposed = false;
+
     const resize = () => {
-      dpr = 1;
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
     const start = performance.now();
-    const arrivalDuration = 3150;
-    const loadingDuration = 2000;
-    const wipeDuration = 800;
-    const duration = arrivalDuration + loadingDuration + wipeDuration;
+    const duration = 3150;
     const red = '#c7192b';
     const darkRed = '#7d0d19';
-    const easeOut = value => 1 - Math.pow(1 - value, 3);
-    const easeInOut = value => value < .5 ? 4 * value * value * value : 1 - Math.pow(-2 * value + 2, 3) / 2;
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
 
     function strand(points, lineWidth, color, alpha = 1) {
       if (points.length < 2) return;
@@ -60,152 +57,108 @@ export default function YarnIntro({ onComplete }) {
       ctx.restore();
     }
 
-    let ballTexture = null;
-    let textureRadius = 0;
+    function drawBall(x, y, r, rotation) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,.5)';
+      ctx.shadowBlur = 28;
+      ctx.shadowOffsetY = 12;
+      const grad = ctx.createRadialGradient(x-r*.32, y-r*.4, r*.08, x, y, r*1.12);
+      grad.addColorStop(0, '#f0444d');
+      grad.addColorStop(.52, red);
+      grad.addColorStop(1, darkRed);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI*2);
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, r*.985, 0, Math.PI*2);
+      ctx.clip();
 
-    function buildBallTexture(radius) {
-      const pad = Math.ceil(radius * .42);
-      const size = Math.ceil((radius + pad) * 2);
-      const ballCanvas = document.createElement('canvas');
-      ballCanvas.width = size;
-      ballCanvas.height = size;
-      const ballCtx = ballCanvas.getContext('2d');
-      const cx = size / 2, cy = size / 2;
-      ballCtx.shadowColor = 'rgba(0,0,0,.42)';
-      ballCtx.shadowBlur = 20;
-      ballCtx.shadowOffsetY = 9;
-      const gradient = ballCtx.createRadialGradient(cx-radius*.32, cy-radius*.4, radius*.08, cx, cy, radius*1.12);
-      gradient.addColorStop(0, '#f0444d');
-      gradient.addColorStop(.52, red);
-      gradient.addColorStop(1, darkRed);
-      ballCtx.fillStyle = gradient;
-      ballCtx.beginPath();
-      ballCtx.arc(cx, cy, radius, 0, Math.PI*2);
-      ballCtx.fill();
-      ballCtx.shadowColor = 'transparent';
-      ballCtx.save();
-      ballCtx.beginPath();
-      ballCtx.arc(cx, cy, radius*.985, 0, Math.PI*2);
-      ballCtx.clip();
       for (let k = -7; k <= 7; k++) {
-        const offset = k * radius * .19;
-        ballCtx.beginPath();
-        ballCtx.ellipse(cx, cy + offset*.12, radius*(.48 + Math.abs(k)*.035), radius*(.22 + Math.abs(k)*.018), k*.105, -.95, Math.PI*1.08);
-        ballCtx.strokeStyle = k % 2 ? 'rgba(255,105,110,.78)' : 'rgba(91,5,17,.48)';
-        ballCtx.lineWidth = Math.max(1.2, radius*.045);
-        ballCtx.lineCap = 'round';
-        ballCtx.stroke();
+        const offset = k * r * .19;
+        ctx.beginPath();
+        ctx.ellipse(
+          x + Math.sin(rotation + k*.33)*r*.13,
+          y + offset*.12,
+          r*(.48 + Math.abs(k)*.035),
+          r*(.22 + Math.abs(k)*.018),
+          rotation + k*.105,
+          -.95,
+          Math.PI*1.08
+        );
+        ctx.strokeStyle = k % 2 ? 'rgba(255,105,110,.78)' : 'rgba(91,5,17,.48)';
+        ctx.lineWidth = Math.max(1.2, r*.045);
+        ctx.lineCap = 'round';
+        ctx.stroke();
       }
       for (let k = 0; k < 5; k++) {
-        ballCtx.beginPath();
-        ballCtx.ellipse(cx, cy, radius*(.22 + k*.13), radius*(.82 - k*.075), k*.42, -.2, Math.PI*1.25);
-        ballCtx.strokeStyle = k%2 ? 'rgba(255,130,132,.55)' : 'rgba(95,6,18,.42)';
-        ballCtx.lineWidth = Math.max(1, radius*.032);
-        ballCtx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(x, y, r*(.22 + k*.13), r*(.82 - k*.075), rotation + k*.42, -.2, Math.PI*1.25);
+        ctx.strokeStyle = k%2 ? 'rgba(255,130,132,.55)' : 'rgba(95,6,18,.42)';
+        ctx.lineWidth = Math.max(1, r*.032);
+        ctx.stroke();
       }
-      ballCtx.restore();
-      return { canvas: ballCanvas, radius, cx, cy };
-    }
-
-    function drawBall(x, y, radius, rotation) {
-      const maxRadius = Math.max(34, Math.min(82, Math.min(width, height)*.105));
-      if (!ballTexture || textureRadius !== maxRadius) {
-        ballTexture = buildBallTexture(maxRadius);
-        textureRadius = maxRadius;
-      }
-      const scale = radius / maxRadius;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rotation);
-      ctx.scale(scale, scale);
-      ctx.drawImage(ballTexture.canvas, -ballTexture.cx, -ballTexture.cy);
       ctx.restore();
-      return [x + radius*.72, y + radius*.42];
+      const tailX = x + r*.72;
+      const tailY = y + r*.42;
+      ctx.restore();
+      return [tailX, tailY];
     }
 
     function frame(now) {
       if (disposed) return;
       const elapsed = now - start;
-      const motionElapsed = Math.min(elapsed, arrivalDuration);
-      const progress = Math.max(0, Math.min(1, (elapsed - arrivalDuration) / loadingDuration));
-      const travel = easeInOut(Math.min(1, elapsed / arrivalDuration));
-      const eased = easeOut(Math.min(1, elapsed / arrivalDuration));
-      ctx.clearRect(0, 0, width, height);
+      const e = easeOut(Math.min(1, elapsed / 2250));
+      ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = '#10100f';
-      ctx.fillRect(0, 0, width, height);
+      ctx.fillRect(0, 0, w, h);
 
-      const radius = Math.max(34, Math.min(82, Math.min(width, height)*.105)) * (1 - .18*eased);
-      const startX = width * .17;
-      const travelX = width * .48 * travel;
-      const x = startX + travelX;
-      const y = height*(.52 - .025*Math.sin(eased*Math.PI));
-      const rollAngle = travelX / Math.max(radius, 1) * .92;
-      const tail = drawBall(x, y, radius, rollAngle);
+      const r = Math.max(34, Math.min(82, Math.min(w, h)*.105)) * (1 - .18*e);
+      const x = w*(.17 + .48*e);
+      const y = h*(.52 - .025*Math.sin(e*Math.PI));
+      const tail = drawBall(x, y, r, elapsed*.00125);
 
-      const threadLength = Math.max(0, (width*.9 + height*.35) * eased);
-      const points = [];
-      const count = 36;
+      const threadLength = Math.max(0, (w*.9 + h*.35) * e);
+      const pts = [];
+      const count = 150;
       for (let i = 0; i <= count; i++) {
         const q = i/count;
         const px = tail[0] - threadLength*q;
-        const py = tail[1] + Math.sin(q*9.5 + motionElapsed*.002)*Math.min(36, height*.045)*q + Math.sin(q*22)*8*q;
-        points.push([px, py]);
+        const py = tail[1] + Math.sin(q*9.5 + elapsed*.002)*Math.min(36, h*.045)*q + Math.sin(q*22)*8*q;
+        pts.push([px, py]);
       }
-      strand(points, Math.max(2.4, radius*.075), darkRed, .95);
-      strand(points.map(([px,py]) => [px,py-1.2]), Math.max(1.1, radius*.027), '#f04a53', .95);
+      strand(pts, Math.max(2.4, r*.075), darkRed, .95);
+      strand(pts.map(([px, py]) => [px, py-1.2]), Math.max(1.1, r*.027), '#f04a53', .95);
 
       for (let j = 0; j < 3; j++) {
-        const loopT = Math.max(0, Math.min(1, (eased - j*.16)/.84));
+        const loopT = Math.max(0, Math.min(1, (e - j*.16)/.84));
         if (loopT <= 0) continue;
         ctx.beginPath();
-        const loopR = radius*(.55 + loopT*(1.9 + j*.34));
-        for (let a = 0; a <= 24; a++) {
-          const angle = a/24*Math.PI*2;
-          const wobble = 1 + .08*Math.sin(angle*3 + rollAngle*.35 + j);
-          const px = x + Math.cos(angle + rollAngle*.22)*(loopR*wobble);
-          const py = y + Math.sin(angle + rollAngle*.22)*(loopR*.62*wobble);
-          if (a===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+        const loopR = r*(.55 + loopT*(1.9 + j*.34));
+        for (let a = 0; a <= 100; a++) {
+          const ang = a/100*Math.PI*2;
+          const wobble = 1 + .12*Math.sin(ang*3 + elapsed*.002 + j);
+          const px = x + Math.cos(ang + elapsed*.0008)*(loopR*wobble);
+          const py = y + Math.sin(ang + elapsed*.0008)*(loopR*.62*wobble);
+          if (a === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
         }
-        ctx.strokeStyle = j===0 ? 'rgba(224,35,49,.9)' : 'rgba(173,19,32,.65)';
-        ctx.lineWidth = Math.max(1.8, radius*.035);
+        ctx.strokeStyle = j === 0 ? 'rgba(224,35,49,.9)' : 'rgba(173,19,32,.65)';
+        ctx.lineWidth = Math.max(1.8, r*.035);
         ctx.stroke();
       }
 
-      if (elapsed >= arrivalDuration) {
-        const ringRadius = radius*.69;
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineWidth = Math.max(2.5, radius*.075);
-        ctx.strokeStyle = 'rgba(75, 4, 14, .78)';
-        ctx.beginPath();
-        ctx.arc(x, y, ringRadius, 0, Math.PI*2);
-        ctx.stroke();
-        ctx.strokeStyle = '#ffe4dc';
-        ctx.shadowColor = 'rgba(255,225,215,.5)';
-        ctx.shadowBlur = 7;
-        ctx.beginPath();
-        ctx.arc(x, y, ringRadius, -Math.PI/2, -Math.PI/2 + Math.PI*2*progress);
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = '#fff4ee';
-        ctx.font = `bold ${Math.max(12, radius*.29)}px monospace`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.shadowColor = 'rgba(65,0,10,.65)';
-        ctx.shadowBlur = 5;
-        ctx.fillText(`${Math.round(progress*100)}%`, x, y);
-        ctx.restore();
-      }
-
-      const wipeProgress = Math.max(0, Math.min(1, (elapsed-arrivalDuration-loadingDuration)/wipeDuration));
-      if (wipeProgress > 0) {
-        const wipeRadius = Math.hypot(width, height)*easeOut(wipeProgress)*1.18;
+      const wipeT = Math.max(0, Math.min(1, (elapsed - 2350)/650));
+      if (wipeT > 0) {
+        const wipeRadius = Math.hypot(w, h) * easeOut(wipeT) * 1.18;
         const wipe = ctx.createRadialGradient(x, y, wipeRadius*.08, x, y, wipeRadius);
         wipe.addColorStop(0, '#d32636');
         wipe.addColorStop(.72, '#b51220');
         wipe.addColorStop(1, '#8e0d19');
         ctx.fillStyle = wipe;
-        ctx.fillRect(0, 0, width, height);
+        ctx.fillRect(0, 0, w, h);
         ctx.save();
         ctx.globalAlpha = .22;
         ctx.strokeStyle = '#ff7a7e';
