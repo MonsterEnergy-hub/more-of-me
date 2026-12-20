@@ -64,11 +64,11 @@ function Text({ inhalt, erstesZiel }) {
         {h.verfuegbar}
       </p>
       {erstesZiel && (
-        <a className="hero__weiter hero__weiter--wolle" href={`#${erstesZiel}`} aria-label="Dem roten Faden folgen">
-          <svg className="hero__wollknaeuel" width="120" height="120" viewBox="0 0 120 120" style={{ display: "block", width: "220px", height: "220px", flex: "0 0 220px", overflow: "visible" }} role="img" aria-labelledby="wollknaeuel-titel">
+        <a className="hero__weiter hero__weiter--wolle" href={`#${erstesZiel}`} aria-label="Folge dem roten Faden">
+          <svg className="hero__wollknaeuel" data-faden width="120" height="120" viewBox="0 0 120 120" style={{ display: "block", width: "220px", height: "220px", flex: "0 0 220px", overflow: "visible" }} role="img" aria-labelledby="wollknaeuel-titel">
             <title id="wollknaeuel-titel">Folge dem roten Faden</title>
             <defs>
-              <path id="wolltext-bogen" d="M 22 62 A 38 38 0 0 1 98 62" />
+              <path id="wolltext-bogen" d="M 10 65 A 50 50 0 0 1 110 65" />
               <clipPath id="wollknaeuel-clip"><circle cx="60" cy="65" r="37" /></clipPath>
             </defs>
             <circle cx="60" cy="65" r="37" fill="var(--akzent)" />
@@ -77,13 +77,11 @@ function Text({ inhalt, erstesZiel }) {
               <path d="M27 42 C48 61 71 24 96 46 M21 72 C47 91 72 45 101 72 M36 101 C52 79 76 91 89 62" stroke="rgba(255,190,190,.55)" strokeWidth="3.2" />
               <path d="M47 24 C35 50 53 83 76 104 M74 27 C58 51 80 78 69 105" stroke="rgba(65,0,10,.38)" strokeWidth="3.5" />
             </g>
-            <path d="M22 62 A38 38 0 0 1 98 62" fill="none" />
-            <text fill="#171412" fontSize="9.2" fontWeight="800" letterSpacing=".55" textAnchor="middle">
-              <textPath href="#wolltext-bogen" startOffset="50%">FOLGE DEM ROTEN FADEN</textPath>
+            <text fill="#171412" fontSize="8.4" fontWeight="800" letterSpacing=".35" textAnchor="middle">
+              <textPath href="#wolltext-bogen" startOffset="50%">Folge dem Roten Faden</textPath>
             </text>
             <circle cx="60" cy="65" r="37" fill="none" stroke="rgba(255,255,255,.3)" strokeWidth="1" />
           </svg>
-          <span className="knoten knoten--start" data-faden aria-hidden="true" />
         </a>
       )}
     </>
