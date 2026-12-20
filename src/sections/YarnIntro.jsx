@@ -23,10 +23,13 @@ export default function YarnIntro({ onComplete }) {
     let w = 0, h = 0, dpr = 1;
     let raf = 0;
     let finishTimer = 0;
+    let startTimer = 0;
     let disposed = false;
+    let elapsed = 0;
+    let previousFrame = 0;
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = 1;
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = Math.round(w * dpr);
@@ -36,7 +39,6 @@ export default function YarnIntro({ onComplete }) {
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    const start = performance.now();
     const duration = 3150;
     const red = '#c7192b';
     const darkRed = '#7d0d19';
@@ -109,7 +111,10 @@ export default function YarnIntro({ onComplete }) {
 
     function frame(now) {
       if (disposed) return;
-      const elapsed = now - start;
+      if (!previousFrame) previousFrame = now;
+      // Bei ausgelastetem Main-Thread lieber kurz langsamer werden, statt Animationszeit zu überspringen.
+      elapsed += Math.min(34, Math.max(0, now - previousFrame));
+      previousFrame = now;
       const e = easeOut(Math.min(1, elapsed / 2250));
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = '#10100f';
@@ -179,11 +184,23 @@ export default function YarnIntro({ onComplete }) {
       }
     }
 
-    raf = requestAnimationFrame(frame);
+    const beginAfterPageSettles = () => {
+      // Die Animation startet erst, wenn die Website fertig geladen und der erste Render-Peak vorbei ist.
+      startTimer = window.setTimeout(() => {
+        requestAnimationFrame(() => {
+          raf = requestAnimationFrame(frame);
+        });
+      }, 350);
+    };
+    if (document.readyState === 'complete') beginAfterPageSettles();
+    else window.addEventListener('load', beginAfterPageSettles, { once: true });
+
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
       window.clearTimeout(finishTimer);
+      window.clearTimeout(startTimer);
+      window.removeEventListener('load', beginAfterPageSettles);
       window.removeEventListener('resize', resize);
     };
   }, []);
