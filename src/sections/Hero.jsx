@@ -65,7 +65,7 @@ function Text({ inhalt, erstesZiel }) {
       </p>
       {erstesZiel && (
         <a className="hero__weiter hero__weiter--wolle" href={`#${erstesZiel}`} aria-label="Dem roten Faden folgen">
-          <svg className="hero__wollknaeuel" width="120" height="120" viewBox="0 0 120 120" style={{ display: "block", width: "120px", height: "120px", flex: "0 0 120px", overflow: "visible" }} role="img" aria-labelledby="wollknaeuel-titel">
+          <svg className="hero__wollknaeuel" width="120" height="120" viewBox="0 0 120 120" style={{ display: "block", width: "220px", height: "220px", flex: "0 0 220px", overflow: "visible" }} role="img" aria-labelledby="wollknaeuel-titel">
             <title id="wollknaeuel-titel">Folge dem roten Faden</title>
             <defs>
               <path id="wolltext-bogen" d="M 22 62 A 38 38 0 0 1 98 62" />
@@ -78,7 +78,7 @@ function Text({ inhalt, erstesZiel }) {
               <path d="M47 24 C35 50 53 83 76 104 M74 27 C58 51 80 78 69 105" stroke="rgba(65,0,10,.38)" strokeWidth="3.5" />
             </g>
             <path d="M22 62 A38 38 0 0 1 98 62" fill="none" />
-            <text fill="#fff7f3" fontSize="9.2" fontWeight="800" letterSpacing=".55" textAnchor="middle">
+            <text fill="#171412" fontSize="9.2" fontWeight="800" letterSpacing=".55" textAnchor="middle">
               <textPath href="#wolltext-bogen" startOffset="50%">FOLGE DEM ROTEN FADEN</textPath>
             </text>
             <circle cx="60" cy="65" r="37" fill="none" stroke="rgba(255,255,255,.3)" strokeWidth="1" />
