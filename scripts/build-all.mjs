@@ -31,4 +31,15 @@ await mkdir('dist', { recursive: true });
 const leer = '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>404</title>';
 await writeFile('dist/404.html', leer);
 await writeFile('dist/robots.txt', 'User-agent: *\nDisallow:\n');
+// Kurzer Link für die Bewerbung: Die Wurzel leitet auf die allgemeine Version weiter.
+// Firmenprofile bleiben nur über ihren eigenen Ordner erreichbar.
+if (!nur && profile.allgemein) {
+  const ziel = `./${encodeURIComponent(profile.allgemein.ordner)}/`;
+  await writeFile(
+    'dist/index.html',
+    `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Andrew Märchy</title>` +
+      `<meta http-equiv="refresh" content="0; url=${ziel}"><script>location.replace(${JSON.stringify(ziel)})</script>` +
+      `<a href="${ziel}">Weiter zur Website</a>`,
+  );
+}
 console.log('\nFertig: alle Profile wurden getrennt gebaut. Kein Profil überschreibt ein anderes.');
