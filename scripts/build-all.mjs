@@ -1,9 +1,10 @@
 // Baut jedes Firmenprofil unabhängig in dist/<ordner>/.
 import { build } from 'vite';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import profile from '../profiles/index.js';
 
 const nur = process.argv[2];
+if (!nur) await rm('dist', { recursive: true, force: true });
 const ids = nur ? [nur] : Object.keys(profile);
 const ordner = new Set();
 
