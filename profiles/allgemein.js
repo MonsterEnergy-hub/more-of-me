@@ -5,6 +5,8 @@
 export default {
   // Ordnername auf Netlify. Zufällig, damit die Seite nicht erraten werden kann.
   ordner: 'More_Of_Me_Andrew_Märchy',
+  // Weitere Schreibweisen, die auf diesen Ordner weiterleiten (GitHub Pages unterscheidet Gross und Klein)
+  aliase: ['More_of_Me_Andrew_Märchy'],
   firma: '', // leer = allgemeine Version
   sprache: 'de',
 
