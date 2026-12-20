@@ -68,7 +68,7 @@ function Text({ inhalt, erstesZiel }) {
           <svg className="hero__wollknaeuel" width="120" height="120" viewBox="0 0 120 120" style={{ display: "block", width: "220px", height: "220px", flex: "0 0 220px", overflow: "visible" }} role="img" aria-labelledby="wollknaeuel-titel">
             <title id="wollknaeuel-titel">Folge dem roten Faden</title>
             <defs>
-              <path id="wolltext-bogen" d="M 0 67 A 60 60 0 0 1 120 67" />
+              <path id="wolltext-bogen" d="M 4 73 A 56 56 0 0 1 116 73" />
               <clipPath id="wollknaeuel-clip"><circle cx="60" cy="65" r="37" /></clipPath>
             </defs>
             <circle cx="60" cy="65" r="37" fill="var(--akzent)" />
@@ -78,7 +78,7 @@ function Text({ inhalt, erstesZiel }) {
               <path d="M47 24 C35 50 53 83 76 104 M74 27 C58 51 80 78 69 105" stroke="rgba(65,0,10,.38)" strokeWidth="3.5" />
             </g>
             <text fill="#171412" fontSize="8.4" fontWeight="800" letterSpacing=".2">
-              <textPath href="#wolltext-bogen" startOffset="50%" textAnchor="middle" textLength="154" lengthAdjust="spacingAndGlyphs">Folge dem Roten Faden</textPath>
+              <textPath href="#wolltext-bogen" startOffset="50%" textAnchor="middle" textLength="148" lengthAdjust="spacingAndGlyphs">Folge dem Roten Faden</textPath>
             </text>
             <circle cx="60" cy="65" r="37" fill="none" stroke="rgba(255,255,255,.3)" strokeWidth="1" />
           </svg>
