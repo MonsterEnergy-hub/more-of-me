@@ -1826,3 +1826,15 @@ h2.abschnitt__titel em {
 @media (prefers-reduced-motion: reduce) {
   .baustein__toggle::after { transition: none; }
 }
+
+
+/* Der Scrollfaden setzt am unteren Austritt des Wollknäuels an. */
+.hero__weiter--wolle .hero__faden-start {
+  position: absolute;
+  left: 50%;
+  bottom: calc(0.4rem + 33px);
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
