@@ -11,7 +11,7 @@ const ordner = new Set();
 for (const id of ids) {
   const p = profile[id];
   if (!p) throw new Error(`Unbekanntes Profil «${id}»`);
-  if (!/^[a-z0-9][a-z0-9-]{1,39}$/i.test(p.ordner)) {
+  if (!/^[\p{L}0-9][\p{L}0-9_-]{1,79}$/u.test(p.ordner)) {
     throw new Error(`Profil «${id}»: ordner muss ein URL-tauglicher Name sein (z. B. amag oder merbag)`);
   }
   if (ordner.has(p.ordner)) throw new Error(`Ordnername «${p.ordner}» doppelt vergeben`);
