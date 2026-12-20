@@ -199,7 +199,7 @@ const andrew = {
       },
       {
         id: 'lifesaver',
-        bilder: [{ src: 'media/projekte/lifesaver-claim.webp', alt: 'Claim der Kampagne: Organspende? Frag die FOGS.', text: 'Der Claim der Kampagne für Swisstransplant.' }, { src: 'media/projekte/lifesaver-kleber.webp', alt: 'Oranger Telefon-Kleber «Deine FOGS: [Nummer]» neben einem Stationstelefon', text: 'Der Telefon-Kleber: Die Nummer steht dort, wo der Anruf passiert.' }, { src: 'media/projekte/lifesaver-wirkprinzipien.webp', alt: 'Folie: Sieben Wirkprinzipien, jedes in einem konkreten Baustein', text: 'Sieben Wirkprinzipien der Werbepsychologie, jedes in einem Baustein.' }],
+        bilder: [{ src: 'media/projekte/lifesaver-claim.webp', alt: 'Claim der Kampagne: Organspende? Frag die FOGS.', text: 'Der Claim der Kampagne für Swisstransplant.' }, { src: 'media/projekte/lifesaver-wirkprinzipien.webp', alt: 'Folie: Sieben Wirkprinzipien, jedes in einem konkreten Baustein', text: 'Sieben Wirkprinzipien der Werbepsychologie, jedes in einem Baustein.' }],
         art: 'Werbepsychologie · Teamprojekt',
         titel: 'LIFE SAVER',
         untertitel: 'Ein Werbepitch für Swisstransplant',
