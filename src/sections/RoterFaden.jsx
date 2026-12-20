@@ -37,11 +37,22 @@ export default function RoterFaden() {
       if (punkte.length < 2) { path.setAttribute('d', ''); return; }
       let [x0, y0] = punkte[0];
       let d = `M${x0} ${y0}`, wechsel = 1;
-      for (const [x, y] of punkte.slice(1)) {
-        const m = (y - y0) * 0.55;
-        // gleiche Spalte: leicht schwingen, damit es wie ein Faden wirkt und nicht wie ein Lineal
-        const schwung = Math.abs(x - x0) < 4 ? Math.min(28, x0 * 0.6, (y - y0) * 0.06) * (wechsel *= -1) : 0;
-        d += ` C${x0 + schwung} ${y0 + m} ${x + schwung} ${y - m} ${x} ${y}`;
+      for (const [index, [x, y]] of punkte.slice(1).entries()) {
+        const dy = y - y0;
+        if (index === 0) {
+          // Hero-Auslauf: erst sichtbar senkrecht aus dem Knäuel, dann weit nach links
+          // schwingen und weich am ersten Kompass-Knoten ankommen.
+          const breite = Math.min(w * 0.52, Math.max(90, Math.abs(x0 - x) * 0.78));
+          const mitteY = y0 + dy * 0.68;
+          const mitteX = Math.max(18, x0 - breite * 0.58);
+          d += ` C${x0 + breite * 0.08} ${y0 + dy * 0.48} ${x0 + breite * 0.02} ${mitteY} ${mitteX} ${mitteY}`;
+          d += ` C${mitteX - breite * 0.18} ${mitteY + dy * 0.10} ${x - breite * 0.12} ${y - dy * 0.30} ${x} ${y}`;
+        } else {
+          const m = dy * 0.55;
+          // gleiche Spalte: leicht schwingen, damit es wie ein Faden wirkt und nicht wie ein Lineal
+          const schwung = Math.abs(x - x0) < 4 ? Math.min(28, x0 * 0.6, dy * 0.06) * (wechsel *= -1) : 0;
+          d += ` C${x0 + schwung} ${y0 + m} ${x + schwung} ${y - m} ${x} ${y}`;
+        }
         x0 = x; y0 = y;
       }
       path.setAttribute('d', d);
