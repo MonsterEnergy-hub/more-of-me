@@ -25,6 +25,13 @@ export default {
   // Gewichtung: welcher Baustein gross erscheint (mehr Platz, grössere Schrift)
   betonen: ['projekte'],
 
+  // Optionale Feineinstellungen pro Baustein. Nicht aufgeführte Bausteine bleiben im Standard.
+  // groesse: s | m | l | xl · layout: standard | kompakt | fokus | bildfokus
+  // einklappbar: true zeigt einen Auf-/Zuklapp-Balken · offen: false startet geschlossen
+  bausteinOptionen: {
+    projekte: { groesse: 'xl', layout: 'standard' },
+  },
+
   hero: {
     foto: 'media/andrew-hero.webp', // z. B. 'media/andrew-hero.jpg' (in public/media ablegen); leer = Platzhalter
     video: '', // nur Theme 'bold': z. B. 'media/andrew.mp4'
