@@ -33,11 +33,11 @@ const andrew = {
       { feld: 'Was mich begeistert', kurz: 'Begeisterung', text: 'Sport, Events, Musik, Lifestyle, Luxus und Automotive. Vor allem Marken und die Menschen, die sie erleben.' },
       { feld: 'Was ich gut kann', kurz: 'Können', text: 'Organisieren, kommunizieren, führen, vernetzen und präsentieren. Laut Zeugnissen «sehr gut strukturiert» und auch in stressigen Situationen mit Überblick.' } /* [Q05][Q07] */,
       { feld: 'Was die Welt braucht', kurz: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, starke Partnerschaften, emotionale Kundenbeziehungen und gute Führung. Mein Experiment zeigt: Aufrichtige Marken wirken, nach innen wie nach aussen.' } /* [Q12] */,
-      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Brand Experience, Partnerships, Marketing, Business Development und Projektleitung. Erprobt an Events mit bis zu 100 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' } /* [Q05][Q13][Q14] */,
+      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Markenstrategie, Brand Experience, Marketing, Business Development und Projektleitung. Erprobt an Events mit bis zu 100 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' } /* [Q05][Q13][Q14] */,
     ],
-    sweetSpot: 'Brand Experience & Strategic Partnerships',
+    sweetSpot: 'Brand Strategy & Experience',
     staerke: '', // gestrichen (Jana 19.12.2026)
-    weg: ['Brand Experience', 'Strategic Partnerships', 'Leadership'], // [Q02]
+    weg: ['Brand Strategy', 'Brand Experience', 'Leadership'], // Jana 24.12.2026
     text: [
       'Ich studiere Business Psychology an der Hochschule Luzern, mit Major Markt- und Konsumentenpsychologie. Abschluss im Juli 2027, aktueller Schnitt 5.0.', // [Q03][Q16]
       'Was mich dabei interessiert, ist nicht die Theorie allein, sondern was sie mit Menschen und Marken macht: an einem Event mit 100 Gästen, am Empfang eines Autohauses oder in einer Kampagne für Swisstransplant.', // [Q05][Q18][Q13]

@@ -60,7 +60,7 @@ export default {
         { feld: 'Was mich begeistert', kurz: 'Begeisterung', text: 'Sport, Events, Musik, Lifestyle, Luxus und Automotive. Vor allem Marken und die Menschen, die sie erleben.' },
         { feld: 'Was ich gut kann', kurz: 'Können', text: 'Organisieren, kommunizieren, führen, vernetzen und präsentieren. Laut Zeugnissen «sehr gut strukturiert» und auch in stressigen Situationen mit Überblick.' },
         { feld: 'Was die Welt braucht', kurz: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, starke Partnerschaften, emotionale Kundenbeziehungen und gute Führung.' },
-        { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Brand Experience, Partnerships, Marketing, Business Development und Projektleitung. Erprobt an Events mit bis zu 100 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' },
+        { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Markenstrategie, Brand Experience, Marketing, Business Development und Projektleitung. Erprobt an Events mit bis zu 100 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' },
       ],
     },
   },
