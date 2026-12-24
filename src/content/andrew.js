@@ -17,8 +17,8 @@ const andrew = {
     label: 'More of me',
     rollen: ['Business Psychology, HSLU', 'Leutnant und Zugführer', 'City Leader bei Noii', 'Entwickler der App Rhythm'], // [Q03][Q05][Q09][Q19]
     nutzen:
-      'Ich verbinde Menschenverständnis mit Umsetzung: Business Psychology an der HSLU mit Schnitt 5.0, Events mit bis zu 400 Gästen und ein geführter Zug mit 40 Soldaten.', // [Q03][Q16][Q05][Q09]
-    verfuegbar: 'Ab Februar 2027 zu 100 % verfügbar', // [Q01][Q04]
+      'Ich verbinde Menschenverständnis mit Umsetzung: Business Psychology an der HSLU mit Schnitt 5.0, Events mit bis zu 100 Gästen und ein geführter Zug mit 40 Soldaten.', // [Q03][Q16][Q05][Q09]
+    verfuegbar: 'Ab 1. März 2027 zu 100 % verfügbar', // Jana 24.12.2026
     weiter: 'Dem roten Faden folgen',
     fuer: '', // im Firmenprofil automatisch «für <Firma>»
   },
@@ -33,14 +33,14 @@ const andrew = {
       { feld: 'Was mich begeistert', kurz: 'Begeisterung', text: 'Sport, Events, Musik, Lifestyle, Luxus und Automotive. Vor allem Marken und die Menschen, die sie erleben.' },
       { feld: 'Was ich gut kann', kurz: 'Können', text: 'Organisieren, kommunizieren, führen, vernetzen und präsentieren. Laut Zeugnissen «sehr gut strukturiert» und auch in stressigen Situationen mit Überblick.' } /* [Q05][Q07] */,
       { feld: 'Was die Welt braucht', kurz: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, starke Partnerschaften, emotionale Kundenbeziehungen und gute Führung. Mein Experiment zeigt: Aufrichtige Marken wirken, nach innen wie nach aussen.' } /* [Q12] */,
-      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Brand Experience, Partnerships, Marketing, Business Development und Projektleitung. Erprobt an Events mit 400 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' } /* [Q05][Q13][Q14] */,
+      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Brand Experience, Partnerships, Marketing, Business Development und Projektleitung. Erprobt an Events mit bis zu 100 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' } /* [Q05][Q13][Q14] */,
     ],
     sweetSpot: 'Brand Experience & Strategic Partnerships',
     staerke: '', // gestrichen (Jana 19.12.2026)
     weg: ['Brand Experience', 'Strategic Partnerships', 'Leadership'], // [Q02]
     text: [
       'Ich studiere Business Psychology an der Hochschule Luzern, mit Major Markt- und Konsumentenpsychologie. Abschluss im Juli 2027, aktueller Schnitt 5.0.', // [Q03][Q16]
-      'Was mich dabei interessiert, ist nicht die Theorie allein, sondern was sie mit Menschen und Marken macht: an einem Event mit 400 Gästen, am Empfang eines Autohauses oder in einer Kampagne für Swisstransplant.', // [Q05][Q18][Q13]
+      'Was mich dabei interessiert, ist nicht die Theorie allein, sondern was sie mit Menschen und Marken macht: an einem Event mit 100 Gästen, am Empfang eines Autohauses oder in einer Kampagne für Swisstransplant.', // [Q05][Q18][Q13]
     ],
     frage: 'Was macht aus einem Produkt oder einer Dienstleistung eine echte Marke?', // Jana 19.12.2026
   },
@@ -55,7 +55,7 @@ const andrew = {
         firma: 'Noii Land AG, Zürich',
         rolle: 'City Leader, Offline-Dating-Events',
         kontext: 'Noii bringt Menschen offline zusammen, an Events in Zürich und Umgebung. Ich war vor Ort verantwortlich, nebenberuflich neben Studium und Job.', // [Q05]
-        zahl: { wert: 400, label: 'Gäste an den grössten Events, die ich geleitet habe' }, // [Q02][Q03]
+        zahl: { wert: 100, label: 'Gäste an den grössten Events, die ich geleitet habe' }, // Korrektur Jana 21.12.2026
         punkte: [
           'Events operativ geleitet, vom Set-up bis zum Check-in',
           'Die Event Crew gebrieft und geführt',
@@ -359,7 +359,7 @@ const andrew = {
     kopf: { nav: 'Kontakt', titel: ['Lassen Sie uns', 'reden'] },
     fragenTitel: 'Was Sie sich vielleicht fragen',
     fragen: [
-      ['Ab wann und wie viel?', 'Nach den Prüfungen im Januar ab Februar 2027 zu 100 %. Im Februar gibt es eine Blockwoche, die Bachelorarbeit schreibe ich abends und am Wochenende.'], // [Q01][Q04]
+      ['Ab wann und wie viel?', 'Ab 1. März 2027 zu 100 %. Die Bachelorarbeit schreibe ich abends und am Wochenende.'], // Jana 24.12.2026
       ['Warum von der Uni an die HSLU?', 'Weil ich angewandt arbeiten will: mit echten Partnern wie Merbag oder Swisstransplant statt nur mit Theorie.'], // [Q01][Q13][Q14]
       ['Wie arbeitet Andrew im Team?', '33 Gruppenprojekte im Studium. Academic Work schreibt im Zeugnis von einer «eigenständigen, aufgeschlossenen und teamfähigen Arbeitsweise».'], // [Q01][Q18]
     ],
@@ -370,7 +370,7 @@ const andrew = {
       label: 'Das Ende vom roten Faden',
       satz: 'Hier endet mein Faden. Die nächste Station könnte Ihr Team sein.',
       hoehepunkte: [
-        ['400', 'Gäste an Events geleitet'], // [Q02][Q05]
+        ['100', 'Gäste an Events geleitet'], // Korrektur Jana 21.12.2026
         ['40', 'Soldaten als Zugführer geführt'], // [Q09]
         ['5.0', 'Notenschnitt an der HSLU'], // [Q16]
       ],
