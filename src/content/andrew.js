@@ -18,7 +18,7 @@ const andrew = {
     rollen: ['Business Psychology, HSLU', 'Leutnant und Zugführer', 'City Leader bei Noii', 'Entwickler der App Rhythm'], // [Q03][Q05][Q09][Q19]
     nutzen:
       'Ich verbinde Menschenverständnis mit Umsetzung: Business Psychology an der HSLU mit Schnitt 5.0, Events mit bis zu 100 Gästen und ein geführter Zug mit 40 Soldaten.', // [Q03][Q16][Q05][Q09]
-    verfuegbar: 'Ab 1. März 2027 zu 100 % verfügbar', // Jana 24.12.2026
+    verfuegbar: 'Ab Februar/März 2027 zu 100 % verfügbar', // Jana 24.12.2026
     weiter: 'Dem roten Faden folgen',
     fuer: '', // im Firmenprofil automatisch «für <Firma>»
   },
@@ -359,7 +359,7 @@ const andrew = {
     kopf: { nav: 'Kontakt', titel: ['Lassen Sie uns', 'reden'] },
     fragenTitel: 'Was Sie sich vielleicht fragen',
     fragen: [
-      ['Ab wann und wie viel?', 'Ab 1. März 2027 zu 100 %. Die Bachelorarbeit schreibe ich abends und am Wochenende.'], // Jana 24.12.2026
+      ['Ab wann und wie viel?', 'Ab Februar/März 2027 zu 100 %. Im Februar gibt es eine Blockwoche, die Bachelorarbeit schreibe ich abends und am Wochenende.'], // Jana 24.12.2026
       ['Warum von der Uni an die HSLU?', 'Weil ich angewandt arbeiten will: mit echten Partnern wie Merbag oder Swisstransplant statt nur mit Theorie.'], // [Q01][Q13][Q14]
       ['Wie arbeitet Andrew im Team?', '33 Gruppenprojekte im Studium. Academic Work schreibt im Zeugnis von einer «eigenständigen, aufgeschlossenen und teamfähigen Arbeitsweise».'], // [Q01][Q18]
     ],
