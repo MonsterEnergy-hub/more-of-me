@@ -2,12 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { knaeuelZeichnen } from './wolle.js';
 import { klemmen, mischen, weich } from './karte.js';
 
-const DAUER = 3150; // danach blendet nur noch der Grund aus
+const GEROLLT = 2350; // das Knäuel liegt am Ziel
+const GEFUELLT = 3000; // der ganze Bildschirm ist rot
+const DAUER = 3150; // danach blendet das Rot aus
 const AUSBLENDEN = 520;
 const FADEN = 6; // so dick wie der Strang unter dem Knäuel auf dem Startbildschirm
 
 // Ladebildschirm der Karten-Ansicht: Ein loser Faden legt sich über den Bildschirm, ein Knäuel rollt ihm nach,
-// wickelt ihn auf und wächst dabei. Es bleibt genau dort liegen, wo das Knäuel des Startbildschirms ist.
+// wickelt ihn auf und wächst dabei. Dort, wo das Knäuel des Startbildschirms liegt, füllt es kurz den ganzen
+// Bildschirm rot, und aus dem Rot erscheint weich die Seite.
 export default function WollIntro({ onComplete }) {
   const leinwand = useRef(null);
   const fertig = useRef(onComplete);
@@ -70,8 +73,8 @@ export default function WollIntro({ onComplete }) {
     const bild = () => {
       const { punkte, laenge, bisZiel, x: zx, y: zy, r: gross } = weg;
       ctx.clearRect(0, 0, w, h);
-      const gelegt = laenge * (1 - (1 - klemmen(zeit / 1000)) ** 2); // so weit liegt der Faden schon
-      const t = klemmen((zeit - 450) / (DAUER - 550));
+      const gelegt = laenge * (1 - (1 - klemmen(zeit / 850)) ** 2); // so weit liegt der Faden schon
+      const t = klemmen((zeit - 350) / (GEROLLT - 350));
       const gerollt = bisZiel * mischen(weich(t), 1 - (1 - t) ** 2, 0.35); // so weit ist das Knäuel
       const r = gross * mischen(0.42, 1, Math.sqrt(gerollt / bisZiel));
 
@@ -98,7 +101,19 @@ export default function WollIntro({ onComplete }) {
       ctx.lineJoin = 'round';
       if (gelegt > gerollt) ctx.stroke();
       // Rollt nach rechts und leicht auf uns zu; am Ziel steht es genau wie auf dem Startbildschirm (Winkel 0)
-      knaeuelZeichnen(ctx, x, y, r, [0.25, 0.72, 0.65], (gerollt - bisZiel) / (gross * 1.35));
+      // Zuletzt wächst es über den ganzen Bildschirm, die Stränge gehen dabei in reines Rot über
+      const voll = klemmen((zeit - GEROLLT + 50) / (GEFUELLT - GEROLLT + 50));
+      const radius = r * ((Math.hypot(w, h) * 1.1) / gross) ** weich(voll);
+      knaeuelZeichnen(ctx, x, y, radius, [0.25, 0.72, 0.65], (gerollt - bisZiel) / (gross * 1.35));
+      const rot = weich((voll - 0.45) / 0.55);
+      if (rot > 0) {
+        ctx.globalAlpha = rot;
+        ctx.fillStyle = '#7a2e2a';
+        ctx.beginPath();
+        ctx.arc(x, y, radius * 1.04, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
     };
 
     const schritt = jetzt => {
