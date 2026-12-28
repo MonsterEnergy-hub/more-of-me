@@ -131,10 +131,11 @@
 }
 .ort {
   position: absolute;
-  width: min(21%, 22rem);
+  width: min(19.5%, 22rem);
   translate: -50% -50%;
 }
 .ort > button {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -159,10 +160,35 @@
   opacity: 1;
   scale: 1;
 }
-.ort--da > button:hover {
-  scale: 1.04;
+/* Wie auf der grossen Seite, wenn der Faden ankommt: Die Kachel leuchtet auf und schüttelt sich,
+   dazu zittert der Faden mit */
+.ort--da > button:focus-visible {
   border-color: var(--akzent);
-  box-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.4);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--akzent) 32%, transparent), inset 0 0 14px color-mix(in srgb, var(--akzent) 8%, transparent);
+}
+@media (hover: hover) {
+  .ort--da > button:hover {
+    scale: 1.04;
+    border-color: var(--akzent);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--akzent) 32%, transparent), inset 0 0 14px color-mix(in srgb, var(--akzent) 8%, transparent);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ort--da > button:hover,
+  .ort--da > button:hover .ort__titel {
+    animation: faden-wackeln 0.6s ease;
+  }
+  .welt:has(.ort--da > button:hover) .welt__faden path {
+    animation: faden-zittern 0.9s ease-out;
+  }
+}
+@keyframes faden-zittern {
+  0%, 100% { transform: none; }
+  15% { transform: translate(-2px, 5px); }
+  32% { transform: translate(2px, -4px); }
+  50% { transform: translate(-1px, 3px); }
+  68% { transform: translate(1px, -2px); }
+  84% { transform: translate(0, 1px); }
 }
 .ort__titel {
   font-family: var(--font-titel);
@@ -194,10 +220,10 @@
 }
 @media (max-width: 759px) and (orientation: portrait) {
   .ort {
-    width: 45%;
+    width: 42.5%;
   }
   .ort > button {
-    height: 18.5svh;
+    height: 18svh;
     gap: 0.2rem;
   }
   .ort__titel {

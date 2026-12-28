@@ -65,16 +65,16 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
 
   // Kamera, bei der das kleine Fenster der Kachel den Bildschirm füllt
   const zielKamera = id => {
-    const { w, h, kamera } = z.current;
-    const ort = document.getElementById(`ort-${id}`);
-    const fenster = ort.querySelector('.ort__fenster');
-    const el = fenster?.offsetHeight ? fenster : ort;
-    const r = el.getBoundingClientRect();
-    const o = welt.current.getBoundingClientRect();
-    const [b, hoehe] = [r.width / kamera.s, r.height / kamera.s];
+    const { w, h, geo } = z.current;
+    const [mx, my] = geo.punkte[bausteine.indexOf(id)];
+    const kachel = document.getElementById(`ort-${id}`);
+    const f = kachel.querySelector('.ort__fenster');
+    const gross = f?.offsetHeight > 0;
+    const [b, hoehe] = gross ? [f.offsetWidth, f.offsetHeight] : [kachel.offsetWidth, kachel.offsetHeight];
+    // offset-Werte statt getBoundingClientRect: unabhängig vom Zoom und vom Schütteln
     return {
-      x: (r.left - o.left) / kamera.s + b / 2,
-      y: (r.top - o.top) / kamera.s + hoehe / 2,
+      x: gross ? mx - kachel.offsetWidth / 2 + f.offsetLeft + b / 2 : mx,
+      y: gross ? my - kachel.offsetHeight / 2 + f.offsetTop + hoehe / 2 : my,
       s: Math.min(7, Math.max(w / b, h / hoehe)),
     };
   };
