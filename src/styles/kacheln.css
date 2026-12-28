@@ -301,9 +301,24 @@
 .motiv--worte span:nth-child(even) {
   color: var(--text);
 }
-.motiv--bild {
+.motiv--projekte {
+  display: grid;
+  grid-template: 1fr 1fr / 1.45fr 1fr;
+  gap: 3px;
   padding: 0;
+}
+.motiv--projekte img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 3px;
   object-fit: contain;
+}
+.motiv--projekte img[style*='cover'] {
+  padding: 0;
+}
+.motiv--projekte img:first-child {
+  grid-row: 1 / 3;
 }
 .motiv--fotos {
   gap: 3px;

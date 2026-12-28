@@ -51,7 +51,12 @@ const andrew = {
     // Was gross in der Kachel steht. Kompass und Stimmen holen Text direkt aus ihrem Bereich.
     motive: {
       erfahrung: [['100', 'Gäste an Events'], ['40', 'Soldaten geführt']], // Korrektur Jana 21.12.2026, [Q09]
-      projekte: { bild: 'media/projekte/lifesaver-claim.webp', grund: '#14172b' }, // [Q13]
+      // Ausschnitte der Projektbilder: das erste gross, die anderen daneben. Reihenfolge von Jana, 28.12.2026
+      projekte: [
+        { bild: 'media/kacheln/fogs.webp', grund: '#14172b' }, // [Q13]
+        { bild: 'media/kacheln/rhythm.webp', fuellen: true }, // [Q19]
+        { bild: 'media/kacheln/experiment.webp', grund: '#fff' }, // [Q12]
+      ],
       stimmen: 1, // Nummer in stimmen.liste, ab 0
       ausbildung: ['5.0', 'Schnitt an der HSLU'], // [Q16]
       skills: ['SPSS', 'Qualtrics', 'Excel', 'Miro', 'SAP', 'Swift'], // [Q03][Q19]

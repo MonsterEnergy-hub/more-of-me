@@ -22,7 +22,11 @@ const MOTIVE = {
   erfahrung: ({ motiv }) => (
     <span className="motiv motiv--zahlen">{motiv.map(([wert, text]) => <Zahl key={text} wert={wert} text={text} />)}</span>
   ),
-  projekte: ({ motiv }) => <img className="motiv motiv--bild" src={motiv.bild} style={{ background: motiv.grund }} alt="" />,
+  projekte: ({ motiv }) => (
+    <span className="motiv motiv--projekte">
+      {motiv.map(m => <img key={m.bild} src={m.bild} style={{ background: m.grund, objectFit: m.fuellen && 'cover' }} alt="" />)}
+    </span>
+  ),
   stimmen: ({ b, motiv }) => {
     const z = b.liste[motiv];
     return (
