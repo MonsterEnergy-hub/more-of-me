@@ -3,7 +3,7 @@ import RoterFaden from '../sections/RoterFaden.jsx';
 
 // Die geöffnete Seite: alle Bereiche gross untereinander, gestartet beim angeklickten.
 // Man kann einfach weiterscrollen; «Übersicht» zoomt aus dem Bereich heraus, in dem man gerade liest.
-export default function Lesen({ inhalt, bausteine, orte, start, sprung, onBereich, onZurueck, children }) {
+export default function Lesen({ inhalt, bausteine, orte, start, sprung, onBereich, onZurueck, onStart, children }) {
   const [aktiv, setAktiv] = useState(start);
   const leiste = useRef(null);
 
@@ -43,6 +43,43 @@ export default function Lesen({ inhalt, bausteine, orte, start, sprung, onBereic
 
   useEffect(() => onBereich(aktiv), [aktiv, onBereich]);
 
+  // Ganz oben weiter nach oben scrollen führt zurück auf die Karte und von dort zum Start.
+  // Nur eine neue Bewegung zählt: der Schwung vom Hochscrollen soll nicht aus Versehen hinausführen.
+  useEffect(() => {
+    let letztes = 0; // Zeit des letzten Rad-Ereignisses
+    let frisch = false;
+    let weg = 0;
+    let finger = null;
+    const frei = () => scrollY <= 1 && !document.querySelector('dialog[open]');
+    const onRad = e => {
+      if (e.timeStamp - letztes > 180) { frisch = frei(); weg = 0; }
+      letztes = e.timeStamp;
+      if (e.ctrlKey || e.deltaY >= 0 || !frei()) { frisch = false; return; }
+      weg -= e.deltaY * (e.deltaMode === 1 ? 30 : 1);
+      if (frisch && weg > 40) onZurueck();
+    };
+    const onFinger = e => { finger = e.touches.length === 1 && frei() ? e.touches[0] : null; };
+    const onZug = e => {
+      if (!finger || !frei()) return;
+      const t = e.touches[0];
+      const tief = t.clientY - finger.clientY;
+      if (tief > 70 && tief > 2 * Math.abs(t.clientX - finger.clientX)) { finger = null; onZurueck(); }
+    };
+    const onTaste = e => {
+      if ((e.key === 'ArrowUp' || e.key === 'PageUp') && !e.repeat && frei()) { e.preventDefault(); onZurueck(); }
+    };
+    addEventListener('wheel', onRad, { passive: true });
+    addEventListener('touchstart', onFinger, { passive: true });
+    addEventListener('touchmove', onZug, { passive: true });
+    addEventListener('keydown', onTaste);
+    return () => {
+      removeEventListener('wheel', onRad);
+      removeEventListener('touchstart', onFinger);
+      removeEventListener('touchmove', onZug);
+      removeEventListener('keydown', onTaste);
+    };
+  }, [onZurueck]);
+
   // Die Endstation gehört zum letzten Bereich und hat keinen eigenen Eintrag in der Leiste
   const bereich = bausteine.includes(aktiv) ? aktiv : bausteine.at(-1);
 
@@ -70,6 +107,9 @@ export default function Lesen({ inhalt, bausteine, orte, start, sprung, onBereic
       <main>
         <RoterFaden />
         <span className="lesen__anfang" data-faden aria-hidden="true" />
+        <button type="button" className="lesen__hoch" onClick={onStart}>
+          <span aria-hidden="true">↑</span> Zum Start
+        </button>
         {children}
       </main>
       <footer className="fussband">
