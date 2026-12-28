@@ -25,28 +25,31 @@ const andrew = {
 
   // Übersichtskarte (profil.ansicht = 'karte'): Beschreibung pro Baustein, `kurz` für das Handy
   kacheln: {
-    titel: 'Wohin zuerst?',
+    // Ton: vom Interesse der Leserin oder des Lesers aus (Carnegie), mit einem Aufhänger fürs Gespräch statt
+    // einer blossen Rubrik (Lowndes). Jeder Text löst ein, was der Bereich wirklich zeigt.
+    titel: 'Was interessiert Sie?',
     einladung: 'Kachel antippen und hineinzoomen',
+    einladungKurz: 'Kachel antippen',
     texte: {
-      profil: 'Was mich antreibt, was ich gut kann und wohin ich will.',
-      erfahrung: 'Sieben Stationen, von Dating-Events bis Armee.', // [Q05][Q09]
-      projekte: 'Fünf Arbeiten, von der Bachelorarbeit bis zur eigenen App.', // [Q14][Q19]
-      stimmen: 'Was in meinen Arbeitszeugnissen steht.',
-      ausbildung: 'Business Psychology an der HSLU, Abschluss im Juli 2027.', // [Q03]
-      skills: 'Womit ich arbeite, von SPSS bis Swift, und drei Sprachen.', // [Q03][Q19]
-      mehr: 'Kochen, Berge, Motorrad: Fotos und Videos.', // [Q01]
-      kontakt: 'Ab wann ich verfügbar bin und Antworten auf typische Fragen.',
+      profil: 'Verstehen, was Menschen bewegt. Und etwas daraus machen.', // [Q41]
+      erfahrung: 'Dating-Event, Autohaus, Armee: was ich dort über Menschen gelernt habe.', // [Q05][Q09][Q18]
+      projekte: 'Fünf Fragen zu Menschen und Marken. Und was daraus entstanden ist.', // [Q12]–[Q15][Q19]
+      stimmen: 'Fragen Sie nicht mich. Fragen Sie die, die mit mir gearbeitet haben.',
+      ausbildung: 'Psychologie für die Wirtschaft. Abschluss im Juli 2027.', // [Q03]
+      skills: 'Womit aus Daten Antworten werden, in drei Sprachen.', // [Q03][Q19]
+      mehr: 'Kochen, Berge, Motorrad: worüber wir beim Kaffee reden könnten.', // [Q01]
+      kontakt: 'Was Sie sich vielleicht fragen, schon beantwortet.',
     },
     // Handy und niedrige Bildschirme: eine Zeile, damit das Motiv gross bleibt
     kurz: {
       profil: 'Was mich antreibt',
       erfahrung: 'Von Events bis Armee', // [Q05][Q09]
-      projekte: 'Fünf Arbeiten',
-      stimmen: 'Aus den Zeugnissen',
+      projekte: 'Fünf Fragen, fünf Ideen',
+      stimmen: 'Andere über mich',
       ausbildung: 'Business Psychology', // [Q03]
-      skills: 'Von SPSS bis Swift', // [Q03][Q19]
-      mehr: 'Kochen und Motorrad', // [Q01]
-      kontakt: 'Fragen und Antworten',
+      skills: 'Aus Daten Antworten',
+      mehr: 'Stoff für den Kaffee',
+      kontakt: 'Ihre Fragen an mich',
     },
     // Was gross in der Kachel steht. Kompass und Stimmen holen Text direkt aus ihrem Bereich.
     motive: {

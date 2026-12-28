@@ -47,10 +47,12 @@ export default {
   overrides: {
     kontakt: {
       schluss: {
+        titel: 'Me in 3 words',
         hoehepunkte: [
-          ['Analytisch', ''],
-          ['Ambitioniert', ''],
-          ['Offen', ''],
+          // passend zum Ikigai [Q41]: Psychologie, Menschen und Marken, Erlebnisse
+          ['Verstehen', ''],
+          ['Verbinden', ''],
+          ['Bewegen', ''],
         ],
       },
     },

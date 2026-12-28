@@ -253,7 +253,7 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
               <div ref={spitze} className="welt__spitze" aria-hidden="true"><Knaeuel /></div>
               <div className="welt__kopf">
                 <h2>{k.titel}</h2>
-                <p>{k.einladung}</p>
+                <p>{hoch ? k.einladungKurz : k.einladung}</p>
               </div>
               <ol className="welt__orte">
                 {orte.map((id, n) => {
@@ -263,13 +263,16 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
                     return (
                       <li key={id} className="ort ort--ende" style={lage}>
                         <button type="button" id="ort-ende" onClick={() => oeffnen(id)}>
-                          <span className="ort__schluss">
-                            <span className="ort__marke">{schluss.label}</span>
-                            <span className="ort__titel">{schluss.satz}</span>
-                          </span>
-                          {schluss.hoehepunkte?.map(([zahl, text]) => (
-                            <span key={text} className="ort__zahl"><strong>{zahl}</strong> {text}</span>
-                          ))}
+                          <span className="ort__marke">{schluss.label}</span>
+                          <span className="ort__titel">{schluss.satz}</span>
+                          {schluss.hoehepunkte && (
+                            <span className="ort__worte">
+                              {schluss.titel && <span>{schluss.titel}</span>}
+                              {schluss.hoehepunkte.map(([wort, text]) => (
+                                <span key={wort}><strong>{wort}</strong> {text}</span>
+                              ))}
+                            </span>
+                          )}
                         </button>
                       </li>
                     );

@@ -26,6 +26,7 @@ export default function Kontakt({ nummer, inhalt, betont }) {
         <Einblenden>
           {k.schluss && <p className="label schluss__label">{k.schluss.label}</p>}
           {k.schluss && <p className="schluss__satz">{k.schluss.satz}</p>}
+          {k.schluss?.titel && <p className="label schluss__label">{k.schluss.titel}</p>}
           {k.schluss?.hoehepunkte && (
             <ul className="schluss__peaks">
               {k.schluss.hoehepunkte.map(([z, t], i) => (

@@ -265,7 +265,8 @@
 }
 .motiv--ikigai svg {
   flex: 0 0 auto;
-  height: 92%;
+  height: min(92cqh, 42cqw);
+  width: min(92cqh, 42cqw);
 }
 .motiv--ikigai circle {
   fill: color-mix(in srgb, var(--akzent) 13%, transparent);
@@ -346,42 +347,31 @@
 }
 /* Endstation: flache Kachel unten, links davor liegt das Knäuel */
 .ort--ende > button {
-  flex-direction: row;
-  align-items: center;
-  gap: clamp(1rem, 2.6vw, 2.6rem);
-  padding-block: 0.4rem;
-}
-.ort__schluss {
-  flex: 1;
-  display: grid;
-  gap: 0.25rem;
+  justify-content: center;
+  gap: 0.15rem;
+  padding-block: 0.3rem;
 }
 .ort__marke {
   font-size: 0.8rem;
   color: var(--akzent);
 }
 .ort--ende .ort__titel {
-  font-size: clamp(1.15rem, 1.9vw, 2rem);
+  font-size: clamp(1.15rem, min(1.9vw, 3.6svh), 2rem);
 }
-.ort__zahl {
-  flex: 0 0 auto;
-  max-width: 11rem;
-  font-size: 0.78rem;
-  line-height: 1.25;
+.ort__worte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 clamp(0.7rem, 1.6vw, 1.6rem);
+  font-size: 0.8rem;
   color: var(--text-leise);
 }
-.ort__zahl strong {
-  display: block;
+.ort__worte strong {
   font-family: var(--font-titel);
   font-weight: var(--titel-gewicht);
-  font-size: clamp(1.3rem, 2vw, 2rem);
-  line-height: 1;
+  font-size: clamp(1.15rem, min(1.9vw, 3.6svh), 2rem);
+  line-height: 1.15;
   color: var(--akzent);
-}
-@media (max-width: 1000px) {
-  .ort__zahl {
-    display: none;
-  }
 }
 @media (max-width: 759px) and (orientation: portrait) {
   .ort > button {
@@ -394,11 +384,15 @@
     font-size: 0.78rem;
     line-height: 1.3;
   }
-  .ort__schluss {
-    gap: 0.1rem;
-  }
+  /* Der Satz sagt es schon, der Platz gehört den drei Wörtern */
   .ort__marke {
+    display: none;
+  }
+  .ort__worte {
     font-size: 0.72rem;
+  }
+  .ort__worte strong {
+    font-size: 1.05rem;
   }
   .ort--ende .ort__titel {
     font-size: 1.05rem;
