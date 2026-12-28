@@ -12,6 +12,7 @@ import Kontakt from './sections/Kontakt.jsx';
 import Navigation from './sections/Navigation.jsx';
 import RoterFaden from './sections/RoterFaden.jsx';
 import YarnIntro from './sections/YarnIntro.jsx';
+import KachelAnsicht from './kacheln/KachelAnsicht.jsx';
 
 const BAUSTEINE = { profil: Profil, erfahrung: Erfahrung, projekte: Projekte, ausbildung: Ausbildung, stimmen: Stimmen, skills: Skills, mehr: Mehr, kontakt: Kontakt };
 const GROESSEN = ['s', 'm', 'l', 'xl'];
@@ -43,6 +44,14 @@ function BausteinAnsicht({ id, nummer }) {
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
   const liste = (profil.bausteine || []).filter(id => BAUSTEINE[id]);
+  if (profil.ansicht === 'kacheln') {
+    return (
+      <>
+        {!introDone && <YarnIntro onComplete={() => setIntroDone(true)} />}
+        <KachelAnsicht inhalt={inhalt} profil={profil} bausteine={liste} />
+      </>
+    );
+  }
   return (
     <>
       {!introDone && <YarnIntro onComplete={() => setIntroDone(true)} />}

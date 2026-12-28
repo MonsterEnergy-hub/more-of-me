@@ -23,6 +23,21 @@ const andrew = {
     fuer: '', // im Firmenprofil automatisch «für <Firma>»
   },
 
+  // Startseite in der Kachel-Ansicht (profil.ansicht = 'kacheln'): ein kurzer Satz pro Baustein
+  kacheln: {
+    einladung: 'Kachel antippen für mehr',
+    texte: {
+      profil: 'Was mich antreibt, was ich gut kann und wohin ich will.',
+      erfahrung: 'Sieben Stationen, von Dating-Events bis Armee.', // [Q05][Q09]
+      projekte: 'Fünf Arbeiten, von der Bachelorarbeit bis zur eigenen App.', // [Q14][Q19]
+      stimmen: 'Was in meinen Arbeitszeugnissen steht.',
+      ausbildung: 'Business Psychology an der HSLU, Abschluss im Juli 2027.', // [Q03]
+      skills: 'Womit ich arbeite, von SPSS bis Swift, und drei Sprachen.', // [Q03][Q19]
+      mehr: 'Kochen, Berge, Motorrad: Fotos und Videos.', // [Q01]
+      kontakt: 'Ab wann ich verfügbar bin und Antworten auf typische Fragen.',
+    },
+  },
+
   profil: {
     kopf: { nav: 'Kompass', titel: ['Was mich', 'antreibt'] },
     kernsatz: 'Modelle und Zahlen zeigen, was passiert. Die Psychologie erklärt, warum.', // [Q01][Q03]

@@ -20,6 +20,9 @@ export default {
     akzentText: '#ffffff', // Schrift auf der Akzentfarbe (Fussband, Button)
   },
 
+  // Aufbau der Seite: 'kacheln' (Übersicht mit aufklappbaren Kacheln) oder 'scroll' (eine lange Seite mit rotem Faden)
+  ansicht: 'kacheln',
+
   // Reihenfolge der Bausteine nach dem Hero. Weglassen = ausblenden.
   // Mögliche Bausteine: profil, erfahrung, projekte, ausbildung, stimmen, skills, mehr, kontakt
   bausteine: ['profil', 'erfahrung', 'projekte', 'stimmen', 'ausbildung', 'skills', 'mehr', 'kontakt'],
