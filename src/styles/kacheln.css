@@ -610,8 +610,10 @@
   will-change: transform, opacity;
   pointer-events: none;
 }
+/* opacity statt nur visibility: Einblend-Animationen setzen ihre Teile auf sichtbar und schienen sonst durch */
 .blatt--bereit {
   visibility: hidden;
+  opacity: 0;
 }
 .blatt--flug .lesen {
   height: 100%;

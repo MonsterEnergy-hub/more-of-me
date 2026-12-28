@@ -102,7 +102,7 @@ export default function Lesen({ inhalt, bausteine, orte, start, sprung, bereit, 
   const bereich = bausteine.includes(aktiv) ? aktiv : bausteine.at(-1);
 
   return (
-    <div ref={blatt} className={`blatt ${flug ? 'blatt--flug' : ''} ${bereit ? 'blatt--bereit' : ''}`}>
+    <div ref={blatt} inert={bereit} className={`blatt ${flug ? 'blatt--flug' : ''} ${bereit ? 'blatt--bereit' : ''}`}>
       <div ref={seite} className="lesen">
         <nav ref={leiste} className="lesen__leiste" aria-label="Bereiche">
           <button type="button" className="lesen__zurueck" onClick={onZurueck}>
