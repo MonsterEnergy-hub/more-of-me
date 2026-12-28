@@ -293,17 +293,17 @@ const andrew = {
         art: 'Eigenes Projekt · seit Nov 2026',
         titel: 'Rhythm',
         untertitel: '«Deine Ziele und deine Menschen, in deinem Rhythmus.»',
-        text: 'Eine iPhone-App für Freundschaften, private Ziele und Termine, die ich mit Claude programmiere.', // [Q19][Q03]
+        text: 'Mein privates Projekt zu zwei Fragen: Wie nehmen Menschen etwas wahr, und wie entscheiden sie? Daraus entsteht eine iPhone-App für Freundschaften, Ziele und Termine, die ich mit KI (Claude) programmiere.', // [Q19][Q03]
         fall: [
-          ['Ziel', 'Eine App, die hilft, Freundschaften und private Ziele zu pflegen, ohne Druck und ohne schlechtes Gewissen.'],
-          ['Vorgehen', 'Jede Funktion ist psychologisch begründet und in Swift umgesetzt, ohne Server und ohne Konto. Pro Person gibt es einen eigenen Kontakt-Rhythmus, die Farbe geht von Grün bis Orange, nie Rot. Ziele laufen über WOOP und einen Plan in drei Schritten. Die App schreibt nie Nachrichten für dich: «Die Worte bleiben deine.»'],
+          ['Ziel', 'Wissen über Wahrnehmung und Entscheidungen in etwas Brauchbares übersetzen: eine App, die hilft, Freundschaften und private Ziele zu pflegen, ohne Druck und ohne schlechtes Gewissen.'],
+          ['Vorgehen', 'Jede Funktion ist psychologisch begründet. Wahrnehmung: Die Farbe geht von Grün bis Orange, nie Rot. Entscheidung: Die App schlägt höchstens zwei Treffen pro Woche in freien Zeiten vor, entscheiden und schreiben tut man selbst («Die Worte bleiben deine»). Ziele laufen über WOOP und einen Plan in drei Schritten. Umgesetzt mit KI in Swift, ohne Server und ohne Konto.'],
           ['Ergebnis', 'Die App ist in Phase 2 mit Tagesplan und Vorschlagszeiten im Kalender und wurde mit 3 Testpersonen geprüft.'],
           ['Praxisnutzen', 'Rhythm zeigt, wie Verhaltensdesign ohne Druck funktioniert: höchstens 5 Erinnerungen pro Tag, und wenn sie oft weggewischt werden, wird die App leiser und sagt das offen. Die Daten bleiben auf dem iPhone.'],
         ], // [Q19][Q03]
         details: [],
-        hard: ['Swift und SwiftUI', 'Verhaltensdesign', 'Arbeiten mit KI'],
+        hard: ['Arbeiten mit KI', 'Swift und SwiftUI', 'Verhaltensdesign'],
         soft: ['Neugier', 'Durchhaltewille', 'Nutzerfokus'],
-        denkweise: 'Neue Tools lerne ich, indem ich damit etwas baue, das Menschen ohne Druck motivieren soll.', // [Q04]
+        denkweise: 'Wahrnehmung und Entscheidungen beschäftigen mich auch privat. Mit KI baue ich daraus selbst eine App.', // Jana 28.12.2026
       },
       {
         id: 'medienwetter',
