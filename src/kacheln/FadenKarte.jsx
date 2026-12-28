@@ -89,7 +89,7 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
     const [b, hoehe] = klein ? [f.offsetWidth, f.offsetHeight] : [kachel.offsetWidth, kachel.offsetHeight];
     const x = klein ? mx - kachel.offsetWidth / 2 + f.offsetLeft + f.clientLeft + b / 2 : mx;
     const y = klein ? my - kachel.offsetHeight / 2 + f.offsetTop + f.clientTop + hoehe / 2 : my;
-    return { x, y, s: Math.max(w / b, h / hoehe) };
+    return { x, y, s: Math.max(w / b, h / hoehe), motiv: f?.firstElementChild };
   };
 
   // Stand der Zoomfahrt, 0 = ganze Karte, 1 = grosse Seite. Karte und Blatt bewegen sich als ein Bild:
@@ -104,10 +104,9 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
     const p = g / ziel.s;
     const b = blatt.current.style;
     b.transform = `translate(${ziel.x * g + tx - (w / 2) * p}px, ${ziel.y * g + ty - (h / 2) * p}px) scale(${p})`;
-    b.borderRadius = `${(8 / p) * (1 - u)}px`;
     // Ganz klein gehen Blatt und Motiv der Kachel ineinander über
     b.opacity = weich(u / 0.3);
-    welt.current.style.setProperty('--motiv', 1 - weich(u / 0.3));
+    if (ziel.motiv) ziel.motiv.style.opacity = 1 - weich(u / 0.3);
   };
 
   // Geometrie bei jeder Grössenänderung neu
@@ -193,6 +192,7 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
   // Aus dem Blatt wird die normale Seite, an derselben Stelle
   const landen = () => {
     const s = z.current;
+    s.ziel.motiv?.style.removeProperty('opacity');
     const y = seite.current.scrollTop;
     s.fahrt?.beenden();
     s.ziel = null;
@@ -206,8 +206,10 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
   const aufKarte = () => {
     const s = z.current;
     s.fahrt?.beenden();
+    s.ziel?.motiv?.style.removeProperty('opacity');
     s.ziel = null;
-    flushSync(() => { setOffen(null); setFlug(false); });
+    flushSync(() => { setOffen(null); setFlug(false); setSprung({ id: null }); });
+    blatt.current.removeAttribute('style');
     scrollTo({ top: karteOben(), behavior: 'instant' });
     s.ist = 1;
     scrollstand(1);
@@ -272,7 +274,7 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
       setOffen(ziel);
       return;
     }
-    // Die grosse Seite entsteht schon jetzt, unsichtbar über der Karte, damit der Zoom nachher nicht stockt
+    // Die grosse Seite stellt sich schon jetzt auf den Bereich ein, unsichtbar über der Karte
     flushSync(() => { setSprung({ id: ziel }); setOffen(ziel); setFlug(true); });
     blatt.current.style.opacity = 0;
     blattFertig();
@@ -393,11 +395,10 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
           <span id="karte" className="strecke__ziel" />
         </section>
       </main>
-      {offen && (
-        <Lesen inhalt={inhalt} bausteine={bausteine} orte={orte} start={offen} sprung={sprung} flug={flug} blatt={blatt} seite={seite} onBereich={onBereich} onZurueck={zurueck} onStart={zumStart}>
-          {children}
-        </Lesen>
-      )}
+      {/* Liegt von Anfang an unsichtbar bereit: Beim Klick muss die Seite nicht erst entstehen, der Faden läuft sofort los */}
+      <Lesen inhalt={inhalt} bausteine={bausteine} orte={orte} start={offen} sprung={sprung} bereit={!offen} flug={flug || !offen} blatt={blatt} seite={seite} onBereich={onBereich} onZurueck={zurueck} onStart={zumStart}>
+        {children}
+      </Lesen>
     </>
   );
 }
