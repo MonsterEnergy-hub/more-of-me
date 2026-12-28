@@ -296,6 +296,30 @@
 .motiv__zahl:first-child:not(:last-child) strong {
   font-size: min(24cqw, 60cqh);
 }
+.motiv--ikigaiwege {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-content: space-evenly;
+  gap: 0 6cqw;
+}
+.motiv--ikigaiwege > span {
+  display: contents;
+}
+.motiv--ikigaiwege > span > * {
+  align-self: baseline;
+  white-space: nowrap;
+}
+.motiv--ikigaiwege strong {
+  font-family: var(--font-titel);
+  font-weight: var(--titel-gewicht);
+  font-size: min(11cqw, 25cqh);
+  line-height: 1.1;
+  color: var(--akzent);
+}
+.motiv--ikigaiwege {
+  font-size: clamp(0.66rem, min(6cqw, 14cqh), 1.15rem);
+}
 .motiv--zitat {
   flex-direction: column;
   gap: 0.4em;
@@ -429,6 +453,47 @@
   .ort__text {
     display: none;
   }
+}
+
+/* ---- Erfahrung: Brücke zum Ikigai ---- */
+.ikigaiwege {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.ikigaiwege dl {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin: 1rem 0 0;
+}
+@media (min-width: 760px) {
+  .ikigaiwege dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ikigaiwege dl > div {
+  border-top: 2px solid var(--akzent);
+  padding-top: 0.75rem;
+}
+.ikigaiwege dt {
+  font-family: var(--font-titel);
+  font-weight: var(--titel-gewicht);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--akzent);
+}
+.ikigaiwege dd {
+  margin: 0.4rem 0 0;
+  line-height: 1.5;
+}
+.ikigaiwege dd strong {
+  display: block;
+  font-weight: 600;
+}
+.station__wort {
+  margin: 0;
+  font-family: var(--font-titel);
+  font-style: var(--kursiv);
+  font-size: 1.15rem;
+  color: var(--akzent);
 }
 
 /* ---- Aufklappbare Details in der grossen Seite ---- */

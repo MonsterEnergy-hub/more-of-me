@@ -32,7 +32,7 @@ const andrew = {
     einladungKurz: 'Kachel antippen',
     texte: {
       profil: 'Verstehen, was Menschen bewegt. Und etwas daraus machen.', // [Q41]
-      erfahrung: 'Dating-Event, Autohaus, Armee: was ich dort über Menschen gelernt habe.', // [Q05][Q09][Q18]
+      erfahrung: 'Im Konzern wie vor 100 Gästen: Operations, Kundschaft und Führung.', // [Q05][Q09][Q11][Q18]
       projekte: 'Fünf Fragen zu Menschen und Marken. Und was daraus entstanden ist.', // [Q12]–[Q15][Q19]
       stimmen: 'Fragen Sie nicht mich. Fragen Sie die, die mit mir gearbeitet haben.',
       ausbildung: 'Psychologie für die Wirtschaft. Abschluss im Juli 2027.', // [Q03]
@@ -43,7 +43,7 @@ const andrew = {
     // Handy und niedrige Bildschirme: eine Zeile, damit das Motiv gross bleibt
     kurz: {
       profil: 'Was mich antreibt',
-      erfahrung: 'Von Events bis Armee', // [Q05][Q09]
+      erfahrung: 'Konzern, Events, Armee', // [Q05][Q09][Q11]
       projekte: 'Fünf Fragen, fünf Ideen',
       stimmen: 'Andere über mich',
       ausbildung: 'Business Psychology', // [Q03]
@@ -51,9 +51,8 @@ const andrew = {
       mehr: 'Stoff für den Kaffee',
       kontakt: 'Ihre Fragen an mich',
     },
-    // Was gross in der Kachel steht. Kompass und Stimmen holen Text direkt aus ihrem Bereich.
+    // Was gross in der Kachel steht. Kompass, Erfahrung und Stimmen holen Text direkt aus ihrem Bereich.
     motive: {
-      erfahrung: [['100', 'Gäste an Events'], ['40', 'Soldaten geführt']], // Korrektur Jana 21.12.2026, [Q09]
       // Ausschnitte der Projektbilder: das erste gross, die anderen daneben. Reihenfolge von Jana, 28.12.2026
       projekte: [
         { bild: 'media/kacheln/fogs.webp', grund: '#14172b' }, // [Q13]
@@ -92,6 +91,16 @@ const andrew = {
 
   erfahrung: {
     kopf: { nav: 'Erfahrung', titel: ['Wo ich', 'gelernt habe'] },
+    // Wie die Stationen zum Ikigai [Q41] und zu «Me in 3 words» passen (Jana 28.12.2026: auch Büro und Operations zeigen).
+    // `wort` steht zusätzlich bei jeder Station.
+    ikigai: {
+      titel: 'So passt das zu meinem Ikigai',
+      liste: [
+        { wort: 'Verstehen', wo: 'AMAG, Batmaid', kurz: 'Kundschaft', text: 'Zuhören, Anliegen einschätzen, Beschwerden lösen: am Empfang und in der Customer Experience.', stationen: ['amag', 'batmaid', 'securitas'] }, // [Q18][Q06]
+        { wort: 'Verbinden', wo: 'Mercer, AXIS', kurz: 'Office und Operations', text: 'Abläufe im Konzern am Laufen halten, vom Team in Warschau bis zur Geschäftsleitung.', stationen: ['mercer', 'axis'] }, // [Q11][Q07]
+        { wort: 'Bewegen', wo: 'Noii, Armee', kurz: 'Events und Führung', text: 'Vor bis zu 100 Gästen moderieren und einen Zug mit 40 Soldaten führen.', stationen: ['noii', 'armee'] }, // [Q05][Q09]
+      ],
+    },
     // Zeiträume aus den Zeugnissen (Abschnitt 5 der Fakten). Reihenfolge: neueste zuerst, bei Überschneidung nach Nähe zum Kompass.
     stationen: [
       {
@@ -117,7 +126,7 @@ const andrew = {
         id: 'mercer',
         zeitraum: 'Apr 2025 – Apr 2026',
         firma: 'Mercer Schweiz AG, Zürich',
-        rolle: 'Working Student, 40 %',
+        rolle: 'HR Operations Working Student, 40 %',
         kontext: 'Mercer gehört zu Marsh, einem internationalen Beratungskonzern. Ich arbeitete im HR-Operations-Team und lernte, wie ein Konzern intern kommuniziert.', // [Q11]
         zahl: { wert: 5, label: 'Marsh-Gesellschaften, deren Personal ich mit dem Team in Warschau betreute' }, // [Q11]
         punkte: [

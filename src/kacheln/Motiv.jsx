@@ -19,8 +19,12 @@ const MOTIVE = {
       <span className="motiv__satz">{b.sweetSpot}</span>
     </span>
   ),
-  erfahrung: ({ motiv }) => (
-    <span className="motiv motiv--zahlen">{motiv.map(([wert, text]) => <Zahl key={text} wert={wert} text={text} />)}</span>
+  erfahrung: ({ b }) => (
+    <span className="motiv motiv--ikigaiwege">
+      {b.ikigai.liste.map(w => (
+        <span key={w.wort}><strong>{w.wort}</strong><span>{w.wo}</span></span>
+      ))}
+    </span>
   ),
   projekte: ({ motiv }) => (
     <span className="motiv motiv--projekte">

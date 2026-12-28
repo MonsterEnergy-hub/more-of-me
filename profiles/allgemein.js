@@ -45,6 +45,8 @@ export default {
 
   // Texte überschreiben: gleiche Struktur wie src/content/andrew.js, nur was sich ändert.
   overrides: {
+    // Mercer zuerst: jüngste Station (bis April 2026) und Erfahrung im Konzern
+    erfahrung: { auswahl: ['mercer', 'noii', 'amag', 'batmaid', 'axis', 'securitas', 'armee'] },
     kontakt: {
       schluss: {
         titel: 'Me in 3 words',
