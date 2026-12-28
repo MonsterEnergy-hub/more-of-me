@@ -567,6 +567,28 @@
 .lesen .schluss:focus {
   outline: none;
 }
+.lesen__hoch {
+  display: block;
+  min-height: 2.75rem;
+  margin: 0.5rem 0 0 calc(max(0px, (100% - 82rem) / 2) + var(--rand));
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: var(--text-leise);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.lesen__hoch:hover {
+  color: var(--akzent);
+}
+.lesen__hoch + .baustein .abschnitt {
+  border-top: 0;
+}
+/* Ziehen am oberen Rand führt zur Karte statt die Seite neu zu laden */
+html:has(.lesen) {
+  overscroll-behavior-y: contain;
+}
 .lesen__leiste {
   position: sticky;
   top: 0;

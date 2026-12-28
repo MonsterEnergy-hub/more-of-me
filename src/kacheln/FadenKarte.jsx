@@ -179,7 +179,25 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
 
   const herauszoomen = () => {
     const s = z.current;
-    s.fahrt = gsap.to(s.kamera, { x: s.w / 2, y: s.h / 2, s: 1, duration: 1, ease: 'power3.inOut', onUpdate: kameraSetzen, onComplete: () => { s.fahrt = null; } });
+    // Der Schwung vom Mausrad soll die Karte nicht wegziehen, solange die Kamera noch herausfährt
+    const y = scrollY;
+    const halten = e => { if (s.fahrt) e.preventDefault(); };
+    addEventListener('wheel', halten, { passive: false });
+    const fertig = () => { removeEventListener('wheel', halten); };
+    s.fahrt = gsap.to(s.kamera, {
+      x: s.w / 2, y: s.h / 2, s: 1, duration: 1, ease: 'power3.inOut',
+      onUpdate: () => {
+        kameraSetzen();
+        if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: 'instant' });
+      },
+      onComplete: () => {
+        s.fahrt = null;
+        fertig();
+        if (s.zumStart) scrollTo({ top: 0, behavior: 'smooth' });
+        s.zumStart = false;
+      },
+      onInterrupt: fertig,
+    });
   };
 
   // Heraus: Die Karte steht nahe an der Kachel des zuletzt gelesenen Bereichs und zoomt zurück
@@ -196,7 +214,11 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
     scrollstand(1);
     welt.current.querySelectorAll('.ort--ziel').forEach(el => el.classList.remove('ort--ziel'));
     document.getElementById(`ort-${id}`).focus({ preventScroll: true });
-    if (ruhig()) return;
+    if (ruhig()) {
+      if (s.zumStart) scrollTo({ top: 0, behavior: 'instant' });
+      s.zumStart = false;
+      return;
+    }
     Object.assign(s.kamera, zielKamera(id));
     kameraSetzen();
     herauszoomen();
@@ -213,6 +235,12 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
     history.replaceState(null, '', '#karte');
     fahren(null);
   }, [fahren]);
+  // «Zum Start»: erst heraus auf die Karte, dann hinauf zum Startbildschirm
+  const zumStart = useCallback(() => {
+    if (z.current.fahrt) return;
+    z.current.zumStart = true;
+    zurueck();
+  }, [zurueck]);
   const onBereich = useCallback(id => {
     if (!z.current.offen || z.current.offen === id) return;
     z.current.offen = id;
@@ -297,7 +325,7 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
         </section>
       </main>
       {offen && (
-        <Lesen inhalt={inhalt} bausteine={bausteine} orte={orte} start={offen} sprung={sprung} onBereich={onBereich} onZurueck={zurueck}>
+        <Lesen inhalt={inhalt} bausteine={bausteine} orte={orte} start={offen} sprung={sprung} onBereich={onBereich} onZurueck={zurueck} onStart={zumStart}>
           {children}
         </Lesen>
       )}
