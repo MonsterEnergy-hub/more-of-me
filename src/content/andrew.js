@@ -23,9 +23,10 @@ const andrew = {
     fuer: '', // im Firmenprofil automatisch «für <Firma>»
   },
 
-  // Startseite in der Kachel-Ansicht (profil.ansicht = 'kacheln'): ein kurzer Satz pro Baustein
+  // Übersichtskarte (profil.ansicht = 'karte'): ein kurzer Satz pro Baustein
   kacheln: {
-    einladung: 'Kachel antippen für mehr',
+    titel: 'Wohin zuerst?',
+    einladung: 'Kachel antippen und hineinzoomen',
     texte: {
       profil: 'Was mich antreibt, was ich gut kann und wohin ich will.',
       erfahrung: 'Sieben Stationen, von Dating-Events bis Armee.', // [Q05][Q09]

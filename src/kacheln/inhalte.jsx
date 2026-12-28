@@ -231,6 +231,10 @@ function Kontakt({ inhalt }) {
           </dl>
         </>
       )}
+      {k.schluss && <p className="k-schluss">{k.schluss.satz}</p>}
+      {k.schluss?.hoehepunkte && (
+        <ul className="chips">{k.schluss.hoehepunkte.map(([z, t]) => <li key={z}>{z} {t}</li>)}</ul>
+      )}
       <p className="k-gross">{k.frage}</p>
       <p>{k.text}</p>
     </>
