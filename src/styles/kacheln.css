@@ -680,3 +680,17 @@
   border-radius: 12px;
 }
 
+
+/* Kacheln im geöffneten Bereich: Platz für den Knopf «Übersicht» lassen */
+.bereich .kachel {
+  scroll-margin-top: 4.5rem;
+}
+.bereich .kachel:not([data-offen]) > button,
+.bereich .kachelinhalt {
+  background: var(--karte);
+}
+@media (max-width: 600px) {
+  .bereich .kachelinhalt {
+    background: none;
+  }
+}
