@@ -488,6 +488,9 @@
   display: block;
   font-weight: 600;
 }
+.mehrdetails .station__punkte {
+  margin-bottom: 1.25rem;
+}
 .station__wort {
   margin: 0;
   font-family: var(--font-titel);

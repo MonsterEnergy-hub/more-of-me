@@ -3,7 +3,7 @@
 // Die Kürzel [Qnn] verweisen auf das Quellenregister.
 // Regeln: nur belegte Fakten, Zeiträume aus den Zeugnissen, Gruppenarbeiten als Teamleistung ohne Einzelrolle,
 // Schweizer Rechtschreibung (ss). Richtung: Ikigai aus dem Kompass (Brand Experience & Partnerships), nicht «HR».
-// Hard Skills, Soft Skills und Denkweise stehen bei jeder Station und jedem Projekt, nicht in einem eigenen Baustein.
+// Hard Skills, Soft Skills und Takeaway (`denkweise`, muss zu Aufgaben und Skills passen) stehen bei jeder Station und jedem Projekt, nicht in einem eigenen Baustein.
 // Ein Firmenprofil kann jeden Text hier über `overrides` ersetzen.
 
 const andrew = {
@@ -120,7 +120,7 @@ const andrew = {
         hard: ['Event-Operations', 'Crew-Koordination', 'Moderation'],
         soft: ['Führung im Einsatz', 'Auftreten vor Publikum', 'Belastbarkeit'],
         zitat: { text: 'führte die Event Crew sicher, kompetent und kooperativ', von: 'Zeugnis Noii' }, // [Q05]
-        denkweise: 'Ein Abend wirkt leicht, wenn die Vorbereitung es nicht war.', // [Q04]
+        denkweise: 'Ein Abend wirkt für die Gäste leicht, wenn Set-up und Briefing vorher sitzen.', // [Q04]
       },
       {
         id: 'mercer',
@@ -139,7 +139,7 @@ const andrew = {
         hard: ['Workday', 'Vertrags- und Dokumentenprozesse', 'Zusammenarbeit über Länder'],
         soft: ['Kommunikation auf allen Hierarchiestufen', 'Diskretion', 'Resilienz'],
         zitat: { text: 'conduct towards his line managers, colleagues and clients was always exemplary and loyal', von: 'Zeugnis Mercer' }, // [Q11]
-        denkweise: 'Den Ton treffen, ob ich mit einem Team in Warschau schreibe oder mit der Geschäftsleitung spreche.',
+        denkweise: 'Im Konzern zählt beides: der richtige Ton auf jeder Stufe und Unterlagen, auf die man sich verlassen kann.',
       },
       {
         id: 'amag',
@@ -157,7 +157,7 @@ const andrew = {
         hard: ['SAP', 'Kundenprozesse im Autohandel', 'Anliegen einschätzen und weiterleiten'],
         soft: ['Erster Eindruck', 'Schnelle Auffassungsgabe', 'Flexibilität'],
         zitat: { text: 'Seine Leistungen übertrafen unsere Erwartungen.', von: 'Zeugnis Academic Work' }, // [Q18]
-        denkweise: 'Brand Experience beginnt nicht in der Kampagne, sondern im ersten Gespräch.',
+        denkweise: 'Brand Experience beginnt am Empfang: zuhören, das Anliegen verstehen, an die richtige Stelle bringen.',
       },
       {
         id: 'batmaid',
@@ -175,7 +175,7 @@ const andrew = {
         hard: ['CRM', 'Neukunden- und Rückgewinnung', 'Prozessoptimierung'],
         soft: ['Psychologisches Geschick', 'Ruhe', 'Organisation'],
         zitat: { text: 'ruhige, äusserst organisierte und kommunikativ exzellente Arbeitsweise', von: 'Zeugnis Batmaid' }, // [Q06]
-        denkweise: 'Eine Beschwerde ist die beste Gelegenheit, eine Kundin zu halten.',
+        denkweise: 'Gut gelöst, hält eine Beschwerde die Kundin und zeigt, welcher Ablauf besser werden muss.',
       },
       {
         id: 'axis',
@@ -193,7 +193,7 @@ const andrew = {
         hard: ['Präsentationen und Factsheets', 'Marketing im Premium-Umfeld', 'Event-Support'],
         soft: ['Verantwortungsbewusstsein', 'Überblick unter Druck', 'Teamorientierung'],
         zitat: { text: 'behielt auch in stressigen Situationen stets den Überblick mit seiner ruhigen Art', von: 'Zeugnis AXIS Aviation' }, // [Q07]
-        denkweise: 'Premium heisst: Jedes Detail ist Teil der Marke.',
+        denkweise: 'Premium zeigt sich im Detail, vom Factsheet bis zum internen Event.',
       },
       {
         id: 'securitas',
@@ -285,7 +285,7 @@ const andrew = {
         details: [],
         hard: ['Experimentdesign', 'ANOVA', 'SoSci Survey'],
         soft: ['Analytisches Denken', 'Teamarbeit', 'Sorgfalt'],
-        denkweise: 'Eine Marke wirkt nach innen und nach aussen, also muss sie aus einem Guss sein.',
+        denkweise: 'Produkt- und Arbeitgebermarke wirken zusammen stärker, also gehören sie aufeinander abgestimmt.',
       },
       {
         id: 'rhythm',
@@ -303,7 +303,7 @@ const andrew = {
         details: [],
         hard: ['Swift und SwiftUI', 'Verhaltensdesign', 'Arbeiten mit KI'],
         soft: ['Neugier', 'Durchhaltewille', 'Nutzerfokus'],
-        denkweise: 'Neue Tools lerne ich, indem ich sie benutze.', // [Q04]
+        denkweise: 'Neue Tools lerne ich, indem ich damit etwas baue, das Menschen ohne Druck motivieren soll.', // [Q04]
       },
       {
         id: 'medienwetter',

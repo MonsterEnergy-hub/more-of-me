@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { Abschnitt, Einblenden, Mehr, Skills } from './Abschnitt.jsx';
 
-// Diese Zeilen stehen immer offen da, der Rest klappt in der Karten-Ansicht auf
-const KERN = ['Ziel', 'Ergebnis'];
+// Diese Zeilen stehen immer da, der Rest lässt sich in der Karten-Ansicht zuklappen
+const KERN = ['Ziel', 'Vorgehen', 'Ergebnis'];
 
 // Projekte als redaktionelle Reihen: links Nummer und Titel, rechts Frage, Vorgehen, Ergebnis
 // und der Hintergrund. Der rote Faden läuft durch jede Projektnummer.
@@ -37,7 +37,7 @@ export default function Projekte({ nummer, inhalt, profil, betont }) {
             </Einblenden>
             <Einblenden delay={0.08} className="projekt__koerper">
               <Fall zeilen={kurz ? x.fall.filter(([k]) => KERN.includes(k)) : x.fall} />
-              <Mehr zu={kurz} titel="Vorgehen, Nutzen und Skills">
+              <Mehr zu={kurz} titel="Nutzen und Skills">
                 {kurz && <Fall zeilen={x.fall.filter(([k]) => !KERN.includes(k))} />}
                 {x.details?.length > 0 && (
                   <div className="projekt__details">
