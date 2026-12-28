@@ -1,6 +1,6 @@
 // Geometrie der Karte: Lage der Kacheln (in Prozent des Bildschirms) und der Faden, der sie verbindet.
 // Breit: Reihe 1 läuft nach rechts, Reihe 2 zurück nach links. Hoch (Handy): Schlangenlinie über zwei Spalten.
-const BREIT = [[13, 35], [37.5, 41], [62.5, 34], [87, 41], [87, 73], [62.5, 80], [37.5, 73], [13, 80]];
+const BREIT = [[13, 34], [37.5, 37], [62.5, 33], [87, 37], [87, 73], [62.5, 76.5], [37.5, 73], [13, 75.5]];
 const HOCH = [[26.5, 24], [73.5, 27], [73.5, 47], [26.5, 44], [26.5, 65], [73.5, 68], [73.5, 88], [26.5, 85]];
 
 export const lagen = hoch => (hoch ? HOCH : BREIT);
@@ -28,7 +28,7 @@ export function fadenBauen(w, h, anzahl, hoch) {
   }
   // Auslauf: Das Knäuel bleibt sichtbar neben der letzten Kachel liegen
   const [xn, yn] = pt[pt.length - 1];
-  const [xe, ye] = [xn + w * (hoch ? 0.13 : 0.08), h * (hoch ? 0.965 : 0.95)];
+  const [xe, ye] = [xn + w * (hoch ? 0.13 : 0.08), h * (hoch ? 0.975 : 0.955)];
   d += ` C${xn - w * 0.04} ${yn + (ye - yn) * 0.6} ${xn - w * 0.02} ${ye + h * 0.01} ${xe} ${ye}`;
   return { d, halte, punkte: pt };
 }

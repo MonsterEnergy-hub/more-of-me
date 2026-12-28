@@ -35,7 +35,7 @@ export default function Profil({ nummer, inhalt, betont }) {
 }
 
 // Ikigai als vier überlappende Kreise; in der Mitte läuft der rote Faden durch den Sweet Spot
-export function Ikigai({ felder, mitte }) {
+function Ikigai({ felder, mitte }) {
   const pos = ['oben', 'rechts', 'unten', 'links'];
   return (
     <figure className="ikigai" aria-label={`Ikigai. Sweet Spot: ${mitte}`}>

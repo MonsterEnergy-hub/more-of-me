@@ -22,7 +22,7 @@ export default function Mehr({ nummer, inhalt, betont }) {
         <div className="galerie">
           {m.galerie.map((g, i) => (
             <figure key={g.src} className={`galerie__stueck galerie__stueck--${g.typ}`} style={{ '--i': i % 4 }}>
-              {g.typ === 'video' ? <Clip {...g} /> : <img src={g.src} alt={g.text} loading="lazy" decoding="async" />}
+              {g.typ === 'video' ? <Clip {...g} /> : <img src={g.src} width={g.masse?.[0]} height={g.masse?.[1]} alt={g.text} loading="lazy" decoding="async" />}
               <figcaption>{g.text}</figcaption>
             </figure>
           ))}

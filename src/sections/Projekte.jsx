@@ -25,7 +25,7 @@ export default function Projekte({ nummer, inhalt, betont }) {
               {x.bilder?.map(b => (
                 <figure key={b.src} className="projekt__bild">
                   <button type="button" onClick={() => zeigen(b)} aria-label={`${b.alt}, gross anzeigen`}>
-                    <img src={b.src} alt={b.alt} loading="lazy" decoding="async" />
+                    <img src={b.src} width={b.masse?.[0]} height={b.masse?.[1]} alt={b.alt} loading="lazy" decoding="async" />
                   </button>
                   {b.text && <figcaption>{b.text}</figcaption>}
                 </figure>

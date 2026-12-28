@@ -42,6 +42,7 @@ function BausteinAnsicht({ id, nummer }) {
 }
 
 const liste = (profil.bausteine || []).filter(id => BAUSTEINE[id]);
+const bereiche = liste.map((id, i) => <BausteinAnsicht key={id} id={id} nummer={i + 1} />);
 
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
@@ -49,7 +50,7 @@ export default function App() {
     return (
       <>
         {!introDone && <YarnIntro onComplete={() => setIntroDone(true)} />}
-        <FadenKarte inhalt={inhalt} profil={profil} bausteine={liste} />
+        <FadenKarte inhalt={inhalt} profil={profil} bausteine={liste}>{bereiche}</FadenKarte>
       </>
     );
   }
@@ -60,7 +61,7 @@ export default function App() {
       <main id="top">
         <RoterFaden />
         <Hero inhalt={inhalt} profil={profil} erstesZiel={liste[0]} />
-        {liste.map((id, i) => <BausteinAnsicht key={id} id={id} nummer={i + 1} />)}
+        {bereiche}
       </main>
       <footer className="fussband">
         <p>{inhalt.fussband}</p>

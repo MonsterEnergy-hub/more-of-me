@@ -37,6 +37,13 @@ export default function RoterFaden() {
       if (punkte.length < 2) { path.setAttribute('d', ''); return; }
       let [x0, y0] = punkte[0];
       let d = `M${x0} ${y0}`, wechsel = 1;
+      const kurven = [];
+      let stift = [x0, y0];
+      const kurve = (...k) => {
+        d += ` C${k.join(' ')}`;
+        kurven.push([...stift, ...k]);
+        stift = k.slice(4);
+      };
       for (const [index, [x, y]] of punkte.slice(1).entries()) {
         const dy = y - y0;
         if (index === 0) {
@@ -45,13 +52,13 @@ export default function RoterFaden() {
           const breite = Math.min(w * 0.52, Math.max(90, Math.abs(x0 - x) * 0.78));
           const mitteY = y0 + dy * 0.68;
           const mitteX = Math.max(18, x0 - breite * 0.58);
-          d += ` C${x0 + breite * 0.08} ${y0 + dy * 0.48} ${x0 + breite * 0.02} ${mitteY} ${mitteX} ${mitteY}`;
-          d += ` C${mitteX - breite * 0.18} ${mitteY + dy * 0.10} ${x - breite * 0.12} ${y - dy * 0.30} ${x} ${y}`;
+          kurve(x0 + breite * 0.08, y0 + dy * 0.48, x0 + breite * 0.02, mitteY, mitteX, mitteY);
+          kurve(mitteX - breite * 0.18, mitteY + dy * 0.10, x - breite * 0.12, y - dy * 0.30, x, y);
         } else {
           const m = dy * 0.55;
           // gleiche Spalte: leicht schwingen, damit es wie ein Faden wirkt und nicht wie ein Lineal
           const schwung = Math.abs(x - x0) < 4 ? Math.min(28, x0 * 0.6, dy * 0.06) * (wechsel *= -1) : 0;
-          d += ` C${x0 + schwung} ${y0 + m} ${x + schwung} ${y - m} ${x} ${y}`;
+          kurve(x0 + schwung, y0 + m, x + schwung, y - m, x, y);
         }
         x0 = x; y0 = y;
       }
@@ -59,9 +66,22 @@ export default function RoterFaden() {
       path.setAttribute('stroke-width', Math.max(2.5, Math.min(5, w * 0.0032)));
       len = path.getTotalLength();
       path.style.strokeDasharray = `${len}`;
-      proben = [];
-      for (let l = 0; l <= len; l += 16) proben.push([l, path.getPointAtLength(l).y]);
-      proben.push([len, path.getPointAtLength(len).y]);
+      // Proben [Länge, y] selbst rechnen: getPointAtLength braucht auf der langen Seite über eine Sekunde
+      proben = [[0, punkte[0][1]]];
+      let summe = 0;
+      for (const [ax, ay, bx, by, cx, cy, ex, ey] of kurven) {
+        const n = Math.max(8, Math.ceil(Math.hypot(ex - ax, ey - ay) / 16));
+        let px = ax, py = ay;
+        for (let i = 1; i <= n; i++) {
+          const t = i / n, u = 1 - t;
+          const qx = u * u * u * ax + 3 * u * u * t * bx + 3 * u * t * t * cx + t * t * t * ex;
+          const qy = u * u * u * ay + 3 * u * u * t * by + 3 * u * t * t * cy + t * t * t * ey;
+          summe += Math.hypot(qx - px, qy - py);
+          proben.push([summe, qy]);
+          px = qx; py = qy;
+        }
+      }
+      for (const p of proben) p[0] *= len / summe;
       // Haltestellen: Stationen und Projekte, deren Knoten der Faden erreichen kann
       halte = [...main.querySelectorAll('.knoten')]
         .map(k => ({ el: k.parentElement, kopf: k.parentElement.matches('.abschnitt__kopf'), y: lage(k)?.[1] }))

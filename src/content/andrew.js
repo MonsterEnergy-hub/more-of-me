@@ -23,11 +23,21 @@ const andrew = {
     fuer: '', // im Firmenprofil automatisch «für <Firma>»
   },
 
-  // Übersichtskarte (profil.ansicht = 'karte'): ein kurzer Satz pro Baustein
+  // Übersichtskarte (profil.ansicht = 'karte'): Beschreibung pro Baustein, `kurz` für das Handy
   kacheln: {
     titel: 'Wohin zuerst?',
     einladung: 'Kachel antippen und hineinzoomen',
     texte: {
+      profil: 'Mein Ikigai, mein Sweet Spot und die Frage, was aus einem Produkt eine echte Marke macht.',
+      erfahrung: 'Events bei Noii, HR bei Mercer, Empfang bei AMAG, ein Zug mit 40 Soldaten: sieben Stationen mit Zahlen und Zitaten.', // [Q05][Q09][Q11][Q18]
+      projekte: 'Bachelorarbeit mit Merbag, Werbepitch für Swisstransplant, ein Online-Experiment, eine eigene App und ein App-Konzept.', // [Q12]–[Q15][Q19]
+      stimmen: 'Fünf wörtliche Aussagen aus Arbeitszeugnissen, unter anderem von Batmaid, Noii und Mercer.', // [Q05][Q06][Q11]
+      ausbildung: 'Business Psychology an der HSLU mit Schnitt 5.0, davor die Universität Zürich. Mit ausgewählten Modulen und Noten.', // [Q03][Q16]
+      skills: 'Von SPSS und Qualtrics über SAP bis Swift, dazu Deutsch, Englisch und Französisch.', // [Q03][Q19]
+      mehr: 'Kochen, Wandern, Motorrad und Bouldern: Fotos und Videos aus dem Leben neben dem Lebenslauf.', // [Q01]
+      kontakt: 'Ab wann ich verfügbar bin, warum ich an die HSLU gewechselt habe und wie ich im Team arbeite.',
+    },
+    kurz: {
       profil: 'Was mich antreibt, was ich gut kann und wohin ich will.',
       erfahrung: 'Sieben Stationen, von Dating-Events bis Armee.', // [Q05][Q09]
       projekte: 'Fünf Arbeiten, von der Bachelorarbeit bis zur eigenen App.', // [Q14][Q19]
@@ -197,7 +207,7 @@ const andrew = {
     liste: [
       {
         id: 'merbag',
-        bilder: [{ src: 'media/projekte/merbag-prisma.webp', alt: 'Brand Identity Prism mit sechs Facetten, eigene Darstellung aus der Vorstudie', text: 'Das Raster der Arbeit: das Brand Identity Prism, eigene Darstellung aus der Vorstudie.' }],
+        bilder: [{ src: 'media/projekte/merbag-prisma.webp', masse: [895, 675], alt: 'Brand Identity Prism mit sechs Facetten, eigene Darstellung aus der Vorstudie', text: 'Das Raster der Arbeit: das Brand Identity Prism, eigene Darstellung aus der Vorstudie.' }],
         art: 'Bachelorarbeit · bis Jun 2027',
         titel: 'A Brand Behind a Brand',
         untertitel: 'Wie Kundinnen und Kunden einen Schweizer Autohändler neben seinem Hersteller wahrnehmen',
@@ -215,7 +225,7 @@ const andrew = {
       },
       {
         id: 'lifesaver',
-        bilder: [{ src: 'media/projekte/lifesaver-claim.webp', alt: 'Claim der Kampagne: Organspende? Frag die FOGS.', text: 'Der Claim der Kampagne für Swisstransplant.' }, { src: 'media/projekte/lifesaver-wirkprinzipien.webp', alt: 'Folie: Sieben Wirkprinzipien, jedes in einem konkreten Baustein', text: 'Sieben Wirkprinzipien der Werbepsychologie, jedes in einem Baustein.' }],
+        bilder: [{ src: 'media/projekte/lifesaver-claim.webp', masse: [887, 497], alt: 'Claim der Kampagne: Organspende? Frag die FOGS.', text: 'Der Claim der Kampagne für Swisstransplant.' }, { src: 'media/projekte/lifesaver-wirkprinzipien.webp', masse: [885, 502], alt: 'Folie: Sieben Wirkprinzipien, jedes in einem konkreten Baustein', text: 'Sieben Wirkprinzipien der Werbepsychologie, jedes in einem Baustein.' }],
         art: 'Werbepsychologie · Teamprojekt',
         titel: 'LIFE SAVER',
         untertitel: 'Ein Werbepitch für Swisstransplant',
@@ -233,7 +243,7 @@ const andrew = {
       },
       {
         id: 'sincerity',
-        bilder: [{ src: 'media/projekte/sincerity-interaktion.webp', alt: 'Interaktionsdiagramm: Arbeitgebermarke und Produktmarke wirken zusammen', text: 'Das Hauptergebnis aus dem Poster: Beide Marken wirken, zusammen stärker.' }],
+        bilder: [{ src: 'media/projekte/sincerity-interaktion.webp', masse: [726, 344], alt: 'Interaktionsdiagramm: Arbeitgebermarke und Produktmarke wirken zusammen', text: 'Das Hauptergebnis aus dem Poster: Beide Marken wirken, zusammen stärker.' }],
         art: 'Statistik · Online-Experiment im Team',
         titel: 'Brand Sincerity',
         untertitel: 'Steigt die Bewerbungsabsicht, wenn Produkt- und Arbeitgebermarke gleich aufrichtig wirken?',
@@ -251,7 +261,7 @@ const andrew = {
       },
       {
         id: 'rhythm',
-        bilder: [{ src: 'media/projekte/rhythm-alltag.webp', alt: 'Drei Screens der App Rhythm: Heute, Kalender und Treffen-Vorschlag', text: 'Rhythm im Alltag: die Startseite, der Kalender und ein Vorschlag für ein Treffen.' }],
+        bilder: [{ src: 'media/projekte/rhythm-alltag.webp', masse: [1400, 1121], alt: 'Drei Screens der App Rhythm: Heute, Kalender und Treffen-Vorschlag', text: 'Rhythm im Alltag: die Startseite, der Kalender und ein Vorschlag für ein Treffen.' }],
         art: 'Eigenes Projekt · seit Nov 2026',
         titel: 'Rhythm',
         untertitel: '«Deine Ziele und deine Menschen, in deinem Rhythmus.»',
@@ -269,7 +279,7 @@ const andrew = {
       },
       {
         id: 'medienwetter',
-        bilder: [{ src: 'media/projekte/medienwetter-ablauf.webp', alt: 'Drei Handy-Screens: erkennen, empfehlen, bestätigen', text: 'Der Ablauf in der App aus Sicht einer Nutzerin.' }],
+        bilder: [{ src: 'media/projekte/medienwetter-ablauf.webp', masse: [1040, 585], alt: 'Drei Handy-Screens: erkennen, empfehlen, bestätigen', text: 'Der Ablauf in der App aus Sicht einer Nutzerin.' }],
         art: 'Medienpsychologie · Teamprojekt',
         titel: 'Medienwetter',
         untertitel: 'Ein App-Konzept gegen Doomscrolling',
@@ -357,17 +367,17 @@ const andrew = {
     // Fotos und Videos von Jana (19.12.2026). Videos ohne Ton, damit keine fremde Musik mitläuft.
     galerie: [
       { typ: 'video', src: 'media/mensch/gross-aubrig.mp4', poster: 'media/mensch/gross-aubrig-poster.jpg', text: 'Gross Aubrig: Anfahrt, Aufstieg in der Nacht und danach' },
-      { typ: 'bild', src: 'media/mensch/motorrad.webp', text: 'Mit dem Motorrad über die Pässe' },
-      { typ: 'bild', src: 'media/mensch/befehl.webp', text: 'Armee: Befehlsausgabe im Gelände' },
-      { typ: 'bild', src: 'media/mensch/wasserfall.webp', text: 'Draussen, bei jedem Wetter' },
-      { typ: 'bild', src: 'media/mensch/helikopter.webp', text: 'Armee: Übung mit dem Helikopter' },
+      { typ: 'bild', src: 'media/mensch/motorrad.webp', masse: [750, 1000], text: 'Mit dem Motorrad über die Pässe' },
+      { typ: 'bild', src: 'media/mensch/befehl.webp', masse: [360, 520], text: 'Armee: Befehlsausgabe im Gelände' },
+      { typ: 'bild', src: 'media/mensch/wasserfall.webp', masse: [750, 1000], text: 'Draussen, bei jedem Wetter' },
+      { typ: 'bild', src: 'media/mensch/helikopter.webp', masse: [480, 640], text: 'Armee: Übung mit dem Helikopter' },
       { typ: 'video', src: 'media/mensch/walenstadt.mp4', poster: 'media/mensch/walenstadt-poster.jpg', text: 'Wandern mit Freunden ab Walenstadt' },
-      { typ: 'bild', src: 'media/mensch/schlucht.webp', text: 'Abseits der markierten Wege' },
-      { typ: 'bild', src: 'media/mensch/bouldern.webp', text: 'Bouldern' },
-      { typ: 'bild', src: 'media/mensch/see.webp', text: 'Sommer am Bergsee' },
-      { typ: 'bild', src: 'media/mensch/kochen.webp', text: 'Kochen mit Freunden' },
+      { typ: 'bild', src: 'media/mensch/schlucht.webp', masse: [750, 1000], text: 'Abseits der markierten Wege' },
+      { typ: 'bild', src: 'media/mensch/bouldern.webp', masse: [296, 520], text: 'Bouldern' },
+      { typ: 'bild', src: 'media/mensch/see.webp', masse: [936, 1000], text: 'Sommer am Bergsee' },
+      { typ: 'bild', src: 'media/mensch/kochen.webp', masse: [750, 1000], text: 'Kochen mit Freunden' },
       { typ: 'video', src: 'media/mensch/training.mp4', poster: 'media/mensch/training-poster.jpg', text: 'Training an der frischen Luft' },
-      { typ: 'bild', src: 'media/mensch/helm.webp', text: 'Bereit für die nächste Fahrt' },
+      { typ: 'bild', src: 'media/mensch/helm.webp', masse: [667, 1000], text: 'Bereit für die nächste Fahrt' },
     ],
   },
 

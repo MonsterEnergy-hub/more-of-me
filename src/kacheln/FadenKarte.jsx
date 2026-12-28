@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import Hero from '../sections/Hero.jsx';
-import Bereich from './Bereich.jsx';
-import { INHALTE } from './inhalte.jsx';
+import Lesen, { Knaeuel } from './Lesen.jsx';
 import { fadenBauen, klemmen, lagen, mischen, weich } from './karte.js';
 
 const NAH = 2.4; // Zoom, mit dem die Kamera dem Faden beim Scrollen anfangs folgt
-const WEG = 1.7; // Zoom während der Fahrt von Bereich zu Bereich
 
 const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const istHoch = () => innerWidth < 760 && innerHeight > innerWidth;
@@ -16,10 +14,12 @@ const ausHash = bausteine => {
 };
 
 // Eine Reise am roten Faden: Startbildschirm, beim Scrollen folgt die Kamera dem Faden und zoomt heraus,
-// bis alle Bereiche als Karte sichtbar sind. Ein Klick zoomt in den Bereich hinein.
-export default function FadenKarte({ inhalt, profil, bausteine }) {
+// bis alle Bereiche als Karte sichtbar sind. Ein Klick zoomt durch das kleine Fenster der Kachel in die grosse Seite.
+// `children` sind die grossen Bereiche (gleiche Bausteine wie in der Scroll-Ansicht).
+export default function FadenKarte({ inhalt, profil, bausteine, children }) {
   const [hoch, setHoch] = useState(istHoch);
   const [offen, setOffen] = useState(() => ausHash(bausteine));
+  const [sprung, setSprung] = useState(() => ({ id: offen }));
   const strecke = useRef(null);
   const welt = useRef(null);
   const faden = useRef(null);
@@ -63,10 +63,20 @@ export default function FadenKarte({ inhalt, profil, bausteine }) {
     return { an: klemmen(1 - r.top / h), p: klemmen(-r.top / Math.max(1, r.height - h)) };
   };
 
-  const zielKamera = i => {
-    const { w, h, geo } = z.current;
-    const el = welt.current.querySelectorAll('.ort')[i];
-    return { x: geo.punkte[i][0], y: geo.punkte[i][1], s: Math.min(5, Math.min(w / el.offsetWidth, h / el.offsetHeight)) };
+  // Kamera, bei der das kleine Fenster der Kachel den Bildschirm füllt
+  const zielKamera = id => {
+    const { w, h, kamera } = z.current;
+    const ort = document.getElementById(`ort-${id}`);
+    const fenster = ort.querySelector('.ort__fenster');
+    const el = fenster?.offsetHeight ? fenster : ort;
+    const r = el.getBoundingClientRect();
+    const o = welt.current.getBoundingClientRect();
+    const [b, hoehe] = [r.width / kamera.s, r.height / kamera.s];
+    return {
+      x: (r.left - o.left) / kamera.s + b / 2,
+      y: (r.top - o.top) / kamera.s + hoehe / 2,
+      s: Math.min(7, Math.max(w / b, h / hoehe)),
+    };
   };
 
   // Geometrie bei jeder Grössenänderung neu
@@ -90,7 +100,7 @@ export default function FadenKarte({ inhalt, profil, bausteine }) {
       s.ist = null;
       if (s.offen) {
         fadenSetzen(s.geo.gesamt);
-        s.kamera = zielKamera(bausteine.indexOf(s.offen));
+        s.kamera = { x: s.w / 2, y: s.h / 2, s: 1 };
         kameraSetzen();
       } else dispatchEvent(new Event('scroll'));
     };
@@ -127,89 +137,96 @@ export default function FadenKarte({ inhalt, profil, bausteine }) {
     scrollTo({ top: scrollY + r.bottom - innerHeight, behavior: 'instant' });
   };
 
-  // Fahrt der Kamera: in einen Bereich hinein, heraus oder dem Faden entlang zum nächsten
+  // Fahrt der Kamera: durch das Fenster einer Kachel hinein oder wieder heraus
   const fahren = useCallback(ziel => {
     const s = z.current;
-    const von = s.offen;
-    if (ziel === von || s.fahrt) return;
-    const fertig = () => { s.fahrt = null; };
-    s.offen = ziel;
-    if (ruhig()) {
-      if (ziel) zurKarte();
-      setOffen(ziel);
-      if (!ziel) dispatchEvent(new Event('scroll'));
+    if (s.fahrt || ziel === s.offen) return;
+    if (ziel && s.offen) {
+      setSprung({ id: ziel }); // schon in der grossen Seite: nur dorthin springen
       return;
     }
+    if (!ziel) {
+      zuletzt.current = s.offen;
+      s.offen = null;
+      setOffen(null); // weiter im Layout-Effekt unten, sobald die grosse Seite weg ist
+      return;
+    }
+    s.offen = ziel;
     fadenSetzen(s.geo.gesamt);
     welt.current.classList.add('welt--ganz');
-    const k = s.kamera;
-    if (!ziel) {
-      // Heraus: zurück auf die ganze Karte
-      zurKarte();
-      s.ist = 2;
-      setOffen(null);
-      s.fahrt = gsap.to(k, { x: s.w / 2, y: s.h / 2, s: 1, duration: 0.95, ease: 'power3.inOut', onUpdate: kameraSetzen, onComplete: fertig });
+    const zeigen = () => { s.fahrt = null; setSprung({ id: ziel }); setOffen(ziel); };
+    if (ruhig()) {
+      zeigen();
       return;
     }
-    const i = bausteine.indexOf(ziel);
-    const nah = zielKamera(i);
-    if (!von) {
-      s.fahrt = gsap.timeline({ onComplete: fertig })
-        .to(k, { ...nah, duration: 1, ease: 'power3.inOut', onUpdate: kameraSetzen })
-        .call(() => { zurKarte(); setOffen(ziel); }, null, 0.72);
-      return;
-    }
-    // Von Bereich zu Bereich: herauszoomen, dem Faden folgen, wieder hinein
-    setOffen(null);
-    const j = bausteine.indexOf(von);
-    const sVon = k.s;
-    const t = { v: 0 };
-    s.fahrt = gsap.timeline({ onComplete: fertig })
-      .to(t, {
-        v: 1,
-        duration: 1.5,
-        ease: 'power2.inOut',
-        onUpdate: () => {
-          const p = faden.current.getPointAtLength(mischen(s.geo.halte[j], s.geo.halte[i], t.v));
-          const tief = Math.sin(Math.PI * t.v) ** 0.6;
-          Object.assign(k, { x: p.x, y: p.y, s: mischen(mischen(sVon, nah.s, t.v), WEG, tief) });
-          kameraSetzen();
-        },
-      })
-      .call(() => setOffen(ziel), null, 1.25);
-  }, [bausteine]);
+    s.fahrt = gsap.timeline()
+      .to(s.kamera, { ...zielKamera(ziel), duration: 1.05, ease: 'power3.inOut', onUpdate: kameraSetzen })
+      .call(zeigen, null, 0.74);
+  }, []);
+
+  const herauszoomen = () => {
+    const s = z.current;
+    s.fahrt = gsap.to(s.kamera, { x: s.w / 2, y: s.h / 2, s: 1, duration: 1, ease: 'power3.inOut', onUpdate: kameraSetzen, onComplete: () => { s.fahrt = null; } });
+  };
+
+  // Heraus: Die Karte steht nahe an der Kachel des zuletzt gelesenen Bereichs und zoomt zurück
+  const zuletzt = useRef(null);
+  useLayoutEffect(() => {
+    if (offen || !zuletzt.current) return;
+    const s = z.current;
+    const id = zuletzt.current;
+    zuletzt.current = null;
+    zurKarte();
+    s.ist = 2;
+    fadenSetzen(s.geo.gesamt);
+    s.kamera = { x: s.w / 2, y: s.h / 2, s: 1 };
+    kameraSetzen();
+    document.getElementById(`ort-${id}`).focus({ preventScroll: true });
+    if (ruhig()) return;
+    Object.assign(s.kamera, zielKamera(id));
+    kameraSetzen();
+    herauszoomen();
+  }, [offen]);
 
   // Der offene Bereich steht im Link (#projekte): direkt verschickbar, und «Zurück» im Browser zoomt heraus
-  const gehen = useCallback(id => {
+  const oeffnen = id => {
     if (z.current.fahrt) return;
-    const von = z.current.offen;
+    history.pushState(null, '', `#${id}`);
     fahren(id);
-    const url = id ? `#${id}` : '#karte';
-    if (id && !von) history.pushState(null, '', url);
-    else history.replaceState(null, '', url);
+  };
+  const zurueck = useCallback(() => {
+    if (z.current.fahrt) return;
+    history.replaceState(null, '', '#karte');
+    fahren(null);
   }, [fahren]);
+  const onBereich = useCallback(id => {
+    if (!z.current.offen || z.current.offen === id) return;
+    z.current.offen = id;
+    history.replaceState(null, '', `#${id}`);
+  }, []);
   useEffect(() => {
-    const onWechsel = () => fahren(ausHash(bausteine));
+    history.scrollRestoration = 'manual';
+    const onWechsel = () => {
+      const s = z.current;
+      const ziel = ausHash(bausteine);
+      // Mitten in einer Fahrt (die grosse Seite ist dann noch nicht da): von hier aus umkehren
+      if (s.fahrt) {
+        s.fahrt.kill();
+        s.fahrt = null;
+        s.offen = null;
+        if (!ziel) herauszoomen();
+      }
+      fahren(ziel);
+    };
     addEventListener('popstate', onWechsel);
-    if (z.current.offen) zurKarte();
     return () => removeEventListener('popstate', onWechsel);
   }, [bausteine, fahren]);
 
-  // Fokus zurück auf die Kachel, aus der man kommt
-  const zuletzt = useRef(offen);
-  useEffect(() => {
-    if (offen) zuletzt.current = offen;
-    else if (zuletzt.current && !z.current.offen) document.getElementById(`ort-${zuletzt.current}`)?.focus({ preventScroll: true });
-  }, [offen]);
-
   const k = inhalt.kacheln;
-  const i = bausteine.indexOf(offen);
-  const kachel = id => id && { id, titel: inhalt[id].kopf.nav };
-  const Inhalt = INHALTE[offen];
 
   return (
     <>
-      <main className="reise" id="top" inert={Boolean(offen)}>
+      <main className={`reise ${offen ? 'reise--dahinter' : ''}`} inert={Boolean(offen)}>
         <Hero inhalt={inhalt} profil={profil} erstesZiel="karte" />
         <section ref={strecke} className="strecke" aria-label="Übersicht">
           <div className="strecke__bild">
@@ -225,9 +242,12 @@ export default function FadenKarte({ inhalt, profil, bausteine }) {
                   const [x, y] = lagen(hoch)[n];
                   return (
                     <li key={id} className="ort" style={{ left: `${x}%`, top: `${y}%` }}>
-                      <button type="button" id={`ort-${id}`} onClick={() => gehen(id)}>
+                      <button type="button" id={`ort-${id}`} onClick={() => oeffnen(id)}>
                         <span className="ort__titel">{inhalt[id].kopf.nav}</span>
-                        <span className="ort__text">{k.texte[id]}</span>
+                        <span className="ort__text">{hoch ? k.kurz[id] : k.texte[id]}</span>
+                        <span className="ort__fenster" aria-hidden="true">
+                          <img src={`media/vorschau/${id}.webp`} alt="" />
+                        </span>
                       </button>
                     </li>
                   );
@@ -239,26 +259,10 @@ export default function FadenKarte({ inhalt, profil, bausteine }) {
         </section>
       </main>
       {offen && (
-        <Bereich
-          key={offen}
-          titel={inhalt[offen].kopf.titel}
-          name={inhalt[offen].kopf.nav}
-          vorher={kachel(bausteine[i - 1])}
-          nachher={kachel(bausteine[i + 1])}
-          onGehen={gehen}
-        >
-          <Inhalt inhalt={inhalt} />
-        </Bereich>
+        <Lesen inhalt={inhalt} bausteine={bausteine} start={offen} sprung={sprung} onBereich={onBereich} onZurueck={zurueck}>
+          {children}
+        </Lesen>
       )}
     </>
-  );
-}
-
-export function Knaeuel() {
-  return (
-    <svg viewBox="0 0 22 22">
-      <circle cx="11" cy="11" r="11" fill="var(--akzent)" />
-      <path d="M2 8c6-4 12-4 18 0M1 12c7-4 13-4 20 0M3 17c5-3 11-3 16 0M7 1c-2 6-2 14 1 20M14 1c3 6 3 13 1 20" fill="none" stroke="rgb(0 0 0 / 0.35)" strokeWidth="1" />
-    </svg>
   );
 }
