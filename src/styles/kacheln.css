@@ -301,7 +301,7 @@
   grid-template-columns: auto auto;
   justify-content: center;
   align-content: space-evenly;
-  gap: 0 6cqw;
+  gap: 0 4cqw;
 }
 .motiv--ikigaiwege > span {
   display: contents;
@@ -313,7 +313,7 @@
 .motiv--ikigaiwege strong {
   font-family: var(--font-titel);
   font-weight: var(--titel-gewicht);
-  font-size: min(11cqw, 25cqh);
+  font-size: min(9cqw, 25cqh);
   line-height: 1.1;
   color: var(--akzent);
 }
