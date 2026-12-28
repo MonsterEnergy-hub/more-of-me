@@ -3,7 +3,7 @@ import RoterFaden from '../sections/RoterFaden.jsx';
 
 // Die geöffnete Seite: alle Bereiche gross untereinander, gestartet beim angeklickten.
 // Man kann einfach weiterscrollen; «Übersicht» zoomt aus dem Bereich heraus, in dem man gerade liest.
-export default function Lesen({ inhalt, bausteine, start, sprung, onBereich, onZurueck, children }) {
+export default function Lesen({ inhalt, bausteine, orte, start, sprung, onBereich, onZurueck, children }) {
   const [aktiv, setAktiv] = useState(start);
   const leiste = useRef(null);
 
@@ -12,8 +12,9 @@ export default function Lesen({ inhalt, bausteine, start, sprung, onBereich, onZ
     if (!el) return;
     const oben = id === bausteine[0] ? 0 : el.getBoundingClientRect().top + scrollY - leiste.current.offsetHeight + 1;
     scrollTo({ top: oben, behavior });
-    el.querySelector('h2')?.setAttribute('tabindex', '-1');
-    el.querySelector('h2')?.focus({ preventScroll: true });
+    const fokus = el.querySelector('h2') || el;
+    fokus.setAttribute('tabindex', '-1');
+    fokus.focus({ preventScroll: true });
   };
 
   useLayoutEffect(() => {
@@ -27,8 +28,8 @@ export default function Lesen({ inhalt, bausteine, start, sprung, onBereich, onZ
     let raf = 0;
     const pruefen = () => {
       raf = 0;
-      let jetzt = bausteine[0];
-      for (const id of bausteine) if (document.getElementById(id).getBoundingClientRect().top < innerHeight * 0.4) jetzt = id;
+      let jetzt = orte[0];
+      for (const id of orte) if (document.getElementById(id).getBoundingClientRect().top < innerHeight * 0.4) jetzt = id;
       setAktiv(jetzt);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(pruefen); };
@@ -38,9 +39,12 @@ export default function Lesen({ inhalt, bausteine, start, sprung, onBereich, onZ
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('keydown', onTaste);
     return () => { removeEventListener('scroll', onScroll); removeEventListener('keydown', onTaste); cancelAnimationFrame(raf); };
-  }, [bausteine, onZurueck]);
+  }, [orte, onZurueck]);
 
   useEffect(() => onBereich(aktiv), [aktiv, onBereich]);
+
+  // Die Endstation gehört zum letzten Bereich und hat keinen eigenen Eintrag in der Leiste
+  const bereich = bausteine.includes(aktiv) ? aktiv : bausteine.at(-1);
 
   return (
     <div className="lesen">
@@ -53,7 +57,7 @@ export default function Lesen({ inhalt, bausteine, start, sprung, onBereich, onZ
             <li key={id}>
               <a
                 href={`#${id}`}
-                aria-current={id === aktiv || undefined}
+                aria-current={id === bereich || undefined}
                 onClick={e => { e.preventDefault(); springen(id, 'auto'); }}
               >
                 {inhalt[id].kopf.nav}
@@ -61,7 +65,7 @@ export default function Lesen({ inhalt, bausteine, start, sprung, onBereich, onZ
             </li>
           ))}
         </ul>
-        <span className="lesen__jetzt" aria-hidden="true">{inhalt[aktiv].kopf.nav}</span>
+        <span className="lesen__jetzt" aria-hidden="true">{inhalt[bereich].kopf.nav}</span>
       </nav>
       <main>
         <RoterFaden />

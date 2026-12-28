@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import Hero from '../sections/Hero.jsx';
 import Lesen, { Knaeuel } from './Lesen.jsx';
@@ -8,17 +8,26 @@ const NAH = 2.4; // Zoom, mit dem die Kamera dem Faden beim Scrollen anfangs fol
 
 const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const istHoch = () => innerWidth < 760 && innerHeight > innerWidth;
-const ausHash = bausteine => {
+// Wenig Platz in den Kacheln: kurze Texte, damit das kleine Fenster gross genug bleibt
+const istKnapp = () => istHoch() || innerHeight < 720;
+const ausHash = orte => {
   const id = location.hash.slice(1);
-  return bausteine.includes(id) ? id : null;
+  return orte.includes(id) ? id : null;
 };
 
 // Eine Reise am roten Faden: Startbildschirm, beim Scrollen folgt die Kamera dem Faden und zoomt heraus,
 // bis alle Bereiche als Karte sichtbar sind. Ein Klick zoomt durch das kleine Fenster der Kachel in die grosse Seite.
 // `children` sind die grossen Bereiche (gleiche Bausteine wie in der Scroll-Ansicht).
 export default function FadenKarte({ inhalt, profil, bausteine, children }) {
+  const schluss = inhalt.kontakt?.schluss;
+  // Orte auf der Karte: alle Bereiche und zuletzt die Endstation (der Schluss von «Kontakt», #ende)
+  const orte = useMemo(
+    () => (schluss && bausteine.at(-1) === 'kontakt' ? [...bausteine, 'ende'] : bausteine),
+    [bausteine, schluss],
+  );
   const [hoch, setHoch] = useState(istHoch);
-  const [offen, setOffen] = useState(() => ausHash(bausteine));
+  const [knapp, setKnapp] = useState(istKnapp);
+  const [offen, setOffen] = useState(() => ausHash(orte));
   const [sprung, setSprung] = useState(() => ({ id: offen }));
   const strecke = useRef(null);
   const welt = useRef(null);
@@ -66,7 +75,7 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
   // Kamera, bei der das kleine Fenster der Kachel den Bildschirm füllt
   const zielKamera = id => {
     const { w, h, geo } = z.current;
-    const [mx, my] = geo.punkte[bausteine.indexOf(id)];
+    const [mx, my] = geo.punkte[orte.indexOf(id)];
     const kachel = document.getElementById(`ort-${id}`);
     const f = kachel.querySelector('.ort__fenster');
     const gross = f?.offsetHeight > 0;
@@ -86,7 +95,8 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
       s.w = welt.current.offsetWidth;
       s.h = welt.current.offsetHeight;
       setHoch(istHoch());
-      s.geo = fadenBauen(s.w, s.h, bausteine.length, istHoch());
+      setKnapp(istKnapp());
+      s.geo = fadenBauen(s.w, s.h, orte.length, istHoch());
       faden.current.setAttribute('d', s.geo.d);
       s.geo.gesamt = faden.current.getTotalLength();
       faden.current.style.strokeDasharray = s.geo.gesamt;
@@ -108,7 +118,7 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
     ro.observe(welt.current);
     layout();
     return () => ro.disconnect();
-  }, [bausteine]);
+  }, [orte]);
 
   // Scrollen: weich nachziehen, damit auch grobe Mausräder ruhig wirken
   useEffect(() => {
@@ -208,7 +218,7 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
     history.scrollRestoration = 'manual';
     const onWechsel = () => {
       const s = z.current;
-      const ziel = ausHash(bausteine);
+      const ziel = ausHash(orte);
       // Mitten in einer Fahrt (die grosse Seite ist dann noch nicht da): von hier aus umkehren
       if (s.fahrt) {
         s.fahrt.kill();
@@ -220,7 +230,7 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
     };
     addEventListener('popstate', onWechsel);
     return () => removeEventListener('popstate', onWechsel);
-  }, [bausteine, fahren]);
+  }, [orte, fahren]);
 
   const k = inhalt.kacheln;
 
@@ -238,13 +248,28 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
                 <p>{k.einladung}</p>
               </div>
               <ol className="welt__orte">
-                {bausteine.map((id, n) => {
+                {orte.map((id, n) => {
                   const [x, y] = lagen(hoch)[n];
+                  if (id === 'ende') {
+                    return (
+                      <li key={id} className="ort ort--ende" style={{ left: `${x}%`, top: `${y}%` }}>
+                        <button type="button" id="ort-ende" onClick={() => oeffnen(id)}>
+                          <span className="ort__schluss">
+                            <span className="ort__marke">{schluss.label}</span>
+                            <span className="ort__titel">{schluss.satz}</span>
+                          </span>
+                          {schluss.hoehepunkte?.map(([zahl, text]) => (
+                            <span key={text} className="ort__zahl"><strong>{zahl}</strong> {text}</span>
+                          ))}
+                        </button>
+                      </li>
+                    );
+                  }
                   return (
                     <li key={id} className="ort" style={{ left: `${x}%`, top: `${y}%` }}>
                       <button type="button" id={`ort-${id}`} onClick={() => oeffnen(id)}>
                         <span className="ort__titel">{inhalt[id].kopf.nav}</span>
-                        <span className="ort__text">{hoch ? k.kurz[id] : k.texte[id]}</span>
+                        <span className="ort__text">{knapp ? k.kurz[id] : k.texte[id]}</span>
                         <span className="ort__fenster" aria-hidden="true">
                           <img src={`media/vorschau/${id}.webp`} alt="" />
                         </span>
@@ -259,7 +284,7 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
         </section>
       </main>
       {offen && (
-        <Lesen inhalt={inhalt} bausteine={bausteine} start={offen} sprung={sprung} onBereich={onBereich} onZurueck={zurueck}>
+        <Lesen inhalt={inhalt} bausteine={bausteine} orte={orte} start={offen} sprung={sprung} onBereich={onBereich} onZurueck={zurueck}>
           {children}
         </Lesen>
       )}
