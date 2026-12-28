@@ -63,7 +63,7 @@
 /* ---- Strecke: die Karte bleibt stehen, während man scrollt ---- */
 .strecke {
   position: relative;
-  height: 320svh;
+  height: 210svh;
 }
 .strecke__bild {
   position: sticky;
@@ -131,7 +131,7 @@
 }
 .ort {
   position: absolute;
-  width: min(19.5%, 22rem);
+  width: var(--b);
   translate: -50% -50%;
 }
 .ort > button {
@@ -140,8 +140,7 @@
   flex-direction: column;
   gap: 0.35rem;
   width: 100%;
-  height: 28svh;
-  min-height: 7.5rem;
+  height: var(--h);
   overflow: hidden;
   padding: clamp(0.6rem, 1.1vw, 1rem);
   border: 1px solid var(--linie);
@@ -182,6 +181,12 @@
     animation: faden-zittern 0.9s ease-out;
   }
 }
+/* Ohne Maus: Die Kachel schüttelt sich einmal, wenn der Faden bei ihr ankommt */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .ort--da > button {
+    animation: faden-wackeln 0.6s ease;
+  }
+}
 @keyframes faden-zittern {
   0%, 100% { transform: none; }
   15% { transform: translate(-2px, 5px); }
@@ -198,8 +203,8 @@
   line-height: 1.1;
 }
 .ort__text {
-  font-size: clamp(0.8rem, 1.02vw, 0.98rem);
-  line-height: 1.38;
+  font-size: clamp(0.88rem, 1.12vw, 1.15rem);
+  line-height: 1.32;
   color: var(--text-leise);
 }
 /* Kleines Fenster: so sieht der Bereich innen aus */
@@ -212,22 +217,109 @@
   border-radius: 8px;
   background: var(--grund);
 }
-.ort__fenster img {
+.ort__nr {
+  position: absolute;
+  right: clamp(0.6rem, 1.1vw, 1rem);
+  top: clamp(0.6rem, 1.1vw, 1rem);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--akzent);
+}
+
+/* ---- Motive: ein starkes Bild pro Kachel, Grösse richtet sich nach dem Fenster ---- */
+.ort__fenster {
+  container-type: size;
+}
+.motiv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqw;
   width: 100%;
   height: 100%;
+  padding: 0 5cqw;
+  font-size: clamp(0.62rem, min(6cqw, 13cqh), 1rem);
+  line-height: 1.25;
+  color: var(--text-leise);
+}
+.motiv__satz,
+.motiv__zahl strong,
+.motiv--worte {
+  font-family: var(--font-titel);
+  font-weight: var(--titel-gewicht);
+  color: var(--akzent);
+}
+.motiv--ikigai svg {
+  flex: 0 0 auto;
+  height: 92%;
+}
+.motiv--ikigai circle {
+  fill: color-mix(in srgb, var(--akzent) 13%, transparent);
+  stroke: var(--akzent);
+  stroke-width: 0.8;
+}
+.motiv--ikigai .motiv__punkt {
+  fill: var(--akzent);
+}
+.motiv--ikigai .motiv__satz {
+  font-size: min(10cqw, 21cqh);
+  line-height: 1.05;
+}
+.motiv--zahlen {
+  justify-content: space-evenly;
+}
+.motiv__zahl {
+  display: grid;
+  gap: 0.2em;
+  text-align: center;
+}
+.motiv__zahl strong {
+  font-size: min(15cqw, 54cqh);
+  line-height: 0.9;
+  white-space: nowrap;
+}
+.motiv__zahl:first-child:not(:last-child) strong {
+  font-size: min(24cqw, 60cqh);
+}
+.motiv--zitat {
+  flex-direction: column;
+  gap: 0.4em;
+  text-align: center;
+}
+.motiv--zitat .motiv__satz {
+  font-style: var(--kursiv);
+  font-size: min(12cqw, 26cqh);
+  line-height: 1.05;
+}
+.motiv--worte {
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0 0.7em;
+  font-size: max(0.75rem, min(10.5cqw, 23cqh));
+  line-height: 1.15;
+}
+.motiv--worte span:nth-child(even) {
+  color: var(--text);
+}
+.motiv--bild {
+  padding: 0;
+  object-fit: contain;
+}
+.motiv--fotos {
+  gap: 3px;
+  padding: 0;
+}
+.motiv--fotos img {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
   object-fit: cover;
-  object-position: top left;
 }
 /* Endstation: flache Kachel unten, links davor liegt das Knäuel */
-.ort--ende {
-  width: 73%;
-}
 .ort--ende > button {
   flex-direction: row;
   align-items: center;
   gap: clamp(1rem, 2.6vw, 2.6rem);
-  height: 12.5svh;
-  min-height: 4.2rem;
   padding-block: 0.4rem;
 }
 .ort__schluss {
@@ -263,12 +355,7 @@
   }
 }
 @media (max-width: 759px) and (orientation: portrait) {
-  .ort {
-    width: 42.5%;
-  }
   .ort > button {
-    height: 16.4svh;
-    min-height: 0;
     gap: 0.2rem;
   }
   .ort__titel {
@@ -277,13 +364,6 @@
   .ort__text {
     font-size: 0.78rem;
     line-height: 1.3;
-  }
-  .ort--ende {
-    width: 82%;
-  }
-  .ort--ende > button {
-    height: 9.4svh;
-    min-height: 0;
   }
   .ort__schluss {
     gap: 0.1rem;
@@ -299,9 +379,6 @@
   }
 }
 @media (max-width: 759px) and (orientation: portrait) and (max-height: 720px) {
-  .ort__fenster {
-    display: none;
-  }
   .ort > button {
     padding: 0.45rem 0.55rem;
   }
@@ -331,11 +408,51 @@
   }
 }
 
+/* ---- Aufklappbare Details in der grossen Seite ---- */
+.mehrdetails > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  color: var(--akzent);
+  font-size: 0.95rem;
+  cursor: pointer;
+  list-style: none;
+}
+.mehrdetails > summary::-webkit-details-marker {
+  display: none;
+}
+.mehrdetails > summary::before {
+  content: '+';
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  line-height: 1.35rem;
+  text-align: center;
+}
+.mehrdetails[open] > summary::before {
+  content: '−';
+}
+.mehrdetails[open] > summary {
+  margin-bottom: 0.75rem;
+}
+@media (max-width: 759px) {
+  .lesen .galerie {
+    columns: 2;
+    column-gap: 0.6rem;
+  }
+  .lesen .galerie__stueck {
+    margin-bottom: 0.6rem;
+  }
+}
+
 /* ---- Geöffnete Seite: alle Bereiche gross, man scrollt einfach weiter ---- */
 .reise--dahinter .hero {
   display: none;
 }
-.reise--dahinter .strecke {
+/* stärker als «main > *» in base.css, sonst bleibt über der grossen Seite ein ganzer Bildschirm stehen */
+.reise.reise--dahinter > .strecke {
   position: fixed;
   inset: 0;
   height: 100svh;

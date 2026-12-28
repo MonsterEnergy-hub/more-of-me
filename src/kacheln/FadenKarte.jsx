@@ -2,14 +2,15 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { gsap } from 'gsap';
 import Hero from '../sections/Hero.jsx';
 import Lesen, { Knaeuel } from './Lesen.jsx';
+import Motiv from './Motiv.jsx';
 import { fadenBauen, klemmen, lagen, mischen, weich } from './karte.js';
 
 const NAH = 2.4; // Zoom, mit dem die Kamera dem Faden beim Scrollen anfangs folgt
 
 const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const istHoch = () => innerWidth < 760 && innerHeight > innerWidth;
-// Wenig Platz in den Kacheln: kurze Texte, damit das kleine Fenster gross genug bleibt
-const istKnapp = () => istHoch() || innerHeight < 720;
+// Wenig Platz in den Kacheln: kurze Texte
+const istKnapp = () => istHoch() || innerHeight < 740;
 const ausHash = orte => {
   const id = location.hash.slice(1);
   return orte.includes(id) ? id : null;
@@ -249,10 +250,11 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
               </div>
               <ol className="welt__orte">
                 {orte.map((id, n) => {
-                  const [x, y] = lagen(hoch)[n];
+                  const [x, y, breite, hoehe] = lagen(hoch)[n];
+                  const lage = { left: `${x}%`, top: `${y}%`, '--b': `${breite}%`, '--h': `${hoehe}svh` };
                   if (id === 'ende') {
                     return (
-                      <li key={id} className="ort ort--ende" style={{ left: `${x}%`, top: `${y}%` }}>
+                      <li key={id} className="ort ort--ende" style={lage}>
                         <button type="button" id="ort-ende" onClick={() => oeffnen(id)}>
                           <span className="ort__schluss">
                             <span className="ort__marke">{schluss.label}</span>
@@ -266,12 +268,13 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
                     );
                   }
                   return (
-                    <li key={id} className="ort" style={{ left: `${x}%`, top: `${y}%` }}>
+                    <li key={id} className="ort" style={lage}>
                       <button type="button" id={`ort-${id}`} onClick={() => oeffnen(id)}>
+                        <span className="ort__nr">{String(n + 1).padStart(2, '0')}</span>
                         <span className="ort__titel">{inhalt[id].kopf.nav}</span>
                         <span className="ort__text">{knapp ? k.kurz[id] : k.texte[id]}</span>
                         <span className="ort__fenster" aria-hidden="true">
-                          <img src={`media/vorschau/${id}.webp`} alt="" />
+                          <Motiv id={id} inhalt={inhalt} />
                         </span>
                       </button>
                     </li>

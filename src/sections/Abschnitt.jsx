@@ -33,6 +33,17 @@ export function Einblenden({ children, delay = 0, className }) {
   );
 }
 
+// Auf der Karten-Ansicht startet jeder Eintrag kurz; Details öffnen sich auf Klick. Sonst steht alles offen da.
+export function Mehr({ zu, titel, children }) {
+  if (!zu) return children;
+  return (
+    <details className="mehrdetails">
+      <summary>{titel}</summary>
+      {children}
+    </details>
+  );
+}
+
 // Hard Skills, Soft Skills und Denkweise: bei jeder Station und jedem Projekt gleich dargestellt
 export function Skills({ hard, soft, denkweise }) {
   return (

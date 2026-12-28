@@ -28,16 +28,6 @@ const andrew = {
     titel: 'Wohin zuerst?',
     einladung: 'Kachel antippen und hineinzoomen',
     texte: {
-      profil: 'Mein Ikigai, mein Sweet Spot und die Frage, was aus einem Produkt eine echte Marke macht.',
-      erfahrung: 'Events bei Noii, HR bei Mercer, Empfang bei AMAG, ein Zug mit 40 Soldaten: sieben Stationen mit Zahlen und Zitaten.', // [Q05][Q09][Q11][Q18]
-      projekte: 'Bachelorarbeit mit Merbag, Werbepitch für Swisstransplant, ein Online-Experiment, eine eigene App und ein App-Konzept.', // [Q12]–[Q15][Q19]
-      stimmen: 'Fünf wörtliche Aussagen aus Arbeitszeugnissen, unter anderem von Batmaid, Noii und Mercer.', // [Q05][Q06][Q11]
-      ausbildung: 'Business Psychology an der HSLU mit Schnitt 5.0, davor die Universität Zürich. Mit ausgewählten Modulen und Noten.', // [Q03][Q16]
-      skills: 'Von SPSS und Qualtrics über SAP bis Swift, dazu Deutsch, Englisch und Französisch.', // [Q03][Q19]
-      mehr: 'Kochen, Wandern, Motorrad und Bouldern: Fotos und Videos aus dem Leben neben dem Lebenslauf.', // [Q01]
-      kontakt: 'Ab wann ich verfügbar bin, warum ich an die HSLU gewechselt habe und wie ich im Team arbeite.',
-    },
-    kurz: {
       profil: 'Was mich antreibt, was ich gut kann und wohin ich will.',
       erfahrung: 'Sieben Stationen, von Dating-Events bis Armee.', // [Q05][Q09]
       projekte: 'Fünf Arbeiten, von der Bachelorarbeit bis zur eigenen App.', // [Q14][Q19]
@@ -47,6 +37,27 @@ const andrew = {
       mehr: 'Kochen, Berge, Motorrad: Fotos und Videos.', // [Q01]
       kontakt: 'Ab wann ich verfügbar bin und Antworten auf typische Fragen.',
     },
+    // Handy und niedrige Bildschirme: eine Zeile, damit das Motiv gross bleibt
+    kurz: {
+      profil: 'Was mich antreibt',
+      erfahrung: 'Von Events bis Armee', // [Q05][Q09]
+      projekte: 'Fünf Arbeiten',
+      stimmen: 'Aus den Zeugnissen',
+      ausbildung: 'Business Psychology', // [Q03]
+      skills: 'Von SPSS bis Swift', // [Q03][Q19]
+      mehr: 'Kochen und Motorrad', // [Q01]
+      kontakt: 'Fragen und Antworten',
+    },
+    // Was gross in der Kachel steht. Kompass und Stimmen holen Text direkt aus ihrem Bereich.
+    motive: {
+      erfahrung: [['100', 'Gäste an Events'], ['40', 'Soldaten geführt']], // Korrektur Jana 21.12.2026, [Q09]
+      projekte: { bild: 'media/projekte/lifesaver-claim.webp', grund: '#14172b' }, // [Q13]
+      stimmen: 1, // Nummer in stimmen.liste, ab 0
+      ausbildung: ['5.0', 'Schnitt an der HSLU'], // [Q16]
+      skills: ['SPSS', 'Qualtrics', 'Excel', 'Miro', 'SAP', 'Swift'], // [Q03][Q19]
+      mehr: ['media/mensch/see.webp', 'media/mensch/motorrad.webp', 'media/mensch/kochen.webp'],
+      kontakt: ['Feb/März 2027', 'zu 100 % verfügbar'], // Jana 24.12.2026
+    },
   },
 
   profil: {
@@ -54,12 +65,12 @@ const andrew = {
     kernsatz: 'Modelle und Zahlen zeigen, was passiert. Die Psychologie erklärt, warum.', // [Q01][Q03]
     nordstern:
       'Ich möchte verstehen, was Menschen und Marken verbindet, daraus starke Erlebnisse und Partnerschaften entwickeln und damit wirtschaftlichen Erfolg schaffen.', // [Q02]
-    // Ikigai aus dem Karriere-Kompass [Q02]
+    // Ikigai aus der Auswertung vom 28.12.2026 [Q41]. Lohn, Familie und Schwächen gehören nicht auf die Seite.
     ikigai: [
-      { feld: 'Was mich begeistert', kurz: 'Begeisterung', text: 'Sport, Events, Musik, Lifestyle, Luxus und Automotive. Vor allem Marken und die Menschen, die sie erleben.' },
-      { feld: 'Was ich gut kann', kurz: 'Können', text: 'Organisieren, kommunizieren, führen, vernetzen und präsentieren. Laut Zeugnissen «sehr gut strukturiert» und auch in stressigen Situationen mit Überblick.' } /* [Q05][Q07] */,
-      { feld: 'Was die Welt braucht', kurz: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, starke Partnerschaften, emotionale Kundenbeziehungen und gute Führung. Mein Experiment zeigt: Aufrichtige Marken wirken, nach innen wie nach aussen.' } /* [Q12] */,
-      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Markenstrategie, Brand Experience, Marketing, Business Development und Projektleitung. Erprobt an Events mit bis zu 100 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' } /* [Q05][Q13][Q14] */,
+      { feld: 'Was mich begeistert', kurz: 'Begeisterung', text: 'Verstehen, was Menschen bewegt, und daraus etwas Erlebbares machen: mit Marken, an Events, beim Sport und im Abenteuer.' },
+      { feld: 'Was ich gut kann', kurz: 'Können', text: 'Menschen verstehen, die Perspektive wechseln, kritisch prüfen und auf allen Hierarchiestufen kommunizieren. Auch unter Zeitdruck.' },
+      { feld: 'Was die Welt braucht', kurz: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, echte Begegnungen, gute Führung und Lösungen, die den Menschen unter dem Strich nützen.' },
+      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Marken- und Kampagnenkonzepte, Consumer Insights, Customer Experience und Events. Erprobt an Events mit bis zu 100 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' }, // [Q05][Q13][Q14]
     ],
     sweetSpot: 'Brand Strategy & Experience',
     staerke: '', // gestrichen (Jana 19.12.2026)
@@ -390,7 +401,7 @@ const andrew = {
       ['Wie arbeitet Andrew im Team?', '33 Gruppenprojekte im Studium. Academic Work schreibt im Zeugnis von einer «eigenständigen, aufgeschlossenen und teamfähigen Arbeitsweise».'], // [Q01][Q18]
     ],
     frage: 'Wo würde ein psychologischer Blick in Ihrem Team am meisten bewirken?',
-    text: 'Ich freue mich auf ein Gespräch.',
+    text: 'Ich freue mich auf ein Gespräch. Meine Kontaktdaten finden Sie in der Bewerbung.',
     // Peak-End: Das Ende bündelt die Höhepunkte und gibt den Faden an die Leserin oder den Leser weiter
     schluss: {
       label: 'Das Ende vom roten Faden',

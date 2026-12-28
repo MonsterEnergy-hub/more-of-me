@@ -49,7 +49,7 @@ export default function App() {
   if (profil.ansicht === 'karte') {
     return (
       <>
-        {!introDone && <YarnIntro onComplete={() => setIntroDone(true)} />}
+        {!introDone && <YarnIntro ton="hell" onComplete={() => setIntroDone(true)} />}
         <FadenKarte inhalt={inhalt} profil={profil} bausteine={liste}>{bereiche}</FadenKarte>
       </>
     );

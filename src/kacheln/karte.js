@@ -1,32 +1,41 @@
 // Geometrie der Karte: Lage der Kacheln (in Prozent des Bildschirms) und der Faden, der sie verbindet.
 // Breit: Reihe 1 läuft nach rechts, Reihe 2 zurück nach links. Hoch (Handy): Schlangenlinie über zwei Spalten.
-// Die letzte Lage ist die Endstation, eine flache, breite Kachel ganz unten.
-const BREIT = [[11.5, 32.5], [37, 34.5], [63, 32], [88.5, 31], [88.5, 66], [63, 63.5], [37, 65.5], [11.5, 64.5], [55, 91]];
-const HOCH = [[24.5, 22.8], [75.5, 24.8], [75.5, 43.2], [24.5, 41.2], [24.5, 59.6], [75.5, 61.6], [75.5, 80], [24.5, 78], [56, 94]];
+// Je Kachel: Mitte x, Mitte y, Breite, Höhe. Erfahrung und Projekte sind grösser, weil sie für eine Bewerbung
+// am meisten zählen. Die letzte Lage ist die Endstation, eine flache, breite Kachel ganz unten.
+const BREIT = [
+  [10.5, 32.5, 17, 27], [35.2, 34, 23, 30], [64.4, 33, 26, 32], [90, 32.5, 16, 24],
+  [88, 64.5, 20, 26], [64.4, 65.5, 18, 23], [38.2, 67, 25, 29], [11.5, 64.5, 19, 25],
+  [55, 91, 73, 12.5],
+];
+const HOCH = [
+  [24.5, 22.8, 42.5, 16.4], [75.5, 25.6, 42.5, 18.6], [75.5, 46.2, 42.5, 18.6], [24.5, 41.2, 42.5, 16.4],
+  [24.5, 59.6, 42.5, 16.4], [75.5, 64.2, 42.5, 13.8], [75.5, 80.6, 42.5, 15.4], [24.5, 78, 42.5, 16.4],
+  [56, 94, 82, 9.4],
+];
 
 // Wo der Faden zwischen den Kacheln liegt, von Hand gesetzt: mal hängt er durch, mal ist er fast gespannt,
 // mal zieht er leicht schräg. Bewusst unregelmässig, wie ein echter Faden. Erste Zeile: Weg vom oberen Rand
 // zur ersten Kachel, letzte Zeile: Weg zum Knäuel an der Endstation.
 const WEGE_BREIT = [
-  [[50, 0], [48.6, 6], [40, 11.2], [28, 10.4], [18, 14.5]],
-  [[23, 44]],
-  [[49.6, 30]],
-  [[76.4, 38.5]],
-  [[90.4, 48.5]],
-  [[75, 61]],
-  [[51.4, 74]],
-  [[24.6, 67.8]],
+  [[50, 0], [48.6, 6], [40, 11.2], [28, 10.4], [17, 14.5]],
+  [[21.4, 42]],
+  [[49, 30.5]],
+  [[79.8, 39.5]],
+  [[91.4, 48]],
+  [[75.6, 60.5]],
+  [[53, 74]],
+  [[23.4, 68.5]],
   [[9.4, 81], [10.6, 89.4], [17.6, 91.6]],
 ];
 const WEGE_HOCH = [
   [[50, 0], [49.4, 3.4], [40, 7], [28, 9.6]],
   [[50, 26.4]],
-  [[79, 34]],
-  [[50, 39.6]],
+  [[79, 35.8]],
+  [[50, 41.6]],
   [[18.5, 50.4]],
   [[50, 63.4]],
-  [[71, 70.8]],
-  [[50, 76.8]],
+  [[71, 72]],
+  [[50, 77.4]],
   [[17, 87.4], [6.6, 90.6], [8.6, 94.4]],
 ];
 

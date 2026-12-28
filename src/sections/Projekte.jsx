@@ -1,10 +1,14 @@
 import { useRef, useState } from 'react';
-import { Abschnitt, Einblenden, Skills } from './Abschnitt.jsx';
+import { Abschnitt, Einblenden, Mehr, Skills } from './Abschnitt.jsx';
+
+// Diese Zeilen stehen immer offen da, der Rest klappt in der Karten-Ansicht auf
+const KERN = ['Ziel', 'Ergebnis'];
 
 // Projekte als redaktionelle Reihen: links Nummer und Titel, rechts Frage, Vorgehen, Ergebnis
 // und der Hintergrund. Der rote Faden läuft durch jede Projektnummer.
-export default function Projekte({ nummer, inhalt, betont }) {
+export default function Projekte({ nummer, inhalt, profil, betont }) {
   const p = inhalt.projekte;
+  const kurz = profil.ansicht === 'karte';
   const [gross, setGross] = useState(null);
   const dialog = useRef(null);
   const zeigen = b => { setGross(b); dialog.current?.showModal(); };
@@ -32,21 +36,17 @@ export default function Projekte({ nummer, inhalt, betont }) {
               ))}
             </Einblenden>
             <Einblenden delay={0.08} className="projekt__koerper">
-              <dl className="projekt__fall">
-                {x.fall.map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
+              <Fall zeilen={kurz ? x.fall.filter(([k]) => KERN.includes(k)) : x.fall} />
+              <Mehr zu={kurz} titel="Vorgehen, Nutzen und Skills">
+                {kurz && <Fall zeilen={x.fall.filter(([k]) => !KERN.includes(k))} />}
+                {x.details?.length > 0 && (
+                  <div className="projekt__details">
+                    <p className="skillzeile__titel">Hintergrund</p>
+                    <ul>{x.details.map(d => <li key={d}>{d}</li>)}</ul>
                   </div>
-                ))}
-              </dl>
-              {x.details?.length > 0 && (
-                <div className="projekt__details">
-                  <p className="skillzeile__titel">Hintergrund</p>
-                  <ul>{x.details.map(d => <li key={d}>{d}</li>)}</ul>
-                </div>
-              )}
-              <Skills hard={x.hard} soft={x.soft} denkweise={x.denkweise} />
+                )}
+                <Skills hard={x.hard} soft={x.soft} denkweise={x.denkweise} />
+              </Mehr>
             </Einblenden>
             {i < liste.length - 1 && (
               <>
@@ -68,5 +68,18 @@ export default function Projekte({ nummer, inhalt, betont }) {
         </Einblenden>
       )}
     </Abschnitt>
+  );
+}
+
+function Fall({ zeilen }) {
+  return (
+    <dl className="projekt__fall">
+      {zeilen.map(([k, v]) => (
+        <div key={k}>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
