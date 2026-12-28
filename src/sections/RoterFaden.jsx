@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react';
 // knapp vor dem Blick der Leserin. Sie läuft durch jeden Knoten ([data-faden]): Abschnitte,
 // Stationen, den Sweet Spot im Ikigai und die Projektnummern.
 // Dazu das Wollknäuel rechts als Scrollbalken. Idee aus Janas Vorlage «Ravel».
-// `rolle` ({ y(), hoehe() }) sagt, wie weit und worin gescrollt ist; ohne Angabe ist es das Fenster.
+// `rolle` ({ y(), hoehe(), ruht(), gesprungen() }) sagt, wie weit und worin gescrollt ist, ob die Seite gerade
+// unsichtbar ist und ob sie eben zu einem Bereich gesprungen ist; ohne Angabe ist es das Fenster.
 export default function RoterFaden({ rolle }) {
   const svgRef = useRef(null);
   const railRef = useRef(null);
@@ -110,7 +111,7 @@ export default function RoterFaden({ rolle }) {
       if (ruhig.matches) path.style.strokeDashoffset = 0;
       else {
         // Weich nachziehen und Tempo begrenzen: in Kurven wächst der Faden sonst schneller, als man scrollt
-        if (ist === null || Math.abs(soll - ist) > 2500) ist = soll;
+        if (ist === null || rolle?.gesprungen() || Math.abs(soll - ist) > 2500) ist = soll;
         const d = soll - ist;
         ist += Math.sign(d) * Math.min(Math.abs(d) * 0.12, 14);
         if (Math.abs(soll - ist) < 0.5) ist = soll;
@@ -134,15 +135,15 @@ export default function RoterFaden({ rolle }) {
       const p = max > 0 ? Math.min(1, Math.max(0, stand() / max)) : 0;
       ball.style.transform = `translateY(${p * rail.clientHeight}px) rotate(${p * 900}deg)`;
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(zeichnen); };
+    const onScroll = () => { if (!raf && !rolle?.ruht()) raf = requestAnimationFrame(zeichnen); };
 
     const ro = new ResizeObserver(() => layout());
     ro.observe(main);
-    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('scroll', onScroll, { passive: true, capture: true }); // capture: auch, wenn das Blatt selbst scrollt
     addEventListener('load', layout);
     document.fonts?.ready.then(layout);
     layout();
-    return () => { ro.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('load', layout); cancelAnimationFrame(raf); cancelAnimationFrame(weich); };
+    return () => { ro.disconnect(); removeEventListener('scroll', onScroll, { capture: true }); removeEventListener('load', layout); cancelAnimationFrame(raf); cancelAnimationFrame(weich); };
   }, [rolle]);
 
   return (

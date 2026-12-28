@@ -4,15 +4,20 @@ import RoterFaden from '../sections/RoterFaden.jsx';
 // Die geöffnete Seite: alle Bereiche gross untereinander, gestartet beim angeklickten.
 // Man kann einfach weiterscrollen; «Übersicht» zoomt aus dem Bereich heraus, in dem man gerade liest.
 // Während der Zoomfahrt (`flug`) ist die Seite ein festes Blatt so gross wie der Bildschirm, das die Karte
-// verkleinert und bewegt. Gescrollt ist dann das Blatt selbst (`seite`) statt das Fenster.
-export default function Lesen({ inhalt, bausteine, orte, start, sprung, flug, blatt, seite, onBereich, onZurueck, onStart, children }) {
+// verkleinert und bewegt. Auf der Karte liegt dieses Blatt unsichtbar bereit (`bereit`). Gescrollt ist dann das Blatt selbst (`seite`) statt das Fenster.
+export default function Lesen({ inhalt, bausteine, orte, start, sprung, bereit, flug, blatt, seite, onBereich, onZurueck, onStart, children }) {
   const [aktiv, setAktiv] = useState(start);
   const leiste = useRef(null);
   const imFlug = useRef(flug);
   imFlug.current = flug;
+  const ruht = useRef(bereit);
+  ruht.current = bereit;
+  const gesprungen = useRef(false); // im Blatt: der Faden steht sofort am neuen Ort, statt nachzuziehen
   const rolle = useMemo(() => ({
     y: () => (imFlug.current ? seite.current.scrollTop : scrollY),
     hoehe: () => seite.current?.scrollHeight ?? 0,
+    ruht: () => ruht.current,
+    gesprungen: () => { const g = gesprungen.current; gesprungen.current = false; return g; },
   }), [seite]);
 
   const springen = (id, behavior = 'instant') => {
@@ -20,12 +25,15 @@ export default function Lesen({ inhalt, bausteine, orte, start, sprung, flug, bl
     if (!el) return;
     const oben = id === bausteine[0] ? 0 : el.getBoundingClientRect().top + rolle.y() - leiste.current.offsetHeight + 1;
     (imFlug.current ? seite.current : window).scrollTo({ top: oben, behavior });
+    gesprungen.current = imFlug.current;
     const fokus = el.querySelector('h2') || el;
     fokus.setAttribute('tabindex', '-1');
     fokus.focus({ preventScroll: true });
   };
 
   useLayoutEffect(() => {
+    if (!sprung.id) return;
+    setAktiv(sprung.id);
     springen(sprung.id);
     // Beim direkten Aufruf verschieben nachgeladene Schriften den Text: dann nochmals ausrichten
     const y = scrollY;
@@ -94,7 +102,7 @@ export default function Lesen({ inhalt, bausteine, orte, start, sprung, flug, bl
   const bereich = bausteine.includes(aktiv) ? aktiv : bausteine.at(-1);
 
   return (
-    <div ref={blatt} className={`blatt ${flug ? 'blatt--flug' : ''}`}>
+    <div ref={blatt} className={`blatt ${flug ? 'blatt--flug' : ''} ${bereit ? 'blatt--bereit' : ''}`}>
       <div ref={seite} className="lesen">
         <nav ref={leiste} className="lesen__leiste" aria-label="Bereiche">
           <button type="button" className="lesen__zurueck" onClick={onZurueck}>

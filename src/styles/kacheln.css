@@ -7,19 +7,39 @@
   z-index: 2147483000;
   overflow: hidden;
   background: var(--grund);
+  will-change: opacity;
   pointer-events: none;
 }
-.wollintro--blendet {
-  background: transparent;
+.wollintro--voll {
+  background: var(--akzent);
 }
-.wollintro canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transition: opacity var(--dauer) ease;
+/* Solange nichts von der Seite zu sehen ist, muss der Browser sie auch nicht zeichnen */
+.wollintro:not(.wollintro--voll) ~ * {
+  visibility: hidden;
 }
-.wollintro--blendet canvas {
+.wollintro__faden {
+  position: absolute;
+  inset: 0;
+}
+.wollintro__ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate3d(-100vw, 0, 0);
+  will-change: transform;
+}
+.wollintro__ball > div {
+  will-change: transform;
+}
+.wollintro__ball canvas,
+.wollintro__ball span {
+  position: absolute;
+}
+.wollintro__ball span {
+  border-radius: 50%;
+  background: var(--akzent);
   opacity: 0;
+  will-change: opacity;
 }
 
 /* ---- Startbildschirm: alles samt Wollknäuel auf einem Bildschirm ---- */
@@ -590,6 +610,9 @@
   will-change: transform, opacity;
   pointer-events: none;
 }
+.blatt--bereit {
+  visibility: hidden;
+}
 .blatt--flug .lesen {
   height: 100%;
   overflow: hidden;
@@ -598,7 +621,7 @@
   will-change: transform;
 }
 .welt--fahrt .ort--ziel .ort__fenster > * {
-  opacity: var(--motiv, 1);
+  will-change: opacity;
 }
 .lesen__anfang {
   position: absolute;
