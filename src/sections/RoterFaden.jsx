@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react';
 // knapp vor dem Blick der Leserin. Sie läuft durch jeden Knoten ([data-faden]): Abschnitte,
 // Stationen, den Sweet Spot im Ikigai und die Projektnummern.
 // Dazu das Wollknäuel rechts als Scrollbalken. Idee aus Janas Vorlage «Ravel».
-export default function RoterFaden() {
+// `rolle` ({ y(), hoehe() }) sagt, wie weit und worin gescrollt ist; ohne Angabe ist es das Fenster.
+export default function RoterFaden({ rolle }) {
   const svgRef = useRef(null);
   const railRef = useRef(null);
 
@@ -15,11 +16,11 @@ export default function RoterFaden() {
     const rail = railRef.current;
     const ball = rail.firstElementChild;
     const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+    const stand = () => (rolle ? rolle.y() : scrollY);
     let len = 0, proben = [], top = 0, raf = 0, halte = [], ist = null, weich = 0;
 
     const layout = () => {
-      const mb = main.getBoundingClientRect();
-      top = mb.top + scrollY;
+      top = rolle ? main.offsetTop : main.getBoundingClientRect().top + scrollY;
       const w = main.clientWidth, h = main.scrollHeight;
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       svg.style.height = `${h}px`;
@@ -104,7 +105,7 @@ export default function RoterFaden() {
     const zeichnen = () => {
       raf = 0;
       // Die Spitze liegt etwa in der Mitte des Bildschirms, also dort, wo man liest
-      const ziel = scrollY + innerHeight * 0.58 - top;
+      const ziel = stand() + innerHeight * 0.58 - top;
       const soll = laengeBis(ziel);
       if (ruhig.matches) path.style.strokeDashoffset = 0;
       else {
@@ -129,8 +130,8 @@ export default function RoterFaden() {
         } else if (h === aktiv && !ruhig.matches) h.el.classList.add('angekommen');
         else h.el.classList.remove('angekommen');
       }
-      const max = document.documentElement.scrollHeight - innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      const max = (rolle ? rolle.hoehe() : document.documentElement.scrollHeight) - innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, stand() / max)) : 0;
       ball.style.transform = `translateY(${p * rail.clientHeight}px) rotate(${p * 900}deg)`;
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(zeichnen); };
@@ -142,7 +143,7 @@ export default function RoterFaden() {
     document.fonts?.ready.then(layout);
     layout();
     return () => { ro.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('load', layout); cancelAnimationFrame(raf); cancelAnimationFrame(weich); };
-  }, []);
+  }, [rolle]);
 
   return (
     <>

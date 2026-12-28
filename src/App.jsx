@@ -13,6 +13,7 @@ import Navigation from './sections/Navigation.jsx';
 import RoterFaden from './sections/RoterFaden.jsx';
 import YarnIntro from './sections/YarnIntro.jsx';
 import FadenKarte from './kacheln/FadenKarte.jsx';
+import WollIntro from './kacheln/WollIntro.jsx';
 
 const BAUSTEINE = { profil: Profil, erfahrung: Erfahrung, projekte: Projekte, ausbildung: Ausbildung, stimmen: Stimmen, skills: Skills, mehr: Mehr, kontakt: Kontakt };
 const GROESSEN = ['s', 'm', 'l', 'xl'];
@@ -49,7 +50,7 @@ export default function App() {
   if (profil.ansicht === 'karte') {
     return (
       <>
-        {!introDone && <YarnIntro ton="hell" onComplete={() => setIntroDone(true)} />}
+        {!introDone && <WollIntro onComplete={() => setIntroDone(true)} />}
         <FadenKarte inhalt={inhalt} profil={profil} bausteine={liste}>{bereiche}</FadenKarte>
       </>
     );

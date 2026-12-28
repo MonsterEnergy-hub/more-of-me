@@ -1,17 +1,25 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import RoterFaden from '../sections/RoterFaden.jsx';
 
 // Die geöffnete Seite: alle Bereiche gross untereinander, gestartet beim angeklickten.
 // Man kann einfach weiterscrollen; «Übersicht» zoomt aus dem Bereich heraus, in dem man gerade liest.
-export default function Lesen({ inhalt, bausteine, orte, start, sprung, onBereich, onZurueck, onStart, children }) {
+// Während der Zoomfahrt (`flug`) ist die Seite ein festes Blatt so gross wie der Bildschirm, das die Karte
+// verkleinert und bewegt. Gescrollt ist dann das Blatt selbst (`seite`) statt das Fenster.
+export default function Lesen({ inhalt, bausteine, orte, start, sprung, flug, blatt, seite, onBereich, onZurueck, onStart, children }) {
   const [aktiv, setAktiv] = useState(start);
   const leiste = useRef(null);
+  const imFlug = useRef(flug);
+  imFlug.current = flug;
+  const rolle = useMemo(() => ({
+    y: () => (imFlug.current ? seite.current.scrollTop : scrollY),
+    hoehe: () => seite.current?.scrollHeight ?? 0,
+  }), [seite]);
 
   const springen = (id, behavior = 'instant') => {
     const el = document.getElementById(id);
     if (!el) return;
-    const oben = id === bausteine[0] ? 0 : el.getBoundingClientRect().top + scrollY - leiste.current.offsetHeight + 1;
-    scrollTo({ top: oben, behavior });
+    const oben = id === bausteine[0] ? 0 : el.getBoundingClientRect().top + rolle.y() - leiste.current.offsetHeight + 1;
+    (imFlug.current ? seite.current : window).scrollTo({ top: oben, behavior });
     const fokus = el.querySelector('h2') || el;
     fokus.setAttribute('tabindex', '-1');
     fokus.focus({ preventScroll: true });
@@ -21,10 +29,11 @@ export default function Lesen({ inhalt, bausteine, orte, start, sprung, onBereic
     springen(sprung.id);
     // Beim direkten Aufruf verschieben nachgeladene Schriften den Text: dann nochmals ausrichten
     const y = scrollY;
-    if (document.fonts?.status === 'loading') document.fonts.ready.then(() => { if (Math.abs(scrollY - y) < 2) springen(sprung.id); });
+    if (document.fonts?.status === 'loading') document.fonts.ready.then(() => { if (!imFlug.current && Math.abs(scrollY - y) < 2) springen(sprung.id); });
   }, [sprung]);
 
   useLayoutEffect(() => {
+    if (flug) return;
     let raf = 0;
     const pruefen = () => {
       raf = 0;
@@ -39,13 +48,14 @@ export default function Lesen({ inhalt, bausteine, orte, start, sprung, onBereic
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('keydown', onTaste);
     return () => { removeEventListener('scroll', onScroll); removeEventListener('keydown', onTaste); cancelAnimationFrame(raf); };
-  }, [orte, onZurueck]);
+  }, [orte, onZurueck, flug]);
 
   useEffect(() => onBereich(aktiv), [aktiv, onBereich]);
 
   // Ganz oben weiter nach oben scrollen führt zurück auf die Karte und von dort zum Start.
   // Nur eine neue Bewegung zählt: der Schwung vom Hochscrollen soll nicht aus Versehen hinausführen.
   useEffect(() => {
+    if (flug) return;
     let letztes = 0; // Zeit des letzten Rad-Ereignisses
     let frisch = false;
     let weg = 0;
@@ -78,44 +88,46 @@ export default function Lesen({ inhalt, bausteine, orte, start, sprung, onBereic
       removeEventListener('touchmove', onZug);
       removeEventListener('keydown', onTaste);
     };
-  }, [onZurueck]);
+  }, [onZurueck, flug]);
 
   // Die Endstation gehört zum letzten Bereich und hat keinen eigenen Eintrag in der Leiste
   const bereich = bausteine.includes(aktiv) ? aktiv : bausteine.at(-1);
 
   return (
-    <div className="lesen">
-      <nav ref={leiste} className="lesen__leiste" aria-label="Bereiche">
-        <button type="button" className="lesen__zurueck" onClick={onZurueck}>
-          <Knaeuel /> Übersicht
-        </button>
-        <ul>
-          {bausteine.map(id => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                aria-current={id === bereich || undefined}
-                onClick={e => { e.preventDefault(); springen(id, 'auto'); }}
-              >
-                {inhalt[id].kopf.nav}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <span className="lesen__jetzt" aria-hidden="true">{inhalt[bereich].kopf.nav}</span>
-      </nav>
-      <main>
-        <RoterFaden />
-        <span className="lesen__anfang" data-faden aria-hidden="true" />
-        <button type="button" className="lesen__hoch" onClick={onStart}>
-          <span aria-hidden="true">↑</span> Zum Start
-        </button>
-        {children}
-      </main>
-      <footer className="fussband">
-        <p>{inhalt.fussband}</p>
-        <button type="button" className="lesen__ende" onClick={onZurueck}>Zurück zur Übersicht</button>
-      </footer>
+    <div ref={blatt} className={`blatt ${flug ? 'blatt--flug' : ''}`}>
+      <div ref={seite} className="lesen">
+        <nav ref={leiste} className="lesen__leiste" aria-label="Bereiche">
+          <button type="button" className="lesen__zurueck" onClick={onZurueck}>
+            <Knaeuel /> Übersicht
+          </button>
+          <ul>
+            {bausteine.map(id => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={id === bereich || undefined}
+                  onClick={e => { e.preventDefault(); springen(id, 'auto'); }}
+                >
+                  {inhalt[id].kopf.nav}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <span className="lesen__jetzt" aria-hidden="true">{inhalt[bereich].kopf.nav}</span>
+        </nav>
+        <main>
+          <RoterFaden rolle={rolle} />
+          <span className="lesen__anfang" data-faden aria-hidden="true" />
+          <button type="button" className="lesen__hoch" onClick={onStart}>
+            <span aria-hidden="true">↑</span> Zum Start
+          </button>
+          {children}
+        </main>
+        <footer className="fussband">
+          <p>{inhalt.fussband}</p>
+          <button type="button" className="lesen__ende" onClick={onZurueck}>Zurück zur Übersicht</button>
+        </footer>
+      </div>
     </div>
   );
 }
