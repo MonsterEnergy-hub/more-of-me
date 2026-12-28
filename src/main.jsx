@@ -6,6 +6,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/roboto-flex/full.css';
 import './styles/base.css';
 import './styles/themes.css';
+import './styles/kacheln.css';
 import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(

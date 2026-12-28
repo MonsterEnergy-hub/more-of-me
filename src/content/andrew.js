@@ -3,7 +3,7 @@
 // Die Kürzel [Qnn] verweisen auf das Quellenregister.
 // Regeln: nur belegte Fakten, Zeiträume aus den Zeugnissen, Gruppenarbeiten als Teamleistung ohne Einzelrolle,
 // Schweizer Rechtschreibung (ss). Richtung: Ikigai aus dem Kompass (Brand Experience & Partnerships), nicht «HR».
-// Hard Skills, Soft Skills und Denkweise stehen bei jeder Station und jedem Projekt, nicht in einem eigenen Baustein.
+// Hard Skills, Soft Skills und Takeaway (`denkweise`, muss zu Aufgaben und Skills passen) stehen bei jeder Station und jedem Projekt, nicht in einem eigenen Baustein.
 // Ein Firmenprofil kann jeden Text hier über `overrides` ersetzen.
 
 const andrew = {
@@ -23,17 +23,61 @@ const andrew = {
     fuer: '', // im Firmenprofil automatisch «für <Firma>»
   },
 
+  // Übersichtskarte (profil.ansicht = 'karte'): Beschreibung pro Baustein, `kurz` für das Handy
+  kacheln: {
+    // Ton: vom Interesse der Leserin oder des Lesers aus (Carnegie), mit einem Aufhänger fürs Gespräch statt
+    // einer blossen Rubrik (Lowndes). Jeder Text löst ein, was der Bereich wirklich zeigt.
+    titel: 'Was interessiert Sie?',
+    einladung: 'Kachel antippen und hineinzoomen',
+    einladungKurz: 'Kachel antippen',
+    texte: {
+      profil: 'Verstehen, was Menschen bewegt. Und etwas daraus machen.', // [Q41]
+      erfahrung: 'Im Konzern wie vor 100 Gästen: Operations, Kundschaft und Führung.', // [Q05][Q09][Q11][Q18]
+      projekte: 'Fünf Fragen zu Menschen und Marken. Und was daraus entstanden ist.', // [Q12]–[Q15][Q19]
+      stimmen: 'Fragen Sie nicht mich. Fragen Sie die, die mit mir gearbeitet haben.',
+      ausbildung: 'Psychologie für die Wirtschaft. Abschluss im Juli 2027.', // [Q03]
+      skills: 'Womit aus Daten Antworten werden, in drei Sprachen.', // [Q03][Q19]
+      mehr: 'Kochen, Berge, Motorrad: worüber wir beim Kaffee reden könnten.', // [Q01]
+      kontakt: 'Was Sie sich vielleicht fragen, schon beantwortet.',
+    },
+    // Handy und niedrige Bildschirme: eine Zeile, damit das Motiv gross bleibt
+    kurz: {
+      profil: 'Was mich antreibt',
+      erfahrung: 'Konzern, Events, Armee', // [Q05][Q09][Q11]
+      projekte: 'Fünf Fragen, fünf Ideen',
+      stimmen: 'Andere über mich',
+      ausbildung: 'Business Psychology', // [Q03]
+      skills: 'Aus Daten Antworten',
+      mehr: 'Stoff für den Kaffee',
+      kontakt: 'Ihre Fragen an mich',
+    },
+    // Was gross in der Kachel steht. Kompass, Erfahrung und Stimmen holen Text direkt aus ihrem Bereich.
+    motive: {
+      // Ausschnitte der Projektbilder: das erste gross, die anderen daneben. Reihenfolge von Jana, 28.12.2026
+      projekte: [
+        { bild: 'media/kacheln/fogs.webp', grund: '#14172b' }, // [Q13]
+        { bild: 'media/kacheln/rhythm.webp', fuellen: true }, // [Q19]
+        { bild: 'media/kacheln/experiment.webp', grund: '#fff' }, // [Q12]
+      ],
+      stimmen: 1, // Nummer in stimmen.liste, ab 0
+      ausbildung: ['5.0', 'Schnitt an der HSLU'], // [Q16]
+      skills: ['SPSS', 'Qualtrics', 'Excel', 'Miro', 'SAP', 'Swift'], // [Q03][Q19]
+      mehr: ['media/mensch/see.webp', 'media/mensch/motorrad.webp', 'media/mensch/kochen.webp'],
+      kontakt: ['Feb/März 2027', 'zu 100 % verfügbar'], // Jana 24.12.2026
+    },
+  },
+
   profil: {
     kopf: { nav: 'Kompass', titel: ['Was mich', 'antreibt'] },
     kernsatz: 'Modelle und Zahlen zeigen, was passiert. Die Psychologie erklärt, warum.', // [Q01][Q03]
     nordstern:
       'Ich möchte verstehen, was Menschen und Marken verbindet, daraus starke Erlebnisse und Partnerschaften entwickeln und damit wirtschaftlichen Erfolg schaffen.', // [Q02]
-    // Ikigai aus dem Karriere-Kompass [Q02]
+    // Ikigai aus der Auswertung vom 28.12.2026 [Q41]. Lohn, Familie und Schwächen gehören nicht auf die Seite.
     ikigai: [
-      { feld: 'Was mich begeistert', kurz: 'Begeisterung', text: 'Sport, Events, Musik, Lifestyle, Luxus und Automotive. Vor allem Marken und die Menschen, die sie erleben.' },
-      { feld: 'Was ich gut kann', kurz: 'Können', text: 'Organisieren, kommunizieren, führen, vernetzen und präsentieren. Laut Zeugnissen «sehr gut strukturiert» und auch in stressigen Situationen mit Überblick.' } /* [Q05][Q07] */,
-      { feld: 'Was die Welt braucht', kurz: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, starke Partnerschaften, emotionale Kundenbeziehungen und gute Führung. Mein Experiment zeigt: Aufrichtige Marken wirken, nach innen wie nach aussen.' } /* [Q12] */,
-      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Markenstrategie, Brand Experience, Marketing, Business Development und Projektleitung. Erprobt an Events mit bis zu 100 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' } /* [Q05][Q13][Q14] */,
+      { feld: 'Was mich begeistert', kurz: 'Begeisterung', text: 'Verstehen, was Menschen bewegt, und daraus etwas Erlebbares machen: mit Marken, an Events, beim Sport und im Abenteuer.' },
+      { feld: 'Was ich gut kann', kurz: 'Können', text: 'Menschen verstehen, die Perspektive wechseln, kritisch prüfen und auf allen Hierarchiestufen kommunizieren. Auch unter Zeitdruck.' },
+      { feld: 'Was die Welt braucht', kurz: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, echte Begegnungen, gute Führung und Lösungen, die den Menschen unter dem Strich nützen.' },
+      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Marken- und Kampagnenkonzepte, Consumer Insights, Customer Experience und Events. Erprobt an Events mit bis zu 100 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' }, // [Q05][Q13][Q14]
     ],
     sweetSpot: 'Brand Strategy & Experience',
     staerke: '', // gestrichen (Jana 19.12.2026)
@@ -47,6 +91,16 @@ const andrew = {
 
   erfahrung: {
     kopf: { nav: 'Erfahrung', titel: ['Wo ich', 'gelernt habe'] },
+    // Wie die Stationen zum Ikigai [Q41] und zu «Me in 3 words» passen (Jana 28.12.2026: auch Büro und Operations zeigen).
+    // `wort` steht zusätzlich bei jeder Station.
+    ikigai: {
+      titel: 'So passt das zu meinem Ikigai',
+      liste: [
+        { wort: 'Verstehen', wo: 'AMAG, Batmaid', kurz: 'Kundschaft', text: 'Zuhören, Anliegen einschätzen, Beschwerden lösen: am Empfang und in der Customer Experience.', stationen: ['amag', 'batmaid', 'securitas'] }, // [Q18][Q06]
+        { wort: 'Verbinden', wo: 'Mercer, AXIS', kurz: 'Office und Operations', text: 'Abläufe im Konzern am Laufen halten, vom Team in Warschau bis zur Geschäftsleitung.', stationen: ['mercer', 'axis'] }, // [Q11][Q07]
+        { wort: 'Bewegen', wo: 'Noii, Armee', kurz: 'Events und Führung', text: 'Vor bis zu 100 Gästen moderieren und einen Zug mit 40 Soldaten führen.', stationen: ['noii', 'armee'] }, // [Q05][Q09]
+      ],
+    },
     // Zeiträume aus den Zeugnissen (Abschnitt 5 der Fakten). Reihenfolge: neueste zuerst, bei Überschneidung nach Nähe zum Kompass.
     stationen: [
       {
@@ -66,13 +120,13 @@ const andrew = {
         hard: ['Event-Operations', 'Crew-Koordination', 'Moderation'],
         soft: ['Führung im Einsatz', 'Auftreten vor Publikum', 'Belastbarkeit'],
         zitat: { text: 'führte die Event Crew sicher, kompetent und kooperativ', von: 'Zeugnis Noii' }, // [Q05]
-        denkweise: 'Ein Abend wirkt leicht, wenn die Vorbereitung es nicht war.', // [Q04]
+        denkweise: 'Ein Abend wirkt für die Gäste leicht, wenn Set-up und Briefing vorher sitzen.', // [Q04]
       },
       {
         id: 'mercer',
         zeitraum: 'Apr 2025 – Apr 2026',
         firma: 'Mercer Schweiz AG, Zürich',
-        rolle: 'Working Student, 40 %',
+        rolle: 'HR Operations Working Student, 40 %',
         kontext: 'Mercer gehört zu Marsh, einem internationalen Beratungskonzern. Ich arbeitete im HR-Operations-Team und lernte, wie ein Konzern intern kommuniziert.', // [Q11]
         zahl: { wert: 5, label: 'Marsh-Gesellschaften, deren Personal ich mit dem Team in Warschau betreute' }, // [Q11]
         punkte: [
@@ -85,7 +139,7 @@ const andrew = {
         hard: ['Workday', 'Vertrags- und Dokumentenprozesse', 'Zusammenarbeit über Länder'],
         soft: ['Kommunikation auf allen Hierarchiestufen', 'Diskretion', 'Resilienz'],
         zitat: { text: 'conduct towards his line managers, colleagues and clients was always exemplary and loyal', von: 'Zeugnis Mercer' }, // [Q11]
-        denkweise: 'Den Ton treffen, ob ich mit einem Team in Warschau schreibe oder mit der Geschäftsleitung spreche.',
+        denkweise: 'Im Konzern zählt beides: der richtige Ton auf jeder Stufe und Unterlagen, auf die man sich verlassen kann.',
       },
       {
         id: 'amag',
@@ -103,7 +157,7 @@ const andrew = {
         hard: ['SAP', 'Kundenprozesse im Autohandel', 'Anliegen einschätzen und weiterleiten'],
         soft: ['Erster Eindruck', 'Schnelle Auffassungsgabe', 'Flexibilität'],
         zitat: { text: 'Seine Leistungen übertrafen unsere Erwartungen.', von: 'Zeugnis Academic Work' }, // [Q18]
-        denkweise: 'Brand Experience beginnt nicht in der Kampagne, sondern im ersten Gespräch.',
+        denkweise: 'Brand Experience beginnt am Empfang: zuhören, das Anliegen verstehen, an die richtige Stelle bringen.',
       },
       {
         id: 'batmaid',
@@ -121,7 +175,7 @@ const andrew = {
         hard: ['CRM', 'Neukunden- und Rückgewinnung', 'Prozessoptimierung'],
         soft: ['Psychologisches Geschick', 'Ruhe', 'Organisation'],
         zitat: { text: 'ruhige, äusserst organisierte und kommunikativ exzellente Arbeitsweise', von: 'Zeugnis Batmaid' }, // [Q06]
-        denkweise: 'Eine Beschwerde ist die beste Gelegenheit, eine Kundin zu halten.',
+        denkweise: 'Gut gelöst, hält eine Beschwerde die Kundin und zeigt, welcher Ablauf besser werden muss.',
       },
       {
         id: 'axis',
@@ -139,7 +193,7 @@ const andrew = {
         hard: ['Präsentationen und Factsheets', 'Marketing im Premium-Umfeld', 'Event-Support'],
         soft: ['Verantwortungsbewusstsein', 'Überblick unter Druck', 'Teamorientierung'],
         zitat: { text: 'behielt auch in stressigen Situationen stets den Überblick mit seiner ruhigen Art', von: 'Zeugnis AXIS Aviation' }, // [Q07]
-        denkweise: 'Premium heisst: Jedes Detail ist Teil der Marke.',
+        denkweise: 'Premium zeigt sich im Detail, vom Factsheet bis zum internen Event.',
       },
       {
         id: 'securitas',
@@ -181,7 +235,7 @@ const andrew = {
     liste: [
       {
         id: 'merbag',
-        bilder: [{ src: 'media/projekte/merbag-prisma.webp', alt: 'Brand Identity Prism mit sechs Facetten, eigene Darstellung aus der Vorstudie', text: 'Das Raster der Arbeit: das Brand Identity Prism, eigene Darstellung aus der Vorstudie.' }],
+        bilder: [{ src: 'media/projekte/merbag-prisma.webp', masse: [895, 675], alt: 'Brand Identity Prism mit sechs Facetten, eigene Darstellung aus der Vorstudie', text: 'Das Raster der Arbeit: das Brand Identity Prism, eigene Darstellung aus der Vorstudie.' }],
         art: 'Bachelorarbeit · bis Jun 2027',
         titel: 'A Brand Behind a Brand',
         untertitel: 'Wie Kundinnen und Kunden einen Schweizer Autohändler neben seinem Hersteller wahrnehmen',
@@ -199,7 +253,7 @@ const andrew = {
       },
       {
         id: 'lifesaver',
-        bilder: [{ src: 'media/projekte/lifesaver-claim.webp', alt: 'Claim der Kampagne: Organspende? Frag die FOGS.', text: 'Der Claim der Kampagne für Swisstransplant.' }, { src: 'media/projekte/lifesaver-wirkprinzipien.webp', alt: 'Folie: Sieben Wirkprinzipien, jedes in einem konkreten Baustein', text: 'Sieben Wirkprinzipien der Werbepsychologie, jedes in einem Baustein.' }],
+        bilder: [{ src: 'media/projekte/lifesaver-claim.webp', masse: [887, 497], alt: 'Claim der Kampagne: Organspende? Frag die FOGS.', text: 'Der Claim der Kampagne für Swisstransplant.' }, { src: 'media/projekte/lifesaver-wirkprinzipien.webp', masse: [885, 502], alt: 'Folie: Sieben Wirkprinzipien, jedes in einem konkreten Baustein', text: 'Sieben Wirkprinzipien der Werbepsychologie, jedes in einem Baustein.' }],
         art: 'Werbepsychologie · Teamprojekt',
         titel: 'LIFE SAVER',
         untertitel: 'Ein Werbepitch für Swisstransplant',
@@ -217,7 +271,7 @@ const andrew = {
       },
       {
         id: 'sincerity',
-        bilder: [{ src: 'media/projekte/sincerity-interaktion.webp', alt: 'Interaktionsdiagramm: Arbeitgebermarke und Produktmarke wirken zusammen', text: 'Das Hauptergebnis aus dem Poster: Beide Marken wirken, zusammen stärker.' }],
+        bilder: [{ src: 'media/projekte/sincerity-interaktion.webp', masse: [726, 344], alt: 'Interaktionsdiagramm: Arbeitgebermarke und Produktmarke wirken zusammen', text: 'Das Hauptergebnis aus dem Poster: Beide Marken wirken, zusammen stärker.' }],
         art: 'Statistik · Online-Experiment im Team',
         titel: 'Brand Sincerity',
         untertitel: 'Steigt die Bewerbungsabsicht, wenn Produkt- und Arbeitgebermarke gleich aufrichtig wirken?',
@@ -231,29 +285,29 @@ const andrew = {
         details: [],
         hard: ['Experimentdesign', 'ANOVA', 'SoSci Survey'],
         soft: ['Analytisches Denken', 'Teamarbeit', 'Sorgfalt'],
-        denkweise: 'Eine Marke wirkt nach innen und nach aussen, also muss sie aus einem Guss sein.',
+        denkweise: 'Produkt- und Arbeitgebermarke wirken zusammen stärker, also gehören sie aufeinander abgestimmt.',
       },
       {
         id: 'rhythm',
-        bilder: [{ src: 'media/projekte/rhythm-alltag.webp', alt: 'Drei Screens der App Rhythm: Heute, Kalender und Treffen-Vorschlag', text: 'Rhythm im Alltag: die Startseite, der Kalender und ein Vorschlag für ein Treffen.' }],
+        bilder: [{ src: 'media/projekte/rhythm-alltag.webp', masse: [1400, 1121], alt: 'Drei Screens der App Rhythm: Heute, Kalender und Treffen-Vorschlag', text: 'Rhythm im Alltag: die Startseite, der Kalender und ein Vorschlag für ein Treffen.' }],
         art: 'Eigenes Projekt · seit Nov 2026',
         titel: 'Rhythm',
         untertitel: '«Deine Ziele und deine Menschen, in deinem Rhythmus.»',
-        text: 'Eine iPhone-App für Freundschaften, private Ziele und Termine, die ich mit Claude programmiere.', // [Q19][Q03]
+        text: 'Mein privates Projekt zu zwei Fragen: Wie nehmen Menschen etwas wahr, und wie entscheiden sie? Daraus entsteht eine iPhone-App für Freundschaften, Ziele und Termine, die ich mit KI (Claude) programmiere.', // [Q19][Q03]
         fall: [
-          ['Ziel', 'Eine App, die hilft, Freundschaften und private Ziele zu pflegen, ohne Druck und ohne schlechtes Gewissen.'],
-          ['Vorgehen', 'Jede Funktion ist psychologisch begründet und in Swift umgesetzt, ohne Server und ohne Konto. Pro Person gibt es einen eigenen Kontakt-Rhythmus, die Farbe geht von Grün bis Orange, nie Rot. Ziele laufen über WOOP und einen Plan in drei Schritten. Die App schreibt nie Nachrichten für dich: «Die Worte bleiben deine.»'],
+          ['Ziel', 'Wissen über Wahrnehmung und Entscheidungen in etwas Brauchbares übersetzen: eine App, die hilft, Freundschaften und private Ziele zu pflegen, ohne Druck und ohne schlechtes Gewissen.'],
+          ['Vorgehen', 'Jede Funktion ist psychologisch begründet. Wahrnehmung: Die Farbe geht von Grün bis Orange, nie Rot. Entscheidung: Die App schlägt höchstens zwei Treffen pro Woche in freien Zeiten vor, entscheiden und schreiben tut man selbst («Die Worte bleiben deine»). Ziele laufen über WOOP und einen Plan in drei Schritten. Umgesetzt mit KI in Swift, ohne Server und ohne Konto.'],
           ['Ergebnis', 'Die App ist in Phase 2 mit Tagesplan und Vorschlagszeiten im Kalender und wurde mit 3 Testpersonen geprüft.'],
           ['Praxisnutzen', 'Rhythm zeigt, wie Verhaltensdesign ohne Druck funktioniert: höchstens 5 Erinnerungen pro Tag, und wenn sie oft weggewischt werden, wird die App leiser und sagt das offen. Die Daten bleiben auf dem iPhone.'],
         ], // [Q19][Q03]
         details: [],
-        hard: ['Swift und SwiftUI', 'Verhaltensdesign', 'Arbeiten mit KI'],
+        hard: ['Arbeiten mit KI', 'Swift und SwiftUI', 'Verhaltensdesign'],
         soft: ['Neugier', 'Durchhaltewille', 'Nutzerfokus'],
-        denkweise: 'Neue Tools lerne ich, indem ich sie benutze.', // [Q04]
+        denkweise: 'Wahrnehmung und Entscheidungen beschäftigen mich auch privat. Mit KI baue ich daraus selbst eine App.', // Jana 28.12.2026
       },
       {
         id: 'medienwetter',
-        bilder: [{ src: 'media/projekte/medienwetter-ablauf.webp', alt: 'Drei Handy-Screens: erkennen, empfehlen, bestätigen', text: 'Der Ablauf in der App aus Sicht einer Nutzerin.' }],
+        bilder: [{ src: 'media/projekte/medienwetter-ablauf.webp', masse: [1040, 585], alt: 'Drei Handy-Screens: erkennen, empfehlen, bestätigen', text: 'Der Ablauf in der App aus Sicht einer Nutzerin.' }],
         art: 'Medienpsychologie · Teamprojekt',
         titel: 'Medienwetter',
         untertitel: 'Ein App-Konzept gegen Doomscrolling',
@@ -341,17 +395,17 @@ const andrew = {
     // Fotos und Videos von Jana (19.12.2026). Videos ohne Ton, damit keine fremde Musik mitläuft.
     galerie: [
       { typ: 'video', src: 'media/mensch/gross-aubrig.mp4', poster: 'media/mensch/gross-aubrig-poster.jpg', text: 'Gross Aubrig: Anfahrt, Aufstieg in der Nacht und danach' },
-      { typ: 'bild', src: 'media/mensch/motorrad.webp', text: 'Mit dem Motorrad über die Pässe' },
-      { typ: 'bild', src: 'media/mensch/befehl.webp', text: 'Armee: Befehlsausgabe im Gelände' },
-      { typ: 'bild', src: 'media/mensch/wasserfall.webp', text: 'Draussen, bei jedem Wetter' },
-      { typ: 'bild', src: 'media/mensch/helikopter.webp', text: 'Armee: Übung mit dem Helikopter' },
+      { typ: 'bild', src: 'media/mensch/motorrad.webp', masse: [750, 1000], text: 'Mit dem Motorrad über die Pässe' },
+      { typ: 'bild', src: 'media/mensch/befehl.webp', masse: [360, 520], text: 'Armee: Befehlsausgabe im Gelände' },
+      { typ: 'bild', src: 'media/mensch/wasserfall.webp', masse: [750, 1000], text: 'Draussen, bei jedem Wetter' },
+      { typ: 'bild', src: 'media/mensch/helikopter.webp', masse: [480, 640], text: 'Armee: Übung mit dem Helikopter' },
       { typ: 'video', src: 'media/mensch/walenstadt.mp4', poster: 'media/mensch/walenstadt-poster.jpg', text: 'Wandern mit Freunden ab Walenstadt' },
-      { typ: 'bild', src: 'media/mensch/schlucht.webp', text: 'Abseits der markierten Wege' },
-      { typ: 'bild', src: 'media/mensch/bouldern.webp', text: 'Bouldern' },
-      { typ: 'bild', src: 'media/mensch/see.webp', text: 'Sommer am Bergsee' },
-      { typ: 'bild', src: 'media/mensch/kochen.webp', text: 'Kochen mit Freunden' },
+      { typ: 'bild', src: 'media/mensch/schlucht.webp', masse: [750, 1000], text: 'Abseits der markierten Wege' },
+      { typ: 'bild', src: 'media/mensch/bouldern.webp', masse: [296, 520], text: 'Bouldern' },
+      { typ: 'bild', src: 'media/mensch/see.webp', masse: [936, 1000], text: 'Sommer am Bergsee' },
+      { typ: 'bild', src: 'media/mensch/kochen.webp', masse: [750, 1000], text: 'Kochen mit Freunden' },
       { typ: 'video', src: 'media/mensch/training.mp4', poster: 'media/mensch/training-poster.jpg', text: 'Training an der frischen Luft' },
-      { typ: 'bild', src: 'media/mensch/helm.webp', text: 'Bereit für die nächste Fahrt' },
+      { typ: 'bild', src: 'media/mensch/helm.webp', masse: [667, 1000], text: 'Bereit für die nächste Fahrt' },
     ],
   },
 
@@ -364,7 +418,7 @@ const andrew = {
       ['Wie arbeitet Andrew im Team?', '33 Gruppenprojekte im Studium. Academic Work schreibt im Zeugnis von einer «eigenständigen, aufgeschlossenen und teamfähigen Arbeitsweise».'], // [Q01][Q18]
     ],
     frage: 'Wo würde ein psychologischer Blick in Ihrem Team am meisten bewirken?',
-    text: 'Ich freue mich auf ein Gespräch.',
+    text: 'Ich freue mich auf ein Gespräch. Meine Kontaktdaten finden Sie in der Bewerbung.',
     // Peak-End: Das Ende bündelt die Höhepunkte und gibt den Faden an die Leserin oder den Leser weiter
     schluss: {
       label: 'Das Ende vom roten Faden',

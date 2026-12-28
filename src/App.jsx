@@ -12,6 +12,7 @@ import Kontakt from './sections/Kontakt.jsx';
 import Navigation from './sections/Navigation.jsx';
 import RoterFaden from './sections/RoterFaden.jsx';
 import YarnIntro from './sections/YarnIntro.jsx';
+import FadenKarte from './kacheln/FadenKarte.jsx';
 
 const BAUSTEINE = { profil: Profil, erfahrung: Erfahrung, projekte: Projekte, ausbildung: Ausbildung, stimmen: Stimmen, skills: Skills, mehr: Mehr, kontakt: Kontakt };
 const GROESSEN = ['s', 'm', 'l', 'xl'];
@@ -40,9 +41,19 @@ function BausteinAnsicht({ id, nummer }) {
   return <div className={className}>{inhaltsteil}</div>;
 }
 
+const liste = (profil.bausteine || []).filter(id => BAUSTEINE[id]);
+const bereiche = liste.map((id, i) => <BausteinAnsicht key={id} id={id} nummer={i + 1} />);
+
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
-  const liste = (profil.bausteine || []).filter(id => BAUSTEINE[id]);
+  if (profil.ansicht === 'karte') {
+    return (
+      <>
+        {!introDone && <YarnIntro ton="hell" onComplete={() => setIntroDone(true)} />}
+        <FadenKarte inhalt={inhalt} profil={profil} bausteine={liste}>{bereiche}</FadenKarte>
+      </>
+    );
+  }
   return (
     <>
       {!introDone && <YarnIntro onComplete={() => setIntroDone(true)} />}
@@ -50,7 +61,7 @@ export default function App() {
       <main id="top">
         <RoterFaden />
         <Hero inhalt={inhalt} profil={profil} erstesZiel={liste[0]} />
-        {liste.map((id, i) => <BausteinAnsicht key={id} id={id} nummer={i + 1} />)}
+        {bereiche}
       </main>
       <footer className="fussband">
         <p>{inhalt.fussband}</p>

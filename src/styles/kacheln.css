@@ -1,0 +1,662 @@
+/* Karten-Ansicht (profil.ansicht = 'karte'): Reise am roten Faden */
+
+/* ---- Startbildschirm: alles samt Wollknäuel auf einem Bildschirm ---- */
+.reise {
+  --strang: 6px;
+}
+.reise .hero {
+  overflow: clip;
+  height: 100svh;
+  min-height: 35rem;
+  padding: 1.25rem 1.25rem 3.5rem;
+  justify-content: flex-start;
+}
+.reise .hero > .label {
+  position: static;
+}
+.reise .hero__foto {
+  flex: 0 1 auto;
+  width: auto;
+  height: min(13rem, 23svh);
+  margin: auto 0 1rem;
+}
+.reise .hero__name {
+  font-size: clamp(3rem, min(10vw, 11svh), 7rem);
+  margin-bottom: 0.25rem;
+}
+/* Unterlängen (y) nicht abschneiden */
+.reise .hero__vor,
+.reise .hero__nach {
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+.reise .hero__nutzen {
+  margin: 0 0 0.6rem;
+}
+.reise .hero__verfuegbar {
+  margin-bottom: 0;
+}
+.reise .hero__weiter--wolle {
+  margin-top: auto;
+  padding: 0;
+  z-index: 1;
+}
+.reise .hero__weiter--wolle .hero__wollknaeuel {
+  --k: clamp(8rem, 22svh, 12rem);
+  width: var(--k) !important;
+  height: var(--k) !important;
+  flex-basis: var(--k) !important;
+}
+/* Der Strang vom Knäuel bis zum unteren Rand; unterhalb übernimmt der Faden der Karte */
+.reise .hero__weiter--wolle::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - var(--strang) / 2);
+  top: 84%;
+  bottom: -3.5rem;
+  width: var(--strang);
+  background: var(--akzent);
+  transform-origin: top;
+  transform: scaleY(var(--zug, 0.25));
+}
+
+/* ---- Strecke: die Karte bleibt stehen, während man scrollt ---- */
+.strecke {
+  position: relative;
+  height: 100svh;
+  min-height: 30rem;
+}
+.strecke__bild {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 30rem;
+  overflow: clip;
+}
+.strecke__ziel {
+  position: absolute;
+  bottom: 0;
+  height: 100svh;
+}
+.welt {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+.welt__faden {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.welt__faden path {
+  fill: none;
+  stroke: var(--akzent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.welt__faden .welt__spur {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.welt--ganz .welt__spur {
+  opacity: 0.2;
+}
+.welt__spitze {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+}
+.welt__spitze svg {
+  display: block;
+}
+.welt__kopf {
+  position: absolute;
+  right: 4%;
+  top: clamp(1rem, 4.5%, 2.5rem);
+  text-align: right;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.welt--ganz .welt__kopf {
+  opacity: 1;
+}
+.welt__kopf h2 {
+  font-size: clamp(1.7rem, 3.6vw, 3rem);
+}
+.welt__kopf p {
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-leise);
+}
+.welt__orte {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ort {
+  position: absolute;
+  width: var(--b);
+  translate: -50% -50%;
+}
+.ort > button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  height: var(--h);
+  overflow: hidden;
+  padding: clamp(0.6rem, 1.1vw, 1rem);
+  border: 1px solid var(--linie);
+  border-radius: 14px;
+  background: var(--karte);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  opacity: 0;
+  scale: 0.8;
+  transition: opacity 0.45s ease, scale 0.55s cubic-bezier(0.34, 1.4, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ort--da > button,
+.ort > button:focus-visible {
+  opacity: 1;
+  scale: 1;
+}
+/* Wie auf der grossen Seite, wenn der Faden ankommt: Die Kachel leuchtet auf und schüttelt sich,
+   dazu zittert der Faden mit */
+.ort--da > button:focus-visible,
+.ort > .ort--ziel {
+  border-color: var(--akzent);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--akzent) 32%, transparent), inset 0 0 14px color-mix(in srgb, var(--akzent) 8%, transparent);
+}
+@media (hover: hover) {
+  .ort--da > button:hover {
+    scale: 1.04;
+    border-color: var(--akzent);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--akzent) 32%, transparent), inset 0 0 14px color-mix(in srgb, var(--akzent) 8%, transparent);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ort--da > button:hover,
+  .ort--da > button:hover .ort__titel {
+    animation: faden-wackeln 0.6s ease;
+  }
+  .welt:has(.ort--da > button:hover) .welt__faden path {
+    animation: faden-zittern 0.9s ease-out;
+  }
+}
+/* Ohne Maus: Die Kachel schüttelt sich einmal, wenn der Faden bei ihr ankommt */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .ort--da > button {
+    animation: faden-wackeln 0.6s ease;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ort--da > .ort--ziel {
+    animation: faden-wackeln 0.5s ease;
+  }
+}
+@keyframes faden-zittern {
+  0%, 100% { transform: none; }
+  15% { transform: translate(-2px, 5px); }
+  32% { transform: translate(2px, -4px); }
+  50% { transform: translate(-1px, 3px); }
+  68% { transform: translate(1px, -2px); }
+  84% { transform: translate(0, 1px); }
+}
+.ort__titel {
+  font-family: var(--font-titel);
+  font-weight: var(--titel-gewicht);
+  text-transform: var(--titel-transform);
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  line-height: 1.1;
+}
+.ort__text {
+  font-size: clamp(0.88rem, 1.12vw, 1.15rem);
+  line-height: 1.32;
+  color: var(--text-leise);
+}
+/* Kleines Fenster: so sieht der Bereich innen aus */
+.ort__fenster {
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: 0.25rem;
+  overflow: hidden;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--grund);
+}
+.ort__nr {
+  position: absolute;
+  right: clamp(0.6rem, 1.1vw, 1rem);
+  top: clamp(0.6rem, 1.1vw, 1rem);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--akzent);
+}
+
+/* ---- Motive: ein starkes Bild pro Kachel, Grösse richtet sich nach dem Fenster ---- */
+.ort__fenster {
+  container-type: size;
+}
+.motiv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqw;
+  width: 100%;
+  height: 100%;
+  padding: 0 5cqw;
+  font-size: clamp(0.62rem, min(6cqw, 13cqh), 1rem);
+  line-height: 1.25;
+  color: var(--text-leise);
+}
+.motiv__satz,
+.motiv__zahl strong,
+.motiv--worte {
+  font-family: var(--font-titel);
+  font-weight: var(--titel-gewicht);
+  color: var(--akzent);
+}
+.motiv--ikigai svg {
+  flex: 0 0 auto;
+  height: min(92cqh, 42cqw);
+  width: min(92cqh, 42cqw);
+}
+.motiv--ikigai circle {
+  fill: color-mix(in srgb, var(--akzent) 13%, transparent);
+  stroke: var(--akzent);
+  stroke-width: 0.8;
+}
+.motiv--ikigai .motiv__punkt {
+  fill: var(--akzent);
+}
+.motiv--ikigai .motiv__satz {
+  font-size: min(10cqw, 21cqh);
+  line-height: 1.05;
+}
+.motiv--zahlen {
+  justify-content: space-evenly;
+}
+.motiv__zahl {
+  display: grid;
+  gap: 0.2em;
+  text-align: center;
+}
+.motiv__zahl strong {
+  font-size: min(15cqw, 54cqh);
+  line-height: 0.9;
+  white-space: nowrap;
+}
+.motiv__zahl:first-child:not(:last-child) strong {
+  font-size: min(24cqw, 60cqh);
+}
+.motiv--ikigaiwege {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-content: space-evenly;
+  gap: 0 4cqw;
+}
+.motiv--ikigaiwege > span {
+  display: contents;
+}
+.motiv--ikigaiwege > span > * {
+  align-self: baseline;
+  white-space: nowrap;
+}
+.motiv--ikigaiwege strong {
+  font-family: var(--font-titel);
+  font-weight: var(--titel-gewicht);
+  font-size: min(9cqw, 25cqh);
+  line-height: 1.1;
+  color: var(--akzent);
+}
+.motiv--ikigaiwege {
+  font-size: clamp(0.66rem, min(6cqw, 14cqh), 1.15rem);
+}
+.motiv--zitat {
+  flex-direction: column;
+  gap: 0.4em;
+  text-align: center;
+}
+.motiv--zitat .motiv__satz {
+  font-style: var(--kursiv);
+  font-size: min(12cqw, 26cqh);
+  line-height: 1.05;
+}
+.motiv--worte {
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0 0.7em;
+  font-size: max(0.75rem, min(10.5cqw, 23cqh));
+  line-height: 1.15;
+}
+.motiv--worte span:nth-child(even) {
+  color: var(--text);
+}
+.motiv--projekte {
+  display: grid;
+  grid-template: 1fr 1fr / 1.45fr 1fr;
+  gap: 3px;
+  padding: 0;
+}
+.motiv--projekte img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 3px;
+  object-fit: contain;
+}
+.motiv--projekte img[style*='cover'] {
+  padding: 0;
+}
+.motiv--projekte img:first-child {
+  grid-row: 1 / 3;
+}
+.motiv--fotos {
+  gap: 3px;
+  padding: 0;
+}
+.motiv--fotos img {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+}
+/* Endstation: flache Kachel unten, links davor liegt das Knäuel */
+.ort--ende > button {
+  justify-content: center;
+  gap: 0.15rem;
+  padding-block: 0.3rem;
+}
+.ort__marke {
+  font-size: 0.8rem;
+  color: var(--akzent);
+}
+.ort--ende .ort__titel {
+  font-size: clamp(1.15rem, min(1.9vw, 3.6svh), 2rem);
+}
+.ort__worte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 clamp(0.7rem, 1.6vw, 1.6rem);
+  font-size: 0.8rem;
+  color: var(--text-leise);
+}
+.ort__worte strong {
+  font-family: var(--font-titel);
+  font-weight: var(--titel-gewicht);
+  font-size: clamp(1.15rem, min(1.9vw, 3.6svh), 2rem);
+  line-height: 1.15;
+  color: var(--akzent);
+}
+@media (max-width: 759px) and (orientation: portrait) {
+  .ort > button {
+    gap: 0.2rem;
+  }
+  .ort__titel {
+    font-size: 1.3rem;
+  }
+  .ort__text {
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+  /* Der Satz sagt es schon, der Platz gehört den drei Wörtern */
+  .ort__marke {
+    display: none;
+  }
+  .ort__worte {
+    font-size: 0.72rem;
+  }
+  .ort__worte strong {
+    font-size: 1.05rem;
+  }
+  .ort--ende .ort__titel {
+    font-size: 1.05rem;
+  }
+  .welt__kopf {
+    width: 40%;
+  }
+}
+@media (max-width: 759px) and (orientation: portrait) and (max-height: 720px) {
+  .ort > button {
+    padding: 0.45rem 0.55rem;
+  }
+  .ort__titel {
+    font-size: 1.15rem;
+  }
+  .ort__text {
+    font-size: 0.74rem;
+    line-height: 1.22;
+  }
+  .ort--ende .ort__titel {
+    font-size: 0.95rem;
+  }
+  .welt__kopf {
+    top: 0.7rem;
+    width: 46%;
+  }
+  .welt__kopf p {
+    margin: 0.1rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+}
+@media (max-height: 500px) {
+  .ort__text {
+    display: none;
+  }
+}
+
+/* ---- Erfahrung: Brücke zum Ikigai ---- */
+.ikigaiwege {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.ikigaiwege dl {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin: 1rem 0 0;
+}
+@media (min-width: 760px) {
+  .ikigaiwege dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ikigaiwege dl > div {
+  border-top: 2px solid var(--akzent);
+  padding-top: 0.75rem;
+}
+.ikigaiwege dt {
+  font-family: var(--font-titel);
+  font-weight: var(--titel-gewicht);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--akzent);
+}
+.ikigaiwege dd {
+  margin: 0.4rem 0 0;
+  line-height: 1.5;
+}
+.ikigaiwege dd strong {
+  display: block;
+  font-weight: 600;
+}
+.mehrdetails .station__punkte {
+  margin-bottom: 1.25rem;
+}
+.station__wort {
+  margin: 0;
+  font-family: var(--font-titel);
+  font-style: var(--kursiv);
+  font-size: 1.15rem;
+  color: var(--akzent);
+}
+
+/* ---- Aufklappbare Details in der grossen Seite ---- */
+.mehrdetails > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  color: var(--akzent);
+  font-size: 0.95rem;
+  cursor: pointer;
+  list-style: none;
+}
+.mehrdetails > summary::-webkit-details-marker {
+  display: none;
+}
+.mehrdetails > summary::before {
+  content: '+';
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  line-height: 1.35rem;
+  text-align: center;
+}
+.mehrdetails[open] > summary::before {
+  content: '−';
+}
+.mehrdetails[open] > summary {
+  margin-bottom: 0.75rem;
+}
+@media (max-width: 759px) {
+  .lesen .galerie {
+    columns: 2;
+    column-gap: 0.6rem;
+  }
+  .lesen .galerie__stueck {
+    margin-bottom: 0.6rem;
+  }
+}
+
+/* ---- Geöffnete Seite: alle Bereiche gross, man scrollt einfach weiter ---- */
+.reise--dahinter .hero {
+  display: none;
+}
+/* stärker als «main > *» in base.css, sonst bleibt über der grossen Seite ein ganzer Bildschirm stehen */
+.reise.reise--dahinter > .strecke {
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+}
+.lesen {
+  position: relative;
+  z-index: 1;
+  background: var(--grund);
+}
+.lesen__anfang {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+}
+.lesen .abschnitt {
+  scroll-margin-top: 4rem;
+}
+.lesen h2:focus,
+.lesen .schluss:focus {
+  outline: none;
+}
+.lesen__leiste {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.55rem clamp(1rem, 4vw, 3rem);
+  background: var(--grund);
+  border-bottom: 1px solid var(--linie);
+}
+.lesen__zurueck {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 1.1rem 0.35rem 0.7rem;
+  border: 1px solid var(--akzent);
+  border-radius: 999px;
+  background: var(--karte);
+  color: var(--akzent);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: zoom-out;
+}
+.lesen__zurueck:hover {
+  background: var(--grund-2);
+}
+.lesen__zurueck svg {
+  width: 20px;
+  height: 20px;
+}
+.lesen__leiste ul {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1.4rem;
+  font-size: 0.86rem;
+}
+.lesen__leiste a {
+  padding: 0.5rem 0;
+  color: var(--text-leise);
+  text-decoration: none;
+}
+.lesen__leiste a:hover {
+  color: var(--text);
+}
+.lesen__leiste a[aria-current] {
+  color: var(--akzent);
+  box-shadow: 0 2px 0 var(--akzent);
+}
+.lesen__jetzt {
+  font-family: var(--font-titel);
+  font-size: 1.3rem;
+}
+@media (min-width: 900px) {
+  .lesen__leiste ul {
+    display: flex;
+  }
+  .lesen__jetzt {
+    display: none;
+  }
+}
+.lesen__ende {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: zoom-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lesen {
+    animation: lesen-auf 0.45s ease-out;
+  }
+}
+@keyframes lesen-auf {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strecke {
+    height: 100svh;
+  }
+  .ort > button,
+  .welt__kopf {
+    transition: none;
+  }
+}

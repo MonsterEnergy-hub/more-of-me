@@ -33,7 +33,18 @@ export function Einblenden({ children, delay = 0, className }) {
   );
 }
 
-// Hard Skills, Soft Skills und Denkweise: bei jeder Station und jedem Projekt gleich dargestellt
+// Auf der Karten-Ansicht sind die Details offen und lassen sich zuklappen. Sonst steht alles offen da.
+export function Mehr({ zu, titel, children }) {
+  if (!zu) return children;
+  return (
+    <details className="mehrdetails" open>
+      <summary>{titel}</summary>
+      {children}
+    </details>
+  );
+}
+
+// Hard Skills, Soft Skills und Takeaway: bei jeder Station und jedem Projekt gleich dargestellt
 export function Skills({ hard, soft, denkweise }) {
   return (
     <div className="skillzeile">
@@ -51,7 +62,7 @@ export function Skills({ hard, soft, denkweise }) {
       )}
       {denkweise && (
         <p className="denkweise">
-          <span className="skillzeile__titel">Denkweise</span>
+          <span className="skillzeile__titel">Mein Takeaway</span>
           {denkweise}
         </p>
       )}
