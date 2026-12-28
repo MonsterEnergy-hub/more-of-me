@@ -1,13 +1,12 @@
 /* Karten-Ansicht (profil.ansicht = 'karte'): Reise am roten Faden */
 
-/* ---- Ladebildschirm: nur der Grund blendet aus, das Knäuel bleibt liegen ---- */
+/* ---- Ladebildschirm: zuletzt ganz rot, das Rot blendet zur Seite aus ---- */
 .wollintro {
   position: fixed;
   inset: 0;
   z-index: 2147483000;
   overflow: hidden;
   background: var(--grund);
-  transition: background-color var(--dauer) ease;
   pointer-events: none;
 }
 .wollintro--blendet {
@@ -19,8 +18,7 @@
   height: 100%;
   transition: opacity var(--dauer) ease;
 }
-/* Wer direkt in einem Bereich landet, hat dort kein Knäuel: dann blendet alles aus */
-.wollintro--blendet:has(~ .blatt) canvas {
+.wollintro--blendet canvas {
   opacity: 0;
 }
 
