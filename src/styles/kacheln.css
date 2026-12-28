@@ -48,12 +48,19 @@
 .reise .hero__weiter--wolle::after {
   content: '';
   position: absolute;
-  /* --strang setzt FadenKarte.jsx beim Scrollen: so dick wie der Faden auf der Karte */
-  left: calc(50% - var(--strang, 6px) / 2);
+  /* --strang setzt FadenKarte.jsx beim Scrollen: so dick wie der Faden auf der Karte.
+     Als Verlauf gezeichnet, weil der Browser eine Breite auf ganze Pixel runden würde. */
+  --halb: calc(var(--strang, 6px) / 2);
+  left: calc(50% - 10px);
   top: 84%;
   bottom: -3.5rem;
-  width: var(--strang, 6px);
-  background: var(--akzent);
+  width: 20px;
+  background: linear-gradient(
+    90deg,
+    transparent calc(50% - var(--halb) - 0.5px),
+    var(--akzent) calc(50% - var(--halb) + 0.5px) calc(50% + var(--halb) - 0.5px),
+    transparent calc(50% + var(--halb) + 0.5px)
+  );
   transform-origin: top;
   transform: scaleY(var(--zug, 0.25));
 }
