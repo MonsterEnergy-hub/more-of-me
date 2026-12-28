@@ -63,7 +63,8 @@
 /* ---- Strecke: die Karte bleibt stehen, während man scrollt ---- */
 .strecke {
   position: relative;
-  height: 210svh;
+  height: 100svh;
+  min-height: 30rem;
 }
 .strecke__bild {
   position: sticky;
@@ -94,6 +95,13 @@
   stroke: var(--akzent);
   stroke-width: 2.5;
   stroke-linecap: round;
+}
+.welt__faden .welt__spur {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.welt--ganz .welt__spur {
+  opacity: 0.2;
 }
 .welt__spitze {
   position: absolute;
@@ -161,7 +169,8 @@
 }
 /* Wie auf der grossen Seite, wenn der Faden ankommt: Die Kachel leuchtet auf und schüttelt sich,
    dazu zittert der Faden mit */
-.ort--da > button:focus-visible {
+.ort--da > button:focus-visible,
+.ort > .ort--ziel {
   border-color: var(--akzent);
   box-shadow: 0 0 30px color-mix(in srgb, var(--akzent) 32%, transparent), inset 0 0 14px color-mix(in srgb, var(--akzent) 8%, transparent);
 }
@@ -185,6 +194,11 @@
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
   .ort--da > button {
     animation: faden-wackeln 0.6s ease;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ort--da > .ort--ziel {
+    animation: faden-wackeln 0.5s ease;
   }
 }
 @keyframes faden-zittern {

@@ -5,7 +5,7 @@ import Lesen, { Knaeuel } from './Lesen.jsx';
 import Motiv from './Motiv.jsx';
 import { fadenBauen, klemmen, lagen, mischen, weich } from './karte.js';
 
-const NAH = 2.4; // Zoom, mit dem die Kamera dem Faden beim Scrollen anfangs folgt
+const NAH = 2.4; // Zoom, bei dem die Karte beim Scrollen beginnt
 
 const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const istHoch = () => innerWidth < 760 && innerHeight > innerWidth;
@@ -16,8 +16,8 @@ const ausHash = orte => {
   return orte.includes(id) ? id : null;
 };
 
-// Eine Reise am roten Faden: Startbildschirm, beim Scrollen folgt die Kamera dem Faden und zoomt heraus,
-// bis alle Bereiche als Karte sichtbar sind. Ein Klick zoomt durch das kleine Fenster der Kachel in die grosse Seite.
+// Eine Reise am roten Faden: Beim ersten Scrollen zoomt die Kamera heraus, bis alle Bereiche als Karte sichtbar sind.
+// Ein Klick schickt den Faden zur gewählten Kachel, dann geht es durch ihr kleines Fenster in die grosse Seite.
 // `children` sind die grossen Bereiche (gleiche Bausteine wie in der Scroll-Ansicht).
 export default function FadenKarte({ inhalt, profil, bausteine, children }) {
   const schluss = inhalt.kontakt?.schluss;
@@ -33,9 +33,10 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
   const strecke = useRef(null);
   const welt = useRef(null);
   const faden = useRef(null);
+  const spur = useRef(null); // blasser Weg, dem der Faden folgen kann
   const spitze = useRef(null);
   // Veränderliches für die Animation, bewusst ausserhalb des React-Zustands
-  const z = useRef({ kamera: { x: 0, y: 0, s: 1 }, geo: null, w: 0, h: 0, ist: null, offen, fahrt: null });
+  const z = useRef({ kamera: { x: 0, y: 0, s: 1 }, geo: null, w: 0, h: 0, ist: null, offen, fahrt: null, ort: offen, faden: 0 });
 
   const kameraSetzen = () => {
     const { kamera: k, w, h } = z.current;
@@ -46,32 +47,30 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
     const { geo } = z.current;
     faden.current.style.strokeDashoffset = geo.gesamt - l;
     const p = faden.current.getPointAtLength(l);
-    spitze.current.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${l * 1.2}deg)`;
-    [...welt.current.querySelectorAll('.ort')].forEach((el, i) => el.classList.toggle('ort--da', l >= geo.halte[i] - 40));
-    return p;
+    spitze.current.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${l * 1.2}deg) scale(${klemmen((l - 4) / 12)})`; // am oberen Rand wäre es angeschnitten
   };
 
-  // Kamera und Faden für den Scrollstand. an: 0–1, während die Karte ins Bild kommt; p: 0–1 auf der Strecke danach
-  const scrollstand = useCallback((an, p) => {
-    const { w, h, geo } = z.current;
-    const bisMitte = geo.bisMitte;
-    const l = p > 0 ? mischen(bisMitte, geo.gesamt, klemmen(p / 0.82)) : bisMitte * an;
-    const pt = fadenSetzen(l);
-    const folgen = weich(p / 0.14);
-    const raus = weich((p - 0.12) / 0.8);
-    welt.current.classList.toggle('welt--ganz', p > 0.8);
-    return {
-      x: mischen(mischen(w / 2, pt.x, folgen), w / 2, raus),
-      y: mischen(mischen(h / 2 / NAH, pt.y, folgen), h / 2, raus),
-      s: mischen(NAH, 1, raus),
-    };
-  }, []);
+  // Fadenlänge bis zu einem Ort; ohne Ort liegt das Knäuel wartend oben auf der Karte
+  const laengeBis = id => (id ? z.current.geo.halte[orte.indexOf(id)] : z.current.geo.warten);
 
-  const messen = () => {
-    const r = strecke.current.getBoundingClientRect();
-    const h = z.current.h;
-    return { an: klemmen(1 - r.top / h), p: klemmen(-r.top / Math.max(1, r.height - h)) };
+  const kachelnZeigen = an => {
+    [...welt.current.querySelectorAll('.ort')].forEach((el, i) => el.classList.toggle('ort--da', an > 0.34 + i * 0.05));
+    welt.current.classList.toggle('welt--ganz', an > 0.8);
   };
+
+  // Kamera und Faden für den Scrollstand 0–1: Während die Karte ins Bild kommt, zoomt sie schon heraus.
+  // Die Oberkante bleibt dabei stehen, dort schliesst der Strang vom Startbildschirm an.
+  const scrollstand = an => {
+    const s = z.current;
+    fadenSetzen(s.faden * weich((an - 0.13) / 0.82));
+    kachelnZeigen(an);
+    const zoom = mischen(NAH, 1, weich(an));
+    document.documentElement.style.setProperty('--strang', `${2.5 * zoom}px`);
+    s.kamera = { x: s.w / 2, y: s.h / 2 / zoom, s: zoom };
+    kameraSetzen();
+  };
+
+  const messen = () => klemmen(1 - strecke.current.getBoundingClientRect().top / z.current.h);
 
   // Kamera, bei der das kleine Fenster der Kachel den Bildschirm füllt
   const zielKamera = id => {
@@ -99,20 +98,14 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
       setKnapp(istKnapp());
       s.geo = fadenBauen(s.w, s.h, orte.length, istHoch());
       faden.current.setAttribute('d', s.geo.d);
+      spur.current.setAttribute('d', s.geo.d);
       s.geo.gesamt = faden.current.getTotalLength();
       faden.current.style.strokeDasharray = s.geo.gesamt;
-      // Fadenlänge, bis zu der die Spitze nahe der Bildmitte bleibt, wenn die Karte ganz ins Bild gekommen ist
-      let l = 0;
-      for (; l < s.geo.halte[0]; l += 4) {
-        const p = faden.current.getPointAtLength(l);
-        if (p.y > (s.h * 0.55) / NAH || Math.abs(p.x - s.w / 2) > (s.w * 0.25) / NAH) break;
-      }
-      s.geo.bisMitte = l;
+      s.geo.warten = s.geo.halte[0] * 0.58;
+      s.faden = laengeBis(s.ort);
       s.ist = null;
       if (s.offen) {
-        fadenSetzen(s.geo.gesamt);
-        s.kamera = { x: s.w / 2, y: s.h / 2, s: 1 };
-        kameraSetzen();
+        scrollstand(1);
       } else dispatchEvent(new Event('scroll'));
     };
     const ro = new ResizeObserver(layout);
@@ -128,20 +121,18 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
       raf = 0;
       const s = z.current;
       if (s.offen || s.fahrt) return;
-      const { an, p } = ruhig() ? { an: 1, p: 1 } : messen();
-      const soll = an + p; // ein Wert für beide Phasen: 0–1 Anfahrt, 1–2 Strecke
+      const soll = ruhig() ? 1 : messen();
       if (s.ist === null) s.ist = soll;
       s.ist = Math.abs(soll - s.ist) < 0.0008 ? soll : s.ist + (soll - s.ist) * 0.14;
-      s.kamera = scrollstand(klemmen(s.ist), klemmen(s.ist - 1));
-      kameraSetzen();
-      document.documentElement.style.setProperty('--zug', klemmen(0.25 + s.ist * 2));
+      scrollstand(s.ist);
+      document.documentElement.style.setProperty('--zug', klemmen(0.25 + s.ist * 5.5));
       if (s.ist !== soll) raf = requestAnimationFrame(schritt);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(schritt); };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => { removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
-  }, [scrollstand]);
+  }, []);
 
   const zurKarte = () => {
     const r = strecke.current.getBoundingClientRect();
@@ -163,16 +154,27 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
       return;
     }
     s.offen = ziel;
-    fadenSetzen(s.geo.gesamt);
-    welt.current.classList.add('welt--ganz');
+    s.ort = ziel;
+    kachelnZeigen(1);
     const zeigen = () => { s.fahrt = null; setSprung({ id: ziel }); setOffen(ziel); };
+    const l = laengeBis(ziel);
     if (ruhig()) {
+      s.faden = l;
+      fadenSetzen(l);
       zeigen();
       return;
     }
+    // Erst wandert der Faden zur Kachel (weiter weg dauert etwas länger), sie leuchtet auf, dann hinein
+    const weg = Math.abs(l - s.faden);
+    const dauer = weg < 1 ? 0 : 0.4 + 0.75 * (weg / s.geo.gesamt);
+    const kachel = document.getElementById(`ort-${ziel}`);
+    const hinein = dauer && dauer + 0.12;
     s.fahrt = gsap.timeline()
-      .to(s.kamera, { ...zielKamera(ziel), duration: 1.05, ease: 'power3.inOut', onUpdate: kameraSetzen })
-      .call(zeigen, null, 0.74);
+      .to(s, { faden: l, duration: dauer, ease: 'power2.inOut', onUpdate: () => fadenSetzen(s.faden) }, 0)
+      .to(s.kamera, { x: s.w / 2, y: s.h / 2, s: 1, duration: Math.min(0.4, dauer), onUpdate: kameraSetzen }, 0)
+      .call(() => kachel.classList.add('ort--ziel'), null, Math.max(0, dauer - 0.2))
+      .to(s.kamera, { ...zielKamera(ziel), duration: 1.05, ease: 'power3.inOut', onUpdate: kameraSetzen }, hinein)
+      .call(zeigen, null, hinein + 0.74);
   }, []);
 
   const herauszoomen = () => {
@@ -188,10 +190,11 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
     const id = zuletzt.current;
     zuletzt.current = null;
     zurKarte();
-    s.ist = 2;
-    fadenSetzen(s.geo.gesamt);
-    s.kamera = { x: s.w / 2, y: s.h / 2, s: 1 };
-    kameraSetzen();
+    s.ist = 1;
+    s.ort = id; // wer in der grossen Seite weitergelesen hat, findet den Faden beim zuletzt gelesenen Bereich
+    s.faden = laengeBis(id);
+    scrollstand(1);
+    welt.current.querySelectorAll('.ort--ziel').forEach(el => el.classList.remove('ort--ziel'));
     document.getElementById(`ort-${id}`).focus({ preventScroll: true });
     if (ruhig()) return;
     Object.assign(s.kamera, zielKamera(id));
@@ -225,6 +228,7 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
         s.fahrt.kill();
         s.fahrt = null;
         s.offen = null;
+        welt.current.querySelectorAll('.ort--ziel').forEach(el => el.classList.remove('ort--ziel'));
         if (!ziel) herauszoomen();
       }
       fahren(ziel);
@@ -242,7 +246,10 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
         <section ref={strecke} className="strecke" aria-label="Übersicht">
           <div className="strecke__bild">
             <div ref={welt} className="welt">
-              <svg className="welt__faden" aria-hidden="true"><path ref={faden} /></svg>
+              <svg className="welt__faden" aria-hidden="true">
+                <path ref={spur} className="welt__spur" />
+                <path ref={faden} />
+              </svg>
               <div ref={spitze} className="welt__spitze" aria-hidden="true"><Knaeuel /></div>
               <div className="welt__kopf">
                 <h2>{k.titel}</h2>
