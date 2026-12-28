@@ -389,7 +389,7 @@ const andrew = {
 
   mehr: {
     kopf: { nav: 'Mensch', titel: ['Mehr', 'von mir'] },
-    zitat: 'Wie halb Zürich habe ich während Covid mit Kochen angefangen. Anders als halb Zürich habe ich nie aufgehört.', // [Q04]
+    zitat: 'Wie halb Zürich, habe ich während Covid mit Kochen angefangen. Anders als halb Zürich, habe ich nie aufgehört.', // [Q04]
     interessen: ['Kochen', 'Wandern', 'Laufen', 'Motorrad', 'Bouldern', 'Formel 1', 'Strong Viking 2027'], // [Q01][Q03]
     inspiration: 'Ich folge Rory Sutherland und höre den Podcast «The Nudge».', // [Q01]
     // Fotos und Videos von Jana (19.12.2026). Videos ohne Ton, damit keine fremde Musik mitläuft.

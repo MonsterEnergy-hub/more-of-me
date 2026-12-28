@@ -1,21 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-// Farben des Ladebildschirms. 'hell' passt zur Karten-Ansicht: gleicher Grund und gleiches Bordeaux wie die Seite.
-const FARBEN = {
-  dunkel: {
-    grund: '#10100f', rot: '#c7192b', dunkelrot: '#7d0d19', licht: '#f0444d', glanz: '#f04a53', schatten: 'rgba(0,0,0,.5)',
-    faserHell: 'rgba(255,105,110,.78)', faserHell2: 'rgba(255,130,132,.55)', schlinge: 'rgba(224,35,49,.9)', schlinge2: 'rgba(173,19,32,.65)',
-    wisch: ['#d32636', '#b51220', '#8e0d19'], ringe: '#ff7a7e',
-  },
-  hell: {
-    grund: '#f6f1e7', rot: '#7a2e2a', dunkelrot: '#5a1f1c', licht: '#a8514a', glanz: '#a04a44', schatten: 'rgba(60,20,15,.28)',
-    faserHell: 'rgba(214,140,132,.75)', faserHell2: 'rgba(222,155,148,.5)', schlinge: 'rgba(122,46,42,.9)', schlinge2: 'rgba(122,46,42,.5)',
-    wisch: ['#8a3732', '#7a2e2a', '#672421'], ringe: '#c98a84',
-  },
-};
-
-export default function YarnIntro({ onComplete, ton = 'dunkel' }) {
-  const f = FARBEN[ton];
+export default function YarnIntro({ onComplete }) {
   const canvasRef = useRef(null);
   const completeRef = useRef(onComplete);
   const [fading, setFading] = useState(false);
@@ -55,8 +40,8 @@ export default function YarnIntro({ onComplete, ton = 'dunkel' }) {
     window.addEventListener('resize', resize, { passive: true });
 
     const duration = 3150;
-    const red = f.rot;
-    const darkRed = f.dunkelrot;
+    const red = '#c7192b';
+    const darkRed = '#7d0d19';
     const easeOut = t => 1 - Math.pow(1 - t, 3);
 
     function strand(points, lineWidth, color, alpha = 1) {
@@ -76,11 +61,11 @@ export default function YarnIntro({ onComplete, ton = 'dunkel' }) {
 
     function drawBall(x, y, r, rotation) {
       ctx.save();
-      ctx.shadowColor = f.schatten;
+      ctx.shadowColor = 'rgba(0,0,0,.5)';
       ctx.shadowBlur = 28;
       ctx.shadowOffsetY = 12;
       const grad = ctx.createRadialGradient(x-r*.32, y-r*.4, r*.08, x, y, r*1.12);
-      grad.addColorStop(0, f.licht);
+      grad.addColorStop(0, '#f0444d');
       grad.addColorStop(.52, red);
       grad.addColorStop(1, darkRed);
       ctx.fillStyle = grad;
@@ -105,7 +90,7 @@ export default function YarnIntro({ onComplete, ton = 'dunkel' }) {
           -.95,
           Math.PI*1.08
         );
-        ctx.strokeStyle = k % 2 ? f.faserHell : 'rgba(91,5,17,.48)';
+        ctx.strokeStyle = k % 2 ? 'rgba(255,105,110,.78)' : 'rgba(91,5,17,.48)';
         ctx.lineWidth = Math.max(1.2, r*.045);
         ctx.lineCap = 'round';
         ctx.stroke();
@@ -113,7 +98,7 @@ export default function YarnIntro({ onComplete, ton = 'dunkel' }) {
       for (let k = 0; k < 5; k++) {
         ctx.beginPath();
         ctx.ellipse(x, y, r*(.22 + k*.13), r*(.82 - k*.075), rotation + k*.42, -.2, Math.PI*1.25);
-        ctx.strokeStyle = k%2 ? f.faserHell2 : 'rgba(95,6,18,.42)';
+        ctx.strokeStyle = k%2 ? 'rgba(255,130,132,.55)' : 'rgba(95,6,18,.42)';
         ctx.lineWidth = Math.max(1, r*.032);
         ctx.stroke();
       }
@@ -132,7 +117,7 @@ export default function YarnIntro({ onComplete, ton = 'dunkel' }) {
       previousFrame = now;
       const e = easeOut(Math.min(1, elapsed / 2250));
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = f.grund;
+      ctx.fillStyle = '#10100f';
       ctx.fillRect(0, 0, w, h);
 
       const r = Math.max(34, Math.min(82, Math.min(w, h)*.105)) * (1 - .18*e);
@@ -150,7 +135,7 @@ export default function YarnIntro({ onComplete, ton = 'dunkel' }) {
         pts.push([px, py]);
       }
       strand(pts, Math.max(2.4, r*.075), darkRed, .95);
-      strand(pts.map(([px, py]) => [px, py-1.2]), Math.max(1.1, r*.027), f.glanz, .95);
+      strand(pts.map(([px, py]) => [px, py-1.2]), Math.max(1.1, r*.027), '#f04a53', .95);
 
       for (let j = 0; j < 3; j++) {
         const loopT = Math.max(0, Math.min(1, (e - j*.16)/.84));
@@ -165,7 +150,7 @@ export default function YarnIntro({ onComplete, ton = 'dunkel' }) {
           if (a === 0) ctx.moveTo(px, py);
           else ctx.lineTo(px, py);
         }
-        ctx.strokeStyle = j === 0 ? f.schlinge : f.schlinge2;
+        ctx.strokeStyle = j === 0 ? 'rgba(224,35,49,.9)' : 'rgba(173,19,32,.65)';
         ctx.lineWidth = Math.max(1.8, r*.035);
         ctx.stroke();
       }
@@ -174,14 +159,14 @@ export default function YarnIntro({ onComplete, ton = 'dunkel' }) {
       if (wipeT > 0) {
         const wipeRadius = Math.hypot(w, h) * easeOut(wipeT) * 1.18;
         const wipe = ctx.createRadialGradient(x, y, wipeRadius*.08, x, y, wipeRadius);
-        wipe.addColorStop(0, f.wisch[0]);
-        wipe.addColorStop(.72, f.wisch[1]);
-        wipe.addColorStop(1, f.wisch[2]);
+        wipe.addColorStop(0, '#d32636');
+        wipe.addColorStop(.72, '#b51220');
+        wipe.addColorStop(1, '#8e0d19');
         ctx.fillStyle = wipe;
         ctx.fillRect(0, 0, w, h);
         ctx.save();
         ctx.globalAlpha = .22;
-        ctx.strokeStyle = f.ringe;
+        ctx.strokeStyle = '#ff7a7e';
         ctx.lineWidth = 1;
         for (let k = 1; k <= 8; k++) {
           ctx.beginPath();
@@ -228,7 +213,7 @@ export default function YarnIntro({ onComplete, ton = 'dunkel' }) {
         inset: 0,
         zIndex: 2147483000,
         overflow: 'hidden',
-        background: f.grund,
+        background: '#10100f',
         opacity: fading ? 0 : 1,
         transition: 'opacity 520ms ease',
         pointerEvents: 'none'

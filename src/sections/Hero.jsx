@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import SplitText from '../reactbits/SplitText.jsx';
 import RotatingText from '../reactbits/RotatingText.jsx';
+import Wollknaeuel from '../kacheln/Wollknaeuel.jsx';
 
 // Nur im Theme «Bold Dark» gebraucht: separat geladen, damit Quiet Editorial schlank bleibt
 const TextPressure = lazy(() => import('../reactbits/TextPressure.jsx'));
@@ -50,7 +51,7 @@ function Name({ inhalt }) {
   );
 }
 
-function Text({ inhalt, erstesZiel }) {
+function Text({ inhalt, erstesZiel, gewickelt }) {
   const h = inhalt.hero;
   return (
     <>
@@ -71,16 +72,22 @@ function Text({ inhalt, erstesZiel }) {
               <path id="wolltext-bogen" d="M 4 73 A 56 56 0 0 1 116 73" />
               <clipPath id="wollknaeuel-clip"><circle cx="60" cy="65" r="37" /></clipPath>
             </defs>
-            <circle cx="60" cy="65" r="37" fill="var(--akzent)" />
-            <g clipPath="url(#wollknaeuel-clip)" fill="none" strokeLinecap="round">
-              <path d="M20 52 C38 28 77 29 101 54 M18 63 C42 39 78 42 103 67 M20 77 C42 55 77 57 100 83 M30 96 C48 72 73 73 91 98" stroke="rgba(35,0,5,.48)" strokeWidth="5" />
-              <path d="M27 42 C48 61 71 24 96 46 M21 72 C47 91 72 45 101 72 M36 101 C52 79 76 91 89 62" stroke="rgba(255,190,190,.55)" strokeWidth="3.2" />
-              <path d="M47 24 C35 50 53 83 76 104 M74 27 C58 51 80 78 69 105" stroke="rgba(65,0,10,.38)" strokeWidth="3.5" />
-            </g>
+            {gewickelt ? (
+              <Wollknaeuel x={60} y={65} r={37} />
+            ) : (
+              <>
+                <circle cx="60" cy="65" r="37" fill="var(--akzent)" />
+                <g clipPath="url(#wollknaeuel-clip)" fill="none" strokeLinecap="round">
+                  <path d="M20 52 C38 28 77 29 101 54 M18 63 C42 39 78 42 103 67 M20 77 C42 55 77 57 100 83 M30 96 C48 72 73 73 91 98" stroke="rgba(35,0,5,.48)" strokeWidth="5" />
+                  <path d="M27 42 C48 61 71 24 96 46 M21 72 C47 91 72 45 101 72 M36 101 C52 79 76 91 89 62" stroke="rgba(255,190,190,.55)" strokeWidth="3.2" />
+                  <path d="M47 24 C35 50 53 83 76 104 M74 27 C58 51 80 78 69 105" stroke="rgba(65,0,10,.38)" strokeWidth="3.5" />
+                </g>
+              </>
+            )}
             <text fill="#171412" fontSize="8.4" fontWeight="800" letterSpacing=".2">
               <textPath href="#wolltext-bogen" startOffset="50%" textAnchor="middle" textLength="148" lengthAdjust="spacingAndGlyphs">Folge dem Roten Faden</textPath>
             </text>
-            <circle cx="60" cy="65" r="37" fill="none" stroke="rgba(255,255,255,.3)" strokeWidth="1" />
+            {!gewickelt && <circle cx="60" cy="65" r="37" fill="none" stroke="rgba(255,255,255,.3)" strokeWidth="1" />}
           </svg>
           <span className="hero__faden-start" data-faden aria-hidden="true" />
         </a>
@@ -95,7 +102,7 @@ function HeroQuiet({ inhalt, profil, erstesZiel }) {
       <Label inhalt={inhalt} profil={profil} />
       <Foto inhalt={inhalt} profil={profil} />
       <Name inhalt={inhalt} />
-      <Text inhalt={inhalt} erstesZiel={erstesZiel} />
+      <Text inhalt={inhalt} erstesZiel={erstesZiel} gewickelt={profil.ansicht === 'karte'} />
     </header>
   );
 }
