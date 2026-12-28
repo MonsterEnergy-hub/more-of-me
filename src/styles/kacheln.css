@@ -1,9 +1,6 @@
 /* Karten-Ansicht (profil.ansicht = 'karte'): Reise am roten Faden */
 
 /* ---- Startbildschirm: alles samt Wollknäuel auf einem Bildschirm ---- */
-.reise {
-  --strang: 6px;
-}
 .reise .hero {
   overflow: clip;
   height: 100svh;
@@ -51,10 +48,11 @@
 .reise .hero__weiter--wolle::after {
   content: '';
   position: absolute;
-  left: calc(50% - var(--strang) / 2);
+  /* --strang setzt FadenKarte.jsx beim Scrollen: so dick wie der Faden auf der Karte */
+  left: calc(50% - var(--strang, 6px) / 2);
   top: 84%;
   bottom: -3.5rem;
-  width: var(--strang);
+  width: var(--strang, 6px);
   background: var(--akzent);
   transform-origin: top;
   transform: scaleY(var(--zug, 0.25));
