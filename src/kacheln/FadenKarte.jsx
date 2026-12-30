@@ -13,8 +13,12 @@ const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const istHoch = () => innerWidth < 760 && innerHeight > innerWidth;
 // Wenig Platz in den Kacheln: kurze Texte
 const istKnapp = () => istHoch() || innerHeight < 740;
-const ausHash = orte => {
-  const id = location.hash.slice(1);
+// Der offene Bereich steht im Verlauf statt in der Adresse: «Zurück» im Browser zoomt heraus, aber wer die Seite
+// neu öffnet oder neu lädt, beginnt immer beim Startbildschirm und nicht im zuletzt gelesenen Bereich.
+const adresse = () => location.pathname + location.search;
+const merken = (id, neu) => history[neu ? 'pushState' : 'replaceState'](id && { ort: id }, '', adresse());
+const ausVerlauf = orte => {
+  const id = history.state?.ort;
   return orte.includes(id) ? id : null;
 };
 
@@ -31,9 +35,9 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
   );
   const [hoch, setHoch] = useState(istHoch);
   const [knapp, setKnapp] = useState(istKnapp);
-  const [offen, setOffen] = useState(() => ausHash(orte));
+  const [offen, setOffen] = useState(null);
   const [flug, setFlug] = useState(false); // grosse Seite als bewegtes Blatt über der Karte
-  const [sprung, setSprung] = useState(() => ({ id: offen }));
+  const [sprung, setSprung] = useState({ id: null });
   const strecke = useRef(null);
   const welt = useRef(null);
   const faden = useRef(null);
@@ -294,15 +298,14 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
       .to(s, { zoom: 1, duration: 1.15, ease: 'power2.inOut', onUpdate: () => s.ziel && zoomSetzen(s.zoom) }, hinein + 0.01));
   }, []);
 
-  // Der offene Bereich steht im Link (#projekte): direkt verschickbar, und «Zurück» im Browser zoomt heraus
   const oeffnen = id => {
     if (z.current.fahrt) return;
-    history.pushState(null, '', `#${id}`);
+    merken(id, true);
     fahren(id);
   };
   const zurueck = useCallback(() => {
     if (z.current.fahrt) return;
-    history.replaceState(null, '', '#karte');
+    merken(null);
     fahren(null);
   }, [fahren]);
   // «Zum Start»: erst heraus auf die Karte, dann hinauf zum Startbildschirm
@@ -314,13 +317,14 @@ export default function FadenKarte({ inhalt, profil, bausteine, children }) {
   const onBereich = useCallback(id => {
     if (!z.current.offen || z.current.offen === id) return;
     z.current.offen = id;
-    history.replaceState(null, '', `#${id}`);
+    merken(id);
   }, []);
   useEffect(() => {
     history.scrollRestoration = 'manual';
+    merken(null);
     const onWechsel = () => {
       const s = z.current;
-      const ziel = ausHash(orte);
+      const ziel = ausVerlauf(orte);
       // Mitten in einer Fahrt: von hier aus umkehren, oder für ein neues Ziel auf der Karte neu beginnen
       if (s.fahrt) {
         const mitten = s.offen && !ziel && s.ziel;
