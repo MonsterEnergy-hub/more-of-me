@@ -1,6 +1,6 @@
 // Baut jedes Firmenprofil unabhängig in dist/<ordner>/.
 import { build } from 'vite';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import profile from '../profiles/index.js';
 
 const nur = process.argv[2];
@@ -49,9 +49,12 @@ for (const id of ids) {
   }
 }
 
-// Kurzer Link für die Bewerbung: Die Wurzel leitet auf die allgemeine Version weiter.
+// Kurzer Link für die Bewerbung: Auf Netlify zeigt die Wurzel die allgemeine Version direkt, damit in der Adresse
+// nur der Name steht. Auf GitHub Pages leitet sie auf deren Ordner weiter.
 // Firmenprofile bleiben nur über ihren eigenen Ordner erreichbar.
-if (!nur && profile.allgemein) {
+if (!nur && profile.allgemein && process.env.NETLIFY) {
+  await cp(`dist/${profile.allgemein.ordner}`, 'dist', { recursive: true });
+} else if (!nur && profile.allgemein) {
   const ziel = `./${encodeURIComponent(profile.allgemein.ordner)}/`;
   await writeFile(
     'dist/index.html',
