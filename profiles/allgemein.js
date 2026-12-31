@@ -61,7 +61,7 @@ export default {
     profil: {
       text: [
         'Ich studiere Business Psychology an der Hochschule Luzern, mit Major Markt- und Konsumentenpsychologie. Abschluss im Juli 2027.',
-        'Was mich dabei interessiert, ist nicht die Theorie allein, sondern was sie mit Menschen und Marken macht: an einem Event mit 100 Gästen, am Empfang eines Autohauses oder in einer Kampagne für Swisstransplant.',
+        'Was mich dabei interessiert, ist nicht die Theorie allein, sondern was sie mit Menschen und Marken macht: an einem Event mit 100 Gästen, am Empfang eines Autohauses oder in einer Kampagnenidee für Swisstransplant.',
       ],
     },
   },

@@ -55,7 +55,7 @@ const andrew = {
     motive: {
       // Ausschnitte der Projektbilder: das erste gross, die anderen daneben. Reihenfolge von Jana, 28.12.2026
       projekte: [
-        { bild: 'media/kacheln/fogs.webp', grund: '#14172b' }, // [Q13]
+        { bild: 'media/kacheln/fogs.webp', grund: '#14182b' }, // [Q49]
         { bild: 'media/kacheln/rhythm.webp', fuellen: true }, // [Q19]
         { bild: 'media/kacheln/experiment.webp', grund: '#fff' }, // [Q12]
       ],
@@ -77,14 +77,14 @@ const andrew = {
       { feld: 'Was mich begeistert', kurz: 'Begeisterung', text: 'Verstehen, was Menschen bewegt, und daraus etwas Erlebbares machen: mit Marken, an Events, beim Sport und im Abenteuer.' },
       { feld: 'Was ich gut kann', kurz: 'Können', text: 'Menschen verstehen, die Perspektive wechseln, kritisch prüfen und auf allen Hierarchiestufen kommunizieren. Auch unter Zeitdruck.' },
       { feld: 'Was die Welt braucht', kurz: 'Was die Welt braucht', text: 'Authentische Markenerlebnisse, echte Begegnungen, gute Führung und Lösungen, die den Menschen unter dem Strich nützen.' },
-      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Marken- und Kampagnenkonzepte, Consumer Insights, Customer Experience und Events. Erprobt an Events mit bis zu 100 Gästen, im Pitch für Swisstransplant und in der Markenstudie mit Merbag.' }, // [Q05][Q13][Q14]
+      { feld: 'Wo ich Wert schaffe', kurz: 'Wert', text: 'Marken- und Kampagnenkonzepte, Consumer Insights, Customer Experience und Events. Erprobt an Events mit bis zu 100 Gästen, im Team-Pitch für Swisstransplant und in der Markenstudie mit Merbag.' }, // [Q05][Q13][Q14]
     ],
     sweetSpot: 'Brand Strategy & Experience',
     staerke: '', // gestrichen (Jana 19.12.2026)
     weg: ['Brand Strategy', 'Brand Experience', 'Leadership'], // Jana 24.12.2026
     text: [
       'Ich studiere Business Psychology an der Hochschule Luzern, mit Major Markt- und Konsumentenpsychologie. Abschluss im Juli 2027, aktueller Schnitt 5.0.', // [Q03][Q16]
-      'Was mich dabei interessiert, ist nicht die Theorie allein, sondern was sie mit Menschen und Marken macht: an einem Event mit 100 Gästen, am Empfang eines Autohauses oder in einer Kampagne für Swisstransplant.', // [Q05][Q18][Q13]
+      'Was mich dabei interessiert, ist nicht die Theorie allein, sondern was sie mit Menschen und Marken macht: an einem Event mit 100 Gästen, am Empfang eines Autohauses oder in einer Kampagnenidee für Swisstransplant.', // [Q05][Q18][Q13]
     ],
     frage: 'Was macht aus einem Produkt oder einer Dienstleistung eine echte Marke?', // Jana 19.12.2026
   },
@@ -252,33 +252,33 @@ const andrew = {
         denkweise: 'Eine Marke ist das, was im Kopf der Kundschaft ankommt, nicht das, was im Leitbild steht.',
       },
       {
-        id: 'lifesaver',
-        bilder: [{ src: 'media/projekte/lifesaver-claim.webp', masse: [887, 497], alt: 'Claim der Kampagne: Organspende? Frag die FOGS.', text: 'Der Claim der Kampagne für Swisstransplant.' }, { src: 'media/projekte/lifesaver-wirkprinzipien.webp', masse: [885, 502], alt: 'Folie: Sieben Wirkprinzipien, jedes in einem konkreten Baustein', text: 'Sieben Wirkprinzipien der Werbepsychologie, jedes in einem Baustein.' }],
-        art: 'Werbepsychologie · Teamprojekt',
-        titel: 'LIFE SAVER',
-        untertitel: 'Ein Werbepitch für Swisstransplant',
-        text: 'Im Team «InformationLab» entwickelt. Pitch im Januar 2027.', // [Q13]
+        id: 'fogs',
+        bilder: [{ src: 'media/projekte/fogs-claim.webp', masse: [1400, 635], alt: 'Claim der Kampagne: Organspende? Frag die FOGS. Das O ist ein Fuchs, dessen Schwanz ein Herz formt.', text: 'Der Claim. FOGS klingt wie Fox, darum der Fuchs.' }, { src: 'media/projekte/fogs-umsetzung.webp', masse: [1400, 649], alt: 'WhatsApp-Kanal «Frag die FOGS», Bereich im Extranet und Kleber für das Stationstelefon', text: 'Kanal, Extranet und Kleber im Entwurf. Bilder mit KI erstellt, Personen und Nummer fiktiv.' }],
+        art: 'Werbepsychologie · Gruppenarbeit',
+        titel: 'Frag die FOGS',
+        untertitel: 'Nachts um 3 im Spital: Wen rufst du an, wenn du unsicher bist?',
+        text: 'Unser Pitch für Swisstransplant, zu siebt entwickelt. FOGS sind die Fachpersonen für Organ- und Gewebespende im Spital. Wir präsentieren im Januar 2027.', // [Q13][Q49]
         fall: [
-          ['Ziel', 'Junge Fachpersonen in Spitälern gewinnen. 2025 wurde bei 382 von 1’116 möglichen Spenderinnen und Spendern die Spende nicht geprüft. Die Evaluationsrate soll von 66 % auf mindestens 80 % steigen.'],
-          ['Vorgehen', 'Zielgruppe und Hürden im Team analysiert. Die Einsicht: Es fehlt nicht an Wissen, sondern an der Sicherheit, die Fachpersonen anrufen zu dürfen. Darauf baut eine Kampagne entlang von 7 Wirkprinzipien der Werbepsychologie.'],
-          ['Ergebnis', 'Der Claim «Organspende? Frag die FOGS.» und eine einzige Handlung: den Life-Saver-Kontakt speichern. Dazu Reels, Screens, Telefon-Kleber, Messenger-Seeding, Medfluencer und ein Gastvortrag, in drei Paketen von CHF 33’180 bis 52’640.'],
-          ['Praxisnutzen', 'Swisstransplant kann die Kampagne zuerst als Pilot in 2–3 Spitälern testen und danach ausrollen. Der Pitch findet im Januar 2027 statt.'],
-        ], // [Q13]
+          ['Ziel', 'Junge Fachpersonen sollen die FOGS in ihrem Spital kennen und im Zweifel anrufen. 2025 wurde auf Intensivstationen bei 382 von 1’116 möglichen Fällen keine Spende geprüft.'],
+          ['Vorgehen', 'Wir haben Zahlen, Studien und einen Gastvortrag ausgewertet. Unsere Einsicht: Wer unsicher ist, zögert. Darum wird der Zweifel selbst zum Signal: «Fragst du dich, ob du anrufen sollst? Dann ruf an.»'],
+          ['Ergebnis', 'Der Claim «Organspende? Frag die FOGS.» und ein WhatsApp-Kanal mit demselben Namen. Heute folgen, im Zweifel anrufen. Dazu ein Pin für jede FOGS, ein Kleber am Stationstelefon und kurze Videos, in drei Paketen von CHF 21’360 bis 35’620.'],
+          ['Praxisnutzen', 'Swisstransplant kann die Idee zuerst in 2–3 Spitälern testen. Bei 76 Fällen könnte ein früher Anruf die Abklärung auslösen. Würden alle geprüft, stiege die Evaluationsrate rechnerisch von 66 % auf 73 %.'],
+        ], // [Q49]
         details: [],
         hard: ['Insight-Arbeit', 'Kampagnenkonzept', 'Kanalplanung'],
         soft: ['Teamarbeit', 'Pitchen', 'Empathie für die Zielgruppe'],
-        denkweise: 'Erst die echte Hürde finden, dann eine einzige, einfache Handlung verlangen.',
+        denkweise: 'Erst verstehen, was Menschen zögern lässt. Dann eine einfache Handlung anbieten, ohne Druck.',
       },
       {
         id: 'sincerity',
         bilder: [{ src: 'media/projekte/sincerity-interaktion.webp', masse: [726, 344], alt: 'Interaktionsdiagramm: Arbeitgebermarke und Produktmarke wirken zusammen', text: 'Das Hauptergebnis aus dem Poster: Beide Marken wirken, zusammen stärker.' }],
-        art: 'Statistik · Online-Experiment im Team',
+        art: 'Statistik · Gruppenarbeit',
         titel: 'Brand Sincerity',
         untertitel: 'Steigt die Bewerbungsabsicht, wenn Produkt- und Arbeitgebermarke gleich aufrichtig wirken?',
-        text: 'Teamprojekt im Modul Statistik.', // [Q12]
+        text: 'Unser Online-Experiment im Modul Statistik.', // [Q12]
         fall: [
           ['Ziel', 'Prüfen, ob die Bewerbungsabsicht steigt, wenn Produktmarke und Arbeitgebermarke gleich aufrichtig wirken.'],
-          ['Vorgehen', 'Online-Experiment im Team mit einer fiktiven Firma und ihrem Traineeprogramm. Design 2 × 2 × 2: Aufrichtigkeit der Produkte und des Arbeitgebers, Branche als Kontrolle, also 8 Varianten. Erhoben mit SoSci Survey (N = 133), ausgewertet mit zweifaktorieller ANOVA.'],
+          ['Vorgehen', 'Online-Experiment mit einer fiktiven Firma und ihrem Traineeprogramm. Design 2 × 2 × 2: Aufrichtigkeit der Produkte und des Arbeitgebers, Branche als Kontrolle, also 8 Varianten. Erhoben mit SoSci Survey (N = 133), ausgewertet mit zweifaktorieller ANOVA.'],
           ['Ergebnis', 'Die aufrichtige Arbeitgebermarke wirkt sehr stark (ηp² = .77), die Produktmarke mittel (ηp² = .28). Zusammen wirken sie stärker als einzeln (Interaktion p = .007). Das Modell erklärt 79 % der Varianz.'],
           ['Praxisnutzen', 'Marketing und HR sollten ihre Marken abstimmen. Wer gute Produkte hat, gewinnt mit einer glaubwürdigen Arbeitgebermarke zusätzlich Bewerbende.'],
         ], // [Q12]
@@ -308,13 +308,13 @@ const andrew = {
       {
         id: 'medienwetter',
         bilder: [{ src: 'media/projekte/medienwetter-ablauf.webp', masse: [1040, 585], alt: 'Drei Handy-Screens: erkennen, empfehlen, bestätigen', text: 'Der Ablauf in der App aus Sicht einer Nutzerin.' }],
-        art: 'Medienpsychologie · Teamprojekt',
+        art: 'Medienpsychologie · Gruppenarbeit',
         titel: 'Medienwetter',
         untertitel: 'Ein App-Konzept gegen Doomscrolling',
-        text: 'Teamprojekt im Modul Medienpsychologie, zu fünft.', // [Q15]
+        text: 'Zu fünft im Modul Medienpsychologie entwickelt.', // [Q15]
         fall: [
           ['Ziel', 'Doomscrolling bei 18- bis 30-Jährigen unterbrechen, ohne Verbote.'],
-          ['Vorgehen', 'Im Team ein App-Konzept auf Basis von Instant Gratification und Mood Management entwickelt. Die App erkennt den Impuls, zeigt die Stimmung als «Wetter» in fünf Wetterlagen und schlägt eine Pause oder einen Medienwechsel vor.'],
+          ['Vorgehen', 'Unser App-Konzept baut auf Instant Gratification und Mood Management auf. Die App erkennt den Impuls, zeigt die Stimmung als «Wetter» in fünf Wetterlagen und schlägt eine Pause oder einen Medienwechsel vor.'],
           ['Ergebnis', 'Ein Konzept mit 7 Funktionen und ein Studiendesign über 6 Wochen: personalisiert gegen nicht personalisiert, mit 56 Personen pro Gruppe, berechnet mit G*Power.'],
           ['Praxisnutzen', 'Die Studie prüft, ob personalisierte Empfehlungen besser helfen. Das Prinzip passt zu jeder App, die mit dem Impuls arbeiten will statt dagegen.'],
         ], // [Q15]
@@ -324,9 +324,9 @@ const andrew = {
         denkweise: 'Gutes Design arbeitet mit dem Impuls, nicht gegen ihn.',
       },
     ],
-    auswahl: ['merbag', 'lifesaver', 'sincerity', 'rhythm', 'medienwetter'],
+    auswahl: ['merbag', 'fogs', 'sincerity', 'rhythm', 'medienwetter'],
     fussnote:
-      '33 Gruppenprojekte im Studium, darunter auch ein Konzepttest für Gourmetlino und eine Customer Journey für einen Uhrenhändler. Teamarbeiten sind als gemeinsame Leistung beschrieben.', // [Q01][Q02][Q03]
+      'Merbag und Rhythm sind meine eigenen Projekte, die anderen drei sind Gruppenarbeiten. Insgesamt sind es im Studium 33 Gruppenarbeiten, darunter auch ein Konzepttest für Gourmetlino und eine Customer Journey für einen Uhrenhändler.', // [Q01][Q02][Q03]
   },
 
   ausbildung: {
